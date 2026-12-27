@@ -1,4 +1,4 @@
-enum Flight { SPARE, STRAIGHT, ORBITING, LYING }
+enum Flight { SPARE, STRAIGHT, ORBITING, LYING, CARRIED }
 
 // A round is where and how it was fired; everything after follows from that.
 // It flies dead straight while it nears the moon, so it goes where the gun was
@@ -8,6 +8,8 @@ class Round
 {
     Flight flight = SPARE;
     Body@ owner;
+    Body@ carrier;          // the magpie that has it
+    bool low = false;       // at the knee, all the way round
     vec3 at;
     vec3 way;               // unit: through space while straight, then along the ground
     float speed = 0.0f;
@@ -28,6 +30,7 @@ class Round
         at = from;
         way = along.normalized();
         speed = pace;
+        low = by.low;
         age = 0.0f;
         turned = 0.0f;
         laps = 0;
@@ -68,7 +71,7 @@ class Round
         }
         else if (flight == ORBITING)
         {
-            rise += (-SETTLE * SETTLE * (height - ORBIT_HEIGHT) - 2.0f * SETTLE * rise) * dt;
+            rise += (-SETTLE * SETTLE * (height - (low ? KNEE : ORBIT_HEIGHT)) - 2.0f * SETTLE * rise) * dt;
             height += rise * dt;
             run += (speed - run) * ease(1.0f, dt);
             quat turn = rolled(before, way, run * dt / (RADIUS + height));
@@ -104,16 +107,25 @@ class Rounds
     {
         int from = by.person ? 0 : PLAYER_SLOTS;
         int to = by.person ? PLAYER_SLOTS : ROUND_SLOTS;
+        int slot = -1;
         for (int i = from; i < to; ++i)
         {
-            if (all[i].flight != SPARE)
-                continue;
-            all[i].fire(by, by.eye() - by.up * 0.08f, along, by.roundSpeed);
-            all[i].firedAt = clock;
-            events.add(FIRED, all[i].at, by, by);
-            return true;
+            if (all[i].flight == SPARE)
+            {
+                slot = i;
+                break;
+            }
+            // With the sky full, a machine's oldest gives way to its newest: one
+            // that warned and did not fire would look broken.
+            if (!by.person && (slot < 0 || all[i].age > all[slot].age))
+                slot = i;
         }
-        return false;
+        if (slot < 0)
+            return false;
+        all[slot].fire(by, by.muzzle(), along, by.roundSpeed);
+        all[slot].firedAt = clock;
+        events.add(FIRED, all[slot].at, by, by);
+        return true;
     }
 
     void step(float dt, Body@[]@ bodies, Events@ events)
@@ -167,6 +179,25 @@ class Rounds
         return false;
     }
 
+    // The nearest to `from` that lies where a player at `off` is not within `shy` of it.
+    Round@ lyingNear(const vec3 &in from, const vec3 &in off, float shy)
+    {
+        Round@ found = null;
+        float most = -1.0f;
+        for (uint i = 0; i < all.length(); ++i)
+        {
+            if (all[i].flight != LYING)
+                continue;
+            vec3 up = all[i].at.normalized();
+            float near = dot(up, from);
+            if (near <= most || walk(up, off) < shy)
+                continue;
+            most = near;
+            @found = all[i];
+        }
+        return found;
+    }
+
     // When `r` will next pass within `reach` of a place on the ground, in
     // seconds, or -1. An orbit is a circle about the middle, so this is exact.
     float passes(Round@ r, const vec3 &in place, float reach)
@@ -201,10 +232,9 @@ class Rounds
             vec3 chest = b.chest();
             float t = nearestOn(chest, from, r.at);
             vec3 nearest = from + (r.at - from) * t;
-            if (b.grasping() && (nearest - chest).length() < CATCH_REACH &&
-                dot((from - b.eye()).normalized(), b.look()) > CATCH_FACING)
+            if (b.reachesFor(nearest, from))
             {
-                if (b.gun < MAGAZINE)
+                if (b.gun < b.holds)
                     b.gun += 1;
                 b.sinceGrasp = CATCH_AGAIN;     // a catch that lands may be followed at once
                 events.add(CAUGHT, nearest, b, r.owner);
@@ -215,8 +245,9 @@ class Rounds
             }
             float missed = b.missedBy(from, r.at);
             // Six seconds after it was aimed, and at something that walks: a shot
-            // the game is about should not miss by a hand.
-            if (r.owner.person && !b.person && r.turned > math::PI)
+            // the game is about should not miss by a hand. What is lower than an
+            // orbit it still passes over.
+            if (r.owner.person && !b.person && r.turned > math::PI && b.stands > ORBIT_HEIGHT)
                 missed -= HELPED;
             if (missed <= 0.0f && b.safe <= 0.0f)
             {
@@ -228,12 +259,9 @@ class Rounds
                     spend(r);
                     return true;
                 }
-                b.health -= 1;
-                b.safe = SAFE_SECONDS;
-                @b.brokenBy = r.owner;
-                b.blow = r.way * r.speed;
+                b.hurt(r.owner, r.way * r.speed);
                 if (b.person)
-                    log("hurt: by " + (r.owner is b ? "their own" : "a machine's") + " after " + r.age + " s, health " + b.health);
+                    log("hurt: by " + (r.owner is b ? "their own" : "a " + KIND_NAMES[r.owner.kind] + "'s") + " after " + r.age + " s, health " + b.health);
                 events.add(b.health > 0 ? STRUCK : DIED, nearest, b, r.owner);
                 spend(r);
                 return true;
@@ -249,12 +277,47 @@ class Rounds
         for (uint i = 0; i < bodies.length(); ++i)
         {
             Body@ b = bodies[i];
-            if (!b.person || b.health <= 0 || b.gun >= MAGAZINE || (r.at - b.at(0.0f)).length() > FETCH_REACH)
+            if (b.health <= 0 || b.gun >= b.holds || (r.at - b.at(0.0f)).length() > FETCH_REACH)
                 continue;
             b.gun += 1;
-            r.flight = SPARE;
-            events.add(FETCHED, r.at, b, b);
+            if (b.person)
+            {
+                r.flight = SPARE;
+                events.add(FETCHED, r.at, b, b);
+                return;
+            }
+            r.flight = CARRIED;
+            @r.carrier = b;
+            b.speed = MAGPIE_RUN - MAGPIE_LADEN * b.gun;
+            events.add(TAKEN, r.at, b, r.owner);
+            log("taken: a magpie has " + b.gun);
             return;
+        }
+    }
+
+    // What `of` was carrying: into the gun of whoever took it by hand, as far as
+    // there is room, and the rest on the ground round where it broke.
+    void spill(Body@ of, Body@ hand, Events@ events)
+    {
+        int fell = 0;
+        vec3 first = anyWay(of.up);
+        for (uint i = 0; i < all.length(); ++i)
+        {
+            Round@ r = all[i];
+            if (r.flight != CARRIED || !(r.carrier is of))
+                continue;
+            @r.carrier = null;
+            if (hand !is null && hand.gun < hand.holds)
+            {
+                hand.gun += 1;
+                r.flight = SPARE;
+                events.add(FETCHED, of.chest(), hand, hand);
+                continue;
+            }
+            vec3 way = quat(2.4f * fell, of.up) * first;
+            r.at = rolled(of.up, way, (0.5f + 0.25f * fell) / RADIUS) * of.up;
+            r.land();
+            ++fell;
         }
     }
 }

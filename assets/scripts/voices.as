@@ -9,6 +9,8 @@ class Voices
     private Round@[] heard;
     private float[] swell;          // 0 to 1. One cut off, or started, at once clicks
     private float[] warning;
+    private Entity skitter;         // the feet of the nearest tick
+    private float running = 0.0f;
 
     void prepare()
     {
@@ -17,6 +19,23 @@ class Voices
         heard.resize(clear.length());
         swell.resize(clear.length());
         warning.resize(clear.length());
+        skitter = scene::find("Skitter");
+    }
+
+    void showFeet(Body@[]@ bodies, Body@ ear, float dt)
+    {
+        Body@ nearest = null;
+        for (uint i = 0; i < bodies.length(); ++i)
+            if (bodies[i].kind == TICK && (nearest is null || dot(bodies[i].up, ear.up) > dot(nearest.up, ear.up)))
+                @nearest = bodies[i];
+        float pace = nearest is null || !nearest.standing() ? 0.0f : math::min(1.0f, nearest.velocity.length() / TICK_RUN);
+        running += (pace - running) * ease(14.0f, dt);
+        AudioSource feet = skitter.audioSource;
+        feet.volume = 0.9f * running;
+        if (nearest is null)
+            return;
+        skitter.transform.position = nearest.chest();
+        feet.pitch = 0.75f + 0.35f * running;
     }
 
     void show(Rounds@ rounds, Body@ ear, float dt)
@@ -59,7 +78,7 @@ class Voices
             // as one sound, and half of each would be louder than all of either.
             a.volume = loud * front;
             b.volume = loud * (1.0f - front);
-            float pitch = (r.owner.person ? 1.0f : 0.80f) * (1.0f + 0.30f * warning[v] * warning[v]);
+            float pitch = (r.owner.person ? 1.0f : r.low ? 0.60f : 0.80f) * (1.0f + 0.30f * warning[v] * warning[v]);
             a.pitch = pitch;
             b.pitch = pitch;
         }

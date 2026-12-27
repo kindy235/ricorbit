@@ -3,26 +3,52 @@
 // A round's entity, and the parts of it that come and go.
 class RoundLook
 {
-    Entity whole;
-    Entity[] body;
-    Entity beam;                // over one of the player's, while it lies
-    Flight was = SPARE;
-    bool known = false;
+    private Entity whole;
+    private Entity[] body;
+    private Entity beam;        // over one of the player's, while it lies
+    private Prefab usual;
+    private Prefab low;         // for one at the knee
+    private bool isLow = false;
+    private Flight was = SPARE;
+    private bool known = false;
+
+    RoundLook(const Prefab &in usual_, const Prefab &in low_)
+    {
+        usual = usual_;
+        low = low_;
+        wear(false);
+    }
+
+    private void wear(bool asLow)
+    {
+        if (whole.valid)
+            whole.destroy();
+        isLow = asLow;
+        whole = scene::spawn(asLow ? low : usual, vec3(0));
+        body.resize(0);
+        body.insertLast(partOf(whole, "Round Core"));
+        body.insertLast(partOf(whole, "Round Glow"));
+        beam = partOf(whole, "Round Beam");
+        known = false;
+    }
 
     void show(Round@ r)
     {
+        if (r.flying() && r.low != isLow)
+            wear(r.low);
         if (!known || was != r.flight)
         {
             known = true;
             was = r.flight;
             // Hiding an entity leaves what hangs from it, so each part is told.
-            whole.visible = was != SPARE;
+            bool seen = was != SPARE && was != CARRIED;
+            whole.visible = seen;
             for (uint i = 0; i < body.length(); ++i)
-                body[i].visible = was != SPARE;
+                body[i].visible = seen;
             if (beam.valid)
                 beam.visible = was == LYING;
         }
-        if (was == SPARE)
+        if (was == SPARE || was == CARRIED)
             return;
         Transform t = whole.transform;
         t.position = r.at;
@@ -44,13 +70,13 @@ class View
     private Entity hit;
     private Entity waveText;
     private Entity[] marks;
+    private Entity[] lowMarks;
     private Entity[] chambers;
     private Entity[] hearts;
     private RoundLook@[] rounds;
     private MachineLook@[] machines;
     private MachineLook@[] wrecks;
-    private Prefab machine;
-    private Prefab walker;
+    private Prefab[] kinds;
     private Gun gun;
     private Lights lights;
     private Voices voices;
@@ -59,10 +85,15 @@ class View
     private Pool dust;
     private Pool blue;
     private string[] soundNames = {"Fire", "Land", "Grasp", "Caught", "Stopped", "Empty", "Struck", "Broke", "Charging",
-                                   "Wave", "Still", "Lost", "Fall", "Step"};
-    private float[] levels = {0.7f, 0.7f, 0.5f, 0.8f, 0.9f, 0.6f, 0.9f, 1.0f, 0.55f, 0.5f, 0.5f, 0.6f, 0.8f, 0.30f};
+                                   "Wave", "Still", "Lost", "Fall", "Step", "Taken"};
+    private float[] levels = {0.7f, 0.7f, 0.5f, 0.8f, 0.9f, 0.6f, 0.9f, 1.0f, 0.55f, 0.5f, 0.5f, 0.6f, 0.8f, 0.30f, 0.9f};
     private Pool@[] sounds;
-    private bool toldOfWalkers = false;
+    // What a kind that has not been met yet asks for.
+    private string[] answers = {"", "", "ONE WALKS BEHIND A SHIELD.\nTURN YOUR BACK ON IT, AND FIRE.",
+                                "TICKS RUN UNDER WHAT ORBITS.\nAIM LOW, AND STEP OUT OF THE LEAP.",
+                                "A SCYTHE CUTS AT THE KNEE.\nDO NOT DUCK. JUMP.",
+                                "A MAGPIE TAKES WHAT LIES ABOUT.\nFOLLOW THE LIGHT, AND CATCH IT."};
+    private bool[] told;
     private float normal = 0.0f;        // how wide the view is when nothing happens
     private float rush = 0.0f;
     private float shake = 0.0f;
@@ -75,10 +106,11 @@ class View
     private float messageFor = 0.0f;
     private float fallen = 0.0f;
 
-    void prepare(const Prefab &in mine, const Prefab &in theirs, const Prefab &in machine_, const Prefab &in walker_)
+    // `kinds_` has the prefab of each kind of machine, at its number.
+    void prepare(const Prefab &in mine, const Prefab &in theirs, const Prefab &in low, Prefab[]@ kinds_)
     {
-        machine = machine_;
-        walker = walker_;
+        kinds = kinds_;
+        told.resize(KINDS);
         camera = scene::find("Camera");
         glass = scene::find("Glass");
         message = scene::find("Message");
@@ -87,15 +119,9 @@ class View
         waveText = scene::find("Wave Text");
         normal = camera::fieldOfView;
         for (int i = 0; i < ROUND_SLOTS; ++i)
-        {
-            RoundLook look;
-            look.whole = scene::spawn(i < PLAYER_SLOTS ? mine : theirs, vec3(0));
-            look.body.insertLast(partOf(look.whole, "Round Core"));
-            look.body.insertLast(partOf(look.whole, "Round Glow"));
-            look.beam = partOf(look.whole, "Round Beam");
-            rounds.insertLast(look);
-        }
+            rounds.insertLast(RoundLook(i < PLAYER_SLOTS ? mine : theirs, low));
         marks = scene::findAll("Mark");
+        lowMarks = scene::findAll("Low Mark");
         for (int i = 1; i <= MAGAZINE; ++i)
             chambers.insertLast(scene::find("Chamber " + i));
         for (int i = 1; i <= PLAYER_HEALTH; ++i)
@@ -135,6 +161,7 @@ class View
         gun.show(match.player, dt);
         lights.show(match.rounds, match.player.eye(), dt);
         voices.show(match.rounds, match.player, dt);
+        voices.showFeet(match.bodies, match.player, dt);
 
         messageFor -= dt;
         vec4 tint = message.text.color;
@@ -186,8 +213,8 @@ class View
             }
             else
             {
-                play("Fire", e.at, 1.0f, 0.78f);
-                lights.flash(e.at, vec3(1.0f, 0.25f, 0.10f), 14.0f, 0.12f);
+                play("Fire", e.at, 1.0f, e.who.low ? 0.55f : 0.78f);
+                lights.flash(e.at, e.who.low ? vec3(0.75f, 0.2f, 1.0f) : vec3(1.0f, 0.25f, 0.10f), 14.0f, 0.12f);
                 for (uint i = 0; i < machines.length(); ++i)
                     if (machines[i].body is e.who)
                         machines[i].fired();
@@ -222,10 +249,21 @@ class View
             break;
         case FETCHED: play("Caught", e.at, 0.4f, 1.5f); break;
         case EMPTY: play("Empty", e.at); break;
-        case CHARGING: play("Charging", e.at, 1.0f, e.who.shielded ? 0.7f : 1.0f); break;
+        case TAKEN:
+            play("Taken", e.at);
+            gold.burst(e.at, 10);
+            break;
+        case SEIZED:
+            play("Caught", e.at);
+            gun.reached();
+            break;
+        case CHARGING: play("Charging", e.at, 1.0f, whine(e.who.kind)); break;
         case TOUCHED:
             if (!mine)
+            {
+                dust.burst(e.at, 8);
                 break;
+            }
             play("Step", e.at, 2.2f, 0.65f);
             gun.landed(e.amount);
             dip = math::min(1.0f, e.amount / 8.0f);
@@ -248,7 +286,7 @@ class View
                 rumble(1.0f, 1.0f, 0.5f);
                 break;
             }
-            play("Broke", e.at, 1.0f, e.who.shielded ? 0.82f : 1.0f);
+            play("Broke", e.at, 1.0f, e.who.shielded ? 0.82f : e.who.frail ? 1.35f : 1.0f);
             gold.burst(e.at, 40);
             red.burst(e.at, 60);
             if (e.who.shielded)
@@ -267,10 +305,11 @@ class View
         case WAVE_CAME:
             play("Wave", e.at * RADIUS, 1.0f, 1.0f);
             waveText.text.content = "WAVE " + match.wave;
-            if (e.amount > 0.0f && !toldOfWalkers)
             {
-                toldOfWalkers = true;
-                say("ONE WALKS BEHIND A SHIELD.\nTURN YOUR BACK ON IT, AND FIRE.", 6.0f);
+                uint newest = uint(e.amount);
+                if (answers[newest].length() > 0 && !told[newest])
+                    say(answers[newest], 6.0f);
+                told[newest] = true;
             }
             break;
         case WAVE_GONE:
@@ -290,6 +329,12 @@ class View
             say("WAVE " + match.wave + ", " + match.broken + " BROKEN\nFIRE TO GO AGAIN", 600.0f);
             break;
         }
+    }
+
+    // How high each kind's warning is: a tick's is short, and a scythe's is slow.
+    private float whine(Kind kind)
+    {
+        return kind == WALKER ? 0.7f : kind == TICK ? 1.8f : kind == SCYTHE ? 0.5f : 1.0f;
     }
 
     private void look(Survival@ match, float dt)
@@ -360,7 +405,7 @@ class View
         for (uint i = 0; i < machines.length(); ++i)
             if (machines[i].body is b)
                 return machines[i];
-        MachineLook made(b, scene::spawn(b.shielded ? walker : machine, b.at(0.0f)));
+        MachineLook made(b, scene::spawn(kinds[b.kind], b.at(0.0f)));
         machines.insertLast(made);
         return made;
     }
@@ -379,28 +424,44 @@ class View
     }
 
     // Arrowheads round the crosshair for what is about to arrive unseen: up is
-    // ahead, down is behind.
+    // ahead, down is behind. One with a bar under it is a round to jump.
     private void showMarks(Survival@ match)
     {
         Body@ p = match.player;
         uint used = 0;
-        for (uint i = 0; i < match.rounds.all.length() && used < marks.length(); ++i)
+        uint usedLow = 0;
+        for (uint i = 0; i < match.rounds.all.length(); ++i)
         {
             Round@ r = match.rounds.all[i];
             float due = match.rounds.passes(r, p.up, 1.6f);
             if (due < 0.0f || due > 1.5f || match.over)
                 continue;
-            vec3 to = r.at - p.eye();
-            float angle = math::atan2(dot(to, p.right()), dot(to, p.ahead));
             float near = 1.0f - due / 1.5f;
-            Entity mark = marks[used++];
-            mark.transform.position = vec3(math::sin(angle), math::cos(angle), 0) * (0.17f - 0.05f * near) + vec3(0, 0, -1);
-            mark.transform.rotation = quat(-angle, vec3(0, 0, 1));
-            mark.sprite.tint = r.owner.person ? vec4(1.0f, 0.78f, 0.35f, 0.25f + 0.75f * near)
-                                              : vec4(1.0f, 0.25f, 0.15f, 0.25f + 0.75f * near);
+            if (r.low && usedLow < lowMarks.length())
+                point(lowMarks[usedLow++], p, r.at, near, vec3(0.85f, 0.35f, 1.3f));
+            else if (!r.low && used < marks.length())
+                point(marks[used++], p, r.at, near, r.owner.person ? vec3(1.0f, 0.78f, 0.35f) : vec3(1.0f, 0.25f, 0.15f));
+        }
+        for (uint i = 0; i < match.bodies.length() && used < marks.length() && !match.over; ++i)
+        {
+            Body@ b = match.bodies[i];
+            float far = b.kind == TICK ? walk(b.up, p.up) : 100.0f;
+            if (far < TICK_WARNS && dot((b.chest() - p.eye()).normalized(), p.look()) < 0.75f)
+                point(marks[used++], p, b.chest(), 1.0f - far / TICK_WARNS, vec3(0.75f, 1.2f, 0.15f));
         }
         for (uint i = used; i < marks.length(); ++i)
             marks[i].sprite.tint = vec4(0);
+        for (uint i = usedLow; i < lowMarks.length(); ++i)
+            lowMarks[i].sprite.tint = vec4(0);
+    }
+
+    private void point(Entity mark, Body@ p, const vec3 &in at, float near, const vec3 &in tint)
+    {
+        vec3 to = at - p.eye();
+        float angle = math::atan2(dot(to, p.right()), dot(to, p.ahead));
+        mark.transform.position = vec3(math::sin(angle), math::cos(angle), 0) * (0.17f - 0.05f * near) + vec3(0, 0, -1);
+        mark.transform.rotation = quat(-angle, vec3(0, 0, 1));
+        mark.sprite.tint = vec4(tint.x, tint.y, tint.z, 0.25f + 0.75f * near);
     }
 
     private void showCounts(Body@ p)

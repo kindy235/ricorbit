@@ -14,6 +14,7 @@ class Command
 // Somebody standing on the moon.
 class Body
 {
+    Kind kind = PERSON;             // kinds.as fills in the rest from it
     bool person = false;
     vec3 up = vec3(0, -1, 0);       // where it is on the ground
     vec3 ahead = vec3(0, 0, 1);     // where it faces, along the ground
@@ -21,14 +22,23 @@ class Body
     float height = 0.0f;            // of its feet
     float rise = 0.0f;
     float tall = TALL;
+    float stands = TALL;            // how tall it is when it does not crouch
     float speed = RUN;
+    float spring = JUMP;
+    float lunge = 0.0f;             // how fast a jump throws it ahead, and then it hurts who it meets
     vec3 velocity;                  // along the ground
     int health = 1;
+    int hurts = 0;                  // times it was hurt
     bool shielded = false;          // from what comes at its face
+    bool frail = false;             // small enough to be broken by hand
+    bool seized = false;            // and was
+    bool low = false;               // fires along the ground, at the knee
     int gun = 0;                    // rounds in it
+    int holds = 0;                  // and how many it has room for
     float roundSpeed = 0.0f;
     float sinceFired = 10.0f;
     float sinceGrasp = 10.0f;
+    float sinceLeapt = 10.0f;
     float safe = 0.0f;
     Body@ brokenBy;                 // whose round was the last it took
     vec3 blow;                      // and how it was flying
@@ -39,6 +49,7 @@ class Body
     vec3 at(float above) { return up * (RADIUS + height + above); }
     vec3 eye() { return at(tall - EYE_BELOW_TOP); }
     vec3 chest() { return at(tall * 0.62f); }
+    vec3 muzzle() { return low ? at(KNEE) : eye() - up * 0.08f; }
     bool standing() { return height <= 0.0f && rise <= 0.0f; }
     bool crouching() { return tall < 0.5f * (TALL + CROUCHED); }
     bool grasping() { return sinceGrasp < CATCH_LASTS; }
@@ -47,11 +58,12 @@ class Body
     {
         sinceFired += dt;
         sinceGrasp += dt;
+        sinceLeapt += dt;
         safe = math::max(0.0f, safe - dt);
 
         ahead = (ahead * math::cos(c.turn) + right() * math::sin(c.turn)).normalized();
         pitch = math::clamp(pitch + c.tilt, -1.45f, 1.45f);
-        tall = math::lerp(tall, c.crouch ? CROUCHED : TALL, ease(16.0f, dt));
+        tall = math::lerp(tall, c.crouch ? CROUCHED : stands, ease(16.0f, dt));
 
         vec3 wish = right() * c.move.x + ahead * c.move.y;
         if (wish.length() > 1.0f)
@@ -61,7 +73,10 @@ class Body
 
         if (c.jump && standing())
         {
-            rise = JUMP;
+            rise = spring;
+            sinceLeapt = 0.0f;
+            if (lunge > 0.0f)
+                velocity = ahead * lunge;
             events.add(JUMPED, at(0.0f), this);
         }
         // Half of the change before the move and half after, so a jump is as
@@ -98,6 +113,33 @@ class Body
         up = (rolled(post, way, room / RADIUS) * post).normalized();
         velocity = alongGround(velocity, up);
         ahead = alongGround(ahead, up).normalized();
+    }
+
+    // A hit, whatever it was. False when it is too soon after the last.
+    bool hurt(Body@ by, const vec3 &in how)
+    {
+        if (safe > 0.0f || health <= 0)
+            return false;
+        health -= 1;
+        hurts += 1;
+        safe = SAFE_SECONDS;
+        @brokenBy = by;
+        blow = how;
+        return true;
+    }
+
+    // Whether the two are in the same place.
+    bool meets(Body@ other)
+    {
+        return walk(up, other.up) < 2.0f * GIRTH + 0.1f && height < other.height + other.tall &&
+               other.height < height + tall;
+    }
+
+    // Whether it has its hand out to something `where` it can reach and see.
+    bool reachesFor(const vec3 &in where, const vec3 &in from)
+    {
+        return grasping() && (where - chest()).length() < CATCH_REACH &&
+               dot((from - eye()).normalized(), look()) > CATCH_FACING;
     }
 
     // How near a round that went from `a` to `b` came to it, less its girth:

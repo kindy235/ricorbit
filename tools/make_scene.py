@@ -242,11 +242,16 @@ def make_materials(ed):
     glow('sun', (1.0, 0.92, 0.78), 60.0)
     glow('round_mine', (1.0, 0.62, 0.20), 9.0)
     glow('round_theirs', (1.0, 0.14, 0.06), 9.0)
+    glow('round_low', (0.72, 0.14, 1.0), 9.0)
     material('shield', {'albedo': [0.06, 0.20, 0.30, 1.0], 'emissiveColor': [0.10, 0.55, 1.0],
                         'metallicRoughnessAoEmission': [0.3, 0.35, 1.0, 0.16]})
     glow('core', (0.15, 0.65, 1.0), 8.0)
     glow('beam', (1.0, 0.62, 0.20), 2.5)
-    glow('eye', (1.0, 0.18, 0.06), 6.0)
+    material('blade', {'albedo': [0.10, 0.05, 0.16, 1.0], 'emissiveColor': [0.62, 0.16, 1.0],
+                       'metallicRoughnessAoEmission': [0.5, 0.30, 1.0, 0.9]})
+    for kind, colour in (('eye', (1.0, 0.18, 0.06)), ('eye_tick', (0.60, 1.0, 0.06)), ('eye_scythe', (0.72, 0.14, 1.0)),
+                         ('eye_magpie', (0.85, 0.90, 1.0))):
+        glow(kind, colour, 6.0)
     glow('beacon_a', (0.20, 0.75, 1.0), 6.0)
     glow('beacon_b', (0.55, 0.35, 1.0), 6.0)
     ed.remove(carrier)
@@ -259,7 +264,8 @@ def make_materials(ed):
 def make_prefabs(ed, m):
     p = {}
     size = tuning('ROUND_SIZE')
-    for field, material, tint in (('mine', 'round_mine', [1.5, 0.80, 0.24, 0.75]), ('theirs', 'round_theirs', [1.7, 0.24, 0.09, 0.8])):
+    for field, material, tint in (('mine', 'round_mine', [1.5, 0.80, 0.24, 0.75]), ('theirs', 'round_theirs', [1.7, 0.24, 0.09, 0.8]),
+                                  ('low', 'round_low', [1.2, 0.22, 1.7, 0.8])):
         # Longer than it is wide, along the way it flies.
         r = ed.entity('Round')
         ball = ed.ball('Round Core', size, m[material], r)
@@ -272,23 +278,32 @@ def make_prefabs(ed, m):
                    scale=[0.045, tuning('BEAM_TALL') * 0.5, 0.225])
         p[field] = ed.prefab(r, 'round_' + field)
 
-    for field in ('machine', 'walker'):
-        p[field] = make_machine(ed, m, field)
+    for kind in ('lantern', 'walker', 'tick', 'scythe', 'magpie'):
+        p[kind] = make_machine(ed, m, kind)
     return p
 
 
 def make_machine(ed, m, kind):
-    """Its parts, each where the living machine has it: they are what it breaks into."""
+    """Its parts, each where the living machine has it: they are what it breaks
+    into. The names are what machines.as finds them by."""
     machine = ed.entity('Machine')
-    ed.place(ed.model('Machine Hull', 'hull', m['machine'], machine), at(0.0, 1.30, 0.0))
-    for i in range(3):
-        a = 2.0 * math.pi * i / 3.0 + math.pi / 6.0
-        ed.place(ed.model('Machine Leg', 'leg', m['machine'], machine), at(0.22 * math.cos(a), 1.05, -0.22 * math.sin(a)),
-                 rotation=[0.0, math.sin(a / 2.0), 0.0, math.cos(a / 2.0)])
-    eye = ed.ball('Machine Lens', 0.17, m['eye'], machine)
-    ed.place(eye, at(0.0, 1.42, -0.36), 0.17)
-    glow = ed.sprite('Machine Eye', 'glow', [0.9, 0.9], [1.6, 0.35, 0.12, 0.75], machine)
-    ed.place(glow, at(0.0, 1.42, -0.56))
+
+    def legs(model, count, out, high, start):
+        for i in range(count):
+            a = 2.0 * math.pi * i / count + start
+            ed.place(ed.model('Machine Leg', model, m['machine'], machine), at(out * math.cos(a), high, -out * math.sin(a)),
+                     rotation=[0.0, math.sin(a / 2.0), 0.0, math.cos(a / 2.0)])
+
+    def eye(material, radius, high, ahead, size, tint):
+        lens = ed.ball('Machine Lens', radius, m[material], machine)
+        ed.place(lens, at(0.0, high, -ahead), radius)
+        glow = ed.sprite('Machine Eye', 'glow', [size, size], tint, machine)
+        ed.place(glow, at(0.0, high, -ahead - 0.20))
+
+    if kind in ('lantern', 'walker'):
+        ed.place(ed.model('Machine Hull', 'hull', m['machine'], machine), at(0.0, 1.30, 0.0))
+        legs('leg', 3, 0.22, 1.05, math.pi / 6.0)
+        eye('eye', 0.17, 1.42, 0.36, 0.9, [1.6, 0.35, 0.12, 0.75])
     if kind == 'walker':
         ed.model('Walker Shield', 'shield', m['shield'], machine)
         # On its back, where it can be hurt.
@@ -296,6 +311,26 @@ def make_machine(ed, m, kind):
         ed.place(core, at(0.0, 1.30, 0.44), 0.16)
         glow = ed.sprite('Walker Glow', 'glow', [1.6, 1.6], [0.15, 0.7, 1.4, 0.7], machine)
         ed.place(glow, at(0.0, 1.30, 0.62))
+    if kind == 'tick':
+        ed.place(ed.model('Machine Hull', 'tick', m['machine'], machine), at(0.0, 0.34, 0.0))
+        legs('tick_leg', 6, 0.30, 0.33, 0.0)              # none before its eye
+        eye('eye_tick', 0.11, 0.37, 0.36, 0.75, [0.95, 1.5, 0.12, 0.75])
+    if kind == 'scythe':
+        ed.place(ed.model('Machine Hull', 'scythe', m['machine'], machine), at(0.0, 1.20, 0.0))
+        legs('leg', 3, 0.14, 1.05, math.pi / 6.0)       # and none before the blade
+        ed.place(ed.model('Scythe Blade', 'blade', m['blade'], machine), at(0.0, tuning('KNEE'), 0.0))
+        eye('eye_scythe', 0.13, tuning('KNEE') + 0.10, 0.26, 0.9, [1.2, 0.25, 1.7, 0.75])
+    if kind == 'magpie':
+        ed.place(ed.model('Machine Hull', 'magpie', m['machine'], machine), at(0.0, 1.12, 0.0))
+        legs('leg', 2, 0.08, 1.05, 0.0)
+        eye('eye_magpie', 0.09, 1.28, 0.33, 0.6, [1.3, 1.3, 1.5, 0.7])
+        for i in range(int(tuning('MAGPIE_HOLDS'))):
+            one = ed.ball('Magpie Round', 0.075, m['round_mine'], machine)
+            ed.place(one, at(0.09 * (1 if i % 2 else -1), 1.41 - 0.035 * (i // 2), 0.0 + 0.17 * (i // 2)), 0.075)
+        # The light that stands over a round on the ground goes with it.
+        tall = tuning('BEAM_TALL')
+        beam = ed.ball('Magpie Beam', 1.0, m['beam'], machine)
+        ed.set(beam, 'TransformComponent', translation=at(0.0, 1.4 + tall * 0.5, 0.15), scale=[0.045, tall * 0.5, 0.045])
     return ed.prefab(machine, kind)
 
 
@@ -386,7 +421,7 @@ def make_effects(ed):
             ed.set(e, 'AudioSourceComponent', **dict(dict(
                 spatial=spatial, volume=volume, pitch=pitch, looping=False, playOnStart=False, minDistance=3.0,
                 maxDistance=60.0, dopplerFactor=0.0), **more))
-    # The mixer has 32 voices and every source holds one from the start. How loud
+    # The mixer has 32 voices and every source holds one from the start: all are taken. How loud
     # and how high each plays is view.as's to say, as it plays it.
     sound('Fire Sound', 'fire', 0.7, 3)
     sound('Land Sound', 'land', 0.7, 2)
@@ -402,6 +437,9 @@ def make_effects(ed):
     sound('Lost Sound', 'lost', 0.6, 1, spatial=False)
     sound('Fall Sound', 'fall', 0.8, 2, minDistance=2.0)
     sound('Step Sound', 'step', 0.3, 1, spatial=False)
+    sound('Taken Sound', 'taken', 0.9, 1, minDistance=5.0)
+    # Heard from 15 m behind you, or it is no warning.
+    sound('Skitter', 'skitter', 0.0, 1, looping=True, playOnStart=True, minDistance=7.0, maxDistance=60.0)
     # The voices of the five nearest rounds, each as it is and as it is behind
     # you. They are carried from round to round, and start silent. They grow
     # fainter all the way to the far side of the moon, so nearer is always louder.
@@ -452,9 +490,10 @@ def make_camera(ed, camera, m):
     # Red over everything, for the moment after a hit.
     hurt = ed.sprite('Hurt', None, [6.0, 4.0], [0.0, 0.0, 0.0, 0.0], glass, billboard='none')
     ed.place(hurt, [0.0, 0.0, -1.1])
-    for _ in range(6):
-        mark = ed.sprite('Mark', 'mark', [0.05, 0.05], [0.0, 0.0, 0.0, 0.0], glass, billboard='none')
-        ed.place(mark, [0.0, 0.0, -1.0])
+    for name, image, count, size in (('Mark', 'mark', 6, 0.05), ('Low Mark', 'mark_low', 3, 0.066)):
+        for _ in range(count):
+            mark = ed.sprite(name, image, [size, size], [0.0, 0.0, 0.0, 0.0], glass, billboard='none')
+            ed.place(mark, [0.0, 0.0, -1.0])
     ed.words('Message', '', 0.055, [1.0, 0.90, 0.74, 0.0], glass, [0.0, 0.32, -1.0])
 
 

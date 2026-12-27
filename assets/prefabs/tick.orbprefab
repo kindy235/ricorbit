@@ -7,11 +7,14 @@
                 3,
                 4,
                 5,
-                6
+                6,
+                7,
+                8,
+                9
             ],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "992a9d62-7392-4082-899e-7ac725be0b2b"
+                    "id": "7a838408-b6f9-4b9e-948c-000b35ffa60e"
                 },
                 "TagComponent": {
                     "tag": "Machine"
@@ -43,14 +46,14 @@
                 "BoundingBoxComponent": {
                     "autoCompute": true,
                     "max": [
-                        0.4804173707962036,
-                        -0.85999995470047,
-                        0.4804173707962036
+                        0.40946972370147705,
+                        -0.21000000834465027,
+                        0.41999998688697815
                     ],
                     "min": [
-                        -0.4804173707962036,
-                        -1.7999999523162842,
-                        -0.4804173707962036
+                        -0.40946972370147705,
+                        -0.5799999833106995,
+                        -0.37840691208839417
                     ]
                 },
                 "MaterialComponent": {
@@ -61,18 +64,18 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "assets/models/hull.glb",
+                        "name": "assets/models/tick.glb",
                         "params": {
                             "data": {
-                                "asset": "478ae75e-d904-46f0-9472-4a00f8e56bee",
-                                "path": "assets/models/hull.glb"
+                                "asset": "e807441c-09a2-4b42-9f6a-74511a66508a",
+                                "path": "assets/models/tick.glb"
                             },
                             "type": "file"
                         }
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "24c4f872-feea-406b-b7ad-75da78a7ce27"
+                    "id": "ea21afd8-bcea-42ab-83b4-856e29a00d65"
                 },
                 "TagComponent": {
                     "tag": "Machine Hull"
@@ -91,7 +94,7 @@
                     ],
                     "translation": [
                         0.0,
-                        -1.2999999523162842,
+                        -0.3400000035762787,
                         0.0
                     ]
                 },
@@ -110,14 +113,14 @@
                 "BoundingBoxComponent": {
                     "autoCompute": true,
                     "max": [
-                        0.609237015247345,
-                        0.0,
-                        -0.059770528227090836
+                        0.6880000233650208,
+                        -0.010000020265579224,
+                        0.03500000014901161
                     ],
                     "min": [
-                        0.16152559220790863,
-                        -1.0999999046325684,
-                        -0.3852294683456421
+                        0.30000001192092896,
+                        -0.4880000352859497,
+                        -0.03500000014901161
                     ]
                 },
                 "MaterialComponent": {
@@ -128,18 +131,18 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "assets/models/leg.glb",
+                        "name": "assets/models/tick_leg.glb",
                         "params": {
                             "data": {
-                                "asset": "3e2ce8eb-0d7d-49fc-849b-38926754f8b6",
-                                "path": "assets/models/leg.glb"
+                                "asset": "bff5e49d-4f3a-4491-b4fe-1ad8bf3539d2",
+                                "path": "assets/models/tick_leg.glb"
                             },
                             "type": "file"
                         }
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "61db86ba-61b1-4623-b143-f36544f3ba80"
+                    "id": "9b4fdb20-bbff-49e7-be75-d4e78bbb17a8"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -147,9 +150,9 @@
                 "TransformComponent": {
                     "rotation": [
                         0.0,
-                        0.258819043636322,
                         0.0,
-                        0.9659258127212524
+                        0.0,
+                        1.0
                     ],
                     "scale": [
                         1.0,
@@ -157,9 +160,9 @@
                         1.0
                     ],
                     "translation": [
-                        0.1905255913734436,
-                        -1.0499999523162842,
-                        -0.10999999940395355
+                        0.30000001192092896,
+                        -0.33000001311302185,
+                        -0.0
                     ]
                 },
                 "VisibilityComponent": {
@@ -177,14 +180,14 @@
                 "BoundingBoxComponent": {
                     "autoCompute": true,
                     "max": [
-                        -0.16152559220790863,
-                        0.0,
-                        -0.059770531952381134
+                        0.3743109107017517,
+                        -0.010000020265579224,
+                        -0.2423076182603836
                     ],
                     "min": [
-                        -0.6092369556427002,
-                        -1.0999999046325684,
-                        -0.3852294683456421
+                        0.11968912184238434,
+                        -0.4880000352859497,
+                        -0.6133254766464233
                     ]
                 },
                 "MaterialComponent": {
@@ -195,18 +198,18 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "assets/models/leg.glb",
+                        "name": "assets/models/tick_leg.glb",
                         "params": {
                             "data": {
-                                "asset": "3e2ce8eb-0d7d-49fc-849b-38926754f8b6",
-                                "path": "assets/models/leg.glb"
+                                "asset": "bff5e49d-4f3a-4491-b4fe-1ad8bf3539d2",
+                                "path": "assets/models/tick_leg.glb"
                             },
                             "type": "file"
                         }
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "9e2f67c8-cc08-4de6-9a1b-b1130332f58e"
+                    "id": "b819fc2d-1e5a-4f00-901c-9e2a773a13d5"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -214,9 +217,9 @@
                 "TransformComponent": {
                     "rotation": [
                         0.0,
-                        0.9659258127212524,
+                        0.5,
                         0.0,
-                        0.258819043636322
+                        0.8660253882408142
                     ],
                     "scale": [
                         1.0,
@@ -224,9 +227,9 @@
                         1.0
                     ],
                     "translation": [
-                        -0.1905255913734436,
-                        -1.0499999523162842,
-                        -0.10999999940395355
+                        0.15000000596046448,
+                        -0.33000001311302185,
+                        -0.25980761647224426
                     ]
                 },
                 "VisibilityComponent": {
@@ -244,14 +247,14 @@
                 "BoundingBoxComponent": {
                     "autoCompute": true,
                     "max": [
-                        0.05800002068281174,
-                        0.0,
-                        0.6699999570846558
+                        -0.11968912184238434,
+                        -0.010000020265579224,
+                        -0.2423076182603836
                     ],
                     "min": [
-                        -0.05799999460577965,
-                        -1.0999999046325684,
-                        0.2199999988079071
+                        -0.3743109107017517,
+                        -0.4880000352859497,
+                        -0.6133254766464233
                     ]
                 },
                 "MaterialComponent": {
@@ -262,18 +265,18 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "assets/models/leg.glb",
+                        "name": "assets/models/tick_leg.glb",
                         "params": {
                             "data": {
-                                "asset": "3e2ce8eb-0d7d-49fc-849b-38926754f8b6",
-                                "path": "assets/models/leg.glb"
+                                "asset": "bff5e49d-4f3a-4491-b4fe-1ad8bf3539d2",
+                                "path": "assets/models/tick_leg.glb"
                             },
                             "type": "file"
                         }
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "763adcd8-0a37-411b-a9ae-d8f5957c26e7"
+                    "id": "e1c372fb-96d8-43d3-808d-9601d130a4a1"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -281,9 +284,9 @@
                 "TransformComponent": {
                     "rotation": [
                         0.0,
-                        0.7071067690849304,
+                        0.8660253882408142,
                         0.0,
-                        -0.7071067690849304
+                        0.5
                     ],
                     "scale": [
                         1.0,
@@ -291,9 +294,9 @@
                         1.0
                     ],
                     "translation": [
-                        -4.041334481182156e-17,
-                        -1.0499999523162842,
-                        0.2199999988079071
+                        -0.15000000596046448,
+                        -0.33000001311302185,
+                        -0.25980761647224426
                     ]
                 },
                 "VisibilityComponent": {
@@ -311,25 +314,226 @@
                 "BoundingBoxComponent": {
                     "autoCompute": true,
                     "max": [
-                        0.17000000178813934,
-                        -1.25,
-                        -0.1900000125169754
+                        -0.30000001192092896,
+                        -0.010000020265579224,
+                        0.03500000014901161
                     ],
                     "min": [
-                        -0.17000000178813934,
-                        -1.5899999141693115,
-                        -0.5300000309944153
+                        -0.6880000233650208,
+                        -0.4880000352859497,
+                        -0.03500000014901161
                     ]
                 },
                 "MaterialComponent": {
                     "file": {
-                        "asset": "6b1a7727-36e0-473d-84cf-039974921c6c",
-                        "path": "assets/materials/eye.orbmat"
+                        "asset": "3efda99e-84be-4f80-8dc9-64643eb09d8c",
+                        "path": "assets/materials/machine.orbmat"
                     }
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 52c99689",
+                        "name": "assets/models/tick_leg.glb",
+                        "params": {
+                            "data": {
+                                "asset": "bff5e49d-4f3a-4491-b4fe-1ad8bf3539d2",
+                                "path": "assets/models/tick_leg.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "b6868054-4337-4ca9-8d6c-c64ec4472c70"
+                },
+                "TagComponent": {
+                    "tag": "Machine Leg"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        1.0,
+                        0.0,
+                        6.123234262925839e-17
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -0.30000001192092896,
+                        -0.33000001311302185,
+                        -3.6739405577555036e-17
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Leg"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        -0.11968912184238434,
+                        -0.010000020265579224,
+                        0.6133254766464233
+                    ],
+                    "min": [
+                        -0.3743109107017517,
+                        -0.4880000352859497,
+                        0.2423076182603836
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "3efda99e-84be-4f80-8dc9-64643eb09d8c",
+                        "path": "assets/materials/machine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/tick_leg.glb",
+                        "params": {
+                            "data": {
+                                "asset": "bff5e49d-4f3a-4491-b4fe-1ad8bf3539d2",
+                                "path": "assets/models/tick_leg.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "74b55fbf-be9d-44bc-bc6c-17ab8d2d1519"
+                },
+                "TagComponent": {
+                    "tag": "Machine Leg"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.8660253882408142,
+                        0.0,
+                        -0.5
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -0.15000000596046448,
+                        -0.33000001311302185,
+                        0.25980761647224426
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Leg"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.3743109107017517,
+                        -0.010000020265579224,
+                        0.6133254766464233
+                    ],
+                    "min": [
+                        0.11968912184238434,
+                        -0.4880000352859497,
+                        0.2423076182603836
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "3efda99e-84be-4f80-8dc9-64643eb09d8c",
+                        "path": "assets/materials/machine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/tick_leg.glb",
+                        "params": {
+                            "data": {
+                                "asset": "bff5e49d-4f3a-4491-b4fe-1ad8bf3539d2",
+                                "path": "assets/models/tick_leg.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "37bb4977-e92a-48b1-a359-648f137bd860"
+                },
+                "TagComponent": {
+                    "tag": "Machine Leg"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.5,
+                        0.0,
+                        -0.8660253882408142
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.15000000596046448,
+                        -0.33000001311302185,
+                        0.25980761647224426
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Leg"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.10999999940395355,
+                        -0.25999999046325684,
+                        -0.25
+                    ],
+                    "min": [
+                        -0.10999999940395355,
+                        -0.48000001907348633,
+                        -0.4700000286102295
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "c1c76f19-25df-4841-b582-7cb20127192a",
+                        "path": "assets/materials/eye_tick.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere a2fac429",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -340,7 +544,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "37ecccc6-f5c6-405c-ab15-f8083709cd4f"
+                    "id": "26833350-737e-4030-8081-a97e0e9e8a77"
                 },
                 "TagComponent": {
                     "tag": "Machine Lens"
@@ -353,13 +557,13 @@
                         1.0
                     ],
                     "scale": [
-                        0.17000000178813934,
-                        0.17000000178813934,
-                        0.17000000178813934
+                        0.10999999940395355,
+                        0.10999999940395355,
+                        0.10999999940395355
                     ],
                     "translation": [
                         0.0,
-                        -1.4199999570846558,
+                        -0.3700000047683716,
                         -0.36000001430511475
                     ]
                 },
@@ -376,7 +580,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "5b5e085c-fa21-4261-93bb-a9c8bd683679"
+                    "id": "e0936b80-896e-4df2-98c8-a2c9894d8dda"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -395,8 +599,8 @@
                         128.0
                     ],
                     "size": [
-                        0.8999999761581421,
-                        0.8999999761581421
+                        0.75,
+                        0.75
                     ],
                     "sizing": "custom",
                     "sortingLayer": "Default",
@@ -419,8 +623,8 @@
                         }
                     },
                     "tint": [
-                        1.600000023841858,
-                        0.3499999940395355,
+                        0.949999988079071,
+                        1.5,
                         0.11999999731779099,
                         0.75
                     ],
@@ -448,7 +652,7 @@
                     ],
                     "translation": [
                         0.0,
-                        -1.4199999570846558,
+                        -0.3700000047683716,
                         -0.5600000023841858
                     ]
                 },

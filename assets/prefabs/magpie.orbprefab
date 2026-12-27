@@ -1,0 +1,876 @@
+{
+    "entities": [
+        {
+            "childIndices": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+            ],
+            "components": {
+                "PrefabLinkComponent": {
+                    "id": "4ba50bd3-e2af-4c58-909c-de2418899320"
+                },
+                "TagComponent": {
+                    "tag": "Machine"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "name": "Machine"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.28999999165534973,
+                        -0.876738429069519,
+                        0.9800000190734863
+                    ],
+                    "min": [
+                        -0.28999999165534973,
+                        -1.3899999856948853,
+                        -0.6800000071525574
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "3efda99e-84be-4f80-8dc9-64643eb09d8c",
+                        "path": "assets/materials/machine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/magpie.glb",
+                        "params": {
+                            "data": {
+                                "asset": "dabf651d-2043-40f6-b19b-80ad86ee6307",
+                                "path": "assets/models/magpie.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "67f5ceac-9a7a-479d-9032-df2aafb4d3f5"
+                },
+                "TagComponent": {
+                    "tag": "Machine Hull"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        -1.1200000047683716,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Hull"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.5299999713897705,
+                        0.0,
+                        0.057999998331069946
+                    ],
+                    "min": [
+                        0.07999999821186066,
+                        -1.0999999046325684,
+                        -0.057999998331069946
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "3efda99e-84be-4f80-8dc9-64643eb09d8c",
+                        "path": "assets/materials/machine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/leg.glb",
+                        "params": {
+                            "data": {
+                                "asset": "3e2ce8eb-0d7d-49fc-849b-38926754f8b6",
+                                "path": "assets/models/leg.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "3c825cfa-a2d4-44d4-991b-a199984ee101"
+                },
+                "TagComponent": {
+                    "tag": "Machine Leg"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.07999999821186066,
+                        -1.0499999523162842,
+                        -0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Leg"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        -0.07999999821186066,
+                        0.0,
+                        0.057999998331069946
+                    ],
+                    "min": [
+                        -0.5299999713897705,
+                        -1.0999999046325684,
+                        -0.057999998331069946
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "3efda99e-84be-4f80-8dc9-64643eb09d8c",
+                        "path": "assets/materials/machine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/leg.glb",
+                        "params": {
+                            "data": {
+                                "asset": "3e2ce8eb-0d7d-49fc-849b-38926754f8b6",
+                                "path": "assets/models/leg.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "58564ce8-be51-4023-9a7a-89726f831e8b"
+                },
+                "TagComponent": {
+                    "tag": "Machine Leg"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        1.0,
+                        0.0,
+                        6.123234262925839e-17
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -0.07999999821186066,
+                        -1.0499999523162842,
+                        -9.797174324372975e-18
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Leg"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.09000000357627869,
+                        -1.1899999380111694,
+                        -0.24000000953674316
+                    ],
+                    "min": [
+                        -0.09000000357627869,
+                        -1.3700000047683716,
+                        -0.42000001668930054
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "de779644-6343-49e1-b9be-9ae34e1ade79",
+                        "path": "assets/materials/eye_magpie.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere 8fed7f2d",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "7a035729-a008-423f-ad11-455a70adffa7"
+                },
+                "TagComponent": {
+                    "tag": "Machine Lens"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.09000000357627869,
+                        0.09000000357627869,
+                        0.09000000357627869
+                    ],
+                    "translation": [
+                        0.0,
+                        -1.2799999713897705,
+                        -0.33000001311302185
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Lens"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "PrefabLinkComponent": {
+                    "id": "b5b47e81-e6cd-4e3a-99bf-4b0ed177f3ec"
+                },
+                "SpriteComponent": {
+                    "billboard": "camera",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        0.6000000238418579,
+                        0.6000000238418579
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/glow.png",
+                        "params": {
+                            "data": {
+                                "asset": "3bf3a34c-703b-4be0-b567-a7db10472990",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/glow.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        1.2999999523162842,
+                        1.2999999523162842,
+                        1.5,
+                        0.699999988079071
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Machine Eye"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        -1.2799999713897705,
+                        -0.5299999713897705
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Eye"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        -0.015000000596046448,
+                        -1.334999918937683,
+                        0.07500000298023224
+                    ],
+                    "min": [
+                        -0.16500000655651093,
+                        -1.4850000143051147,
+                        -0.07500000298023224
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "a9f6550b-6211-4d87-af86-b9dd672bd460",
+                        "path": "assets/materials/round_mine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere a3697899",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "790695b7-4d3f-4155-a583-b96928eb6572"
+                },
+                "TagComponent": {
+                    "tag": "Magpie Round"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.07500000298023224,
+                        0.07500000298023224,
+                        0.07500000298023224
+                    ],
+                    "translation": [
+                        -0.09000000357627869,
+                        -1.409999966621399,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Magpie Round"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.16500000655651093,
+                        -1.334999918937683,
+                        0.07500000298023224
+                    ],
+                    "min": [
+                        0.015000000596046448,
+                        -1.4850000143051147,
+                        -0.07500000298023224
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "a9f6550b-6211-4d87-af86-b9dd672bd460",
+                        "path": "assets/materials/round_mine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere e52c583b",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "ba68213c-0fff-4ce9-8b86-8b8a8a731f96"
+                },
+                "TagComponent": {
+                    "tag": "Magpie Round"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.07500000298023224,
+                        0.07500000298023224,
+                        0.07500000298023224
+                    ],
+                    "translation": [
+                        0.09000000357627869,
+                        -1.409999966621399,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Magpie Round"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        -0.015000000596046448,
+                        -1.2999999523162842,
+                        0.24500000476837158
+                    ],
+                    "min": [
+                        -0.16500000655651093,
+                        -1.4500000476837158,
+                        0.0949999988079071
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "a9f6550b-6211-4d87-af86-b9dd672bd460",
+                        "path": "assets/materials/round_mine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere c7986c3c",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "69600a93-e41e-4375-b73c-f6c7a9743835"
+                },
+                "TagComponent": {
+                    "tag": "Magpie Round"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.07500000298023224,
+                        0.07500000298023224,
+                        0.07500000298023224
+                    ],
+                    "translation": [
+                        -0.09000000357627869,
+                        -1.375,
+                        0.17000000178813934
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Magpie Round"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.16500000655651093,
+                        -1.2999999523162842,
+                        0.24500000476837158
+                    ],
+                    "min": [
+                        0.015000000596046448,
+                        -1.4500000476837158,
+                        0.0949999988079071
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "a9f6550b-6211-4d87-af86-b9dd672bd460",
+                        "path": "assets/materials/round_mine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere dc1a94f9",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "ec848688-1968-48c5-b08c-650a08059b6a"
+                },
+                "TagComponent": {
+                    "tag": "Magpie Round"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.07500000298023224,
+                        0.07500000298023224,
+                        0.07500000298023224
+                    ],
+                    "translation": [
+                        0.09000000357627869,
+                        -1.375,
+                        0.17000000178813934
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Magpie Round"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        -0.015000000596046448,
+                        -1.2649999856948853,
+                        0.4150000214576721
+                    ],
+                    "min": [
+                        -0.16500000655651093,
+                        -1.415000081062317,
+                        0.26499998569488525
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "a9f6550b-6211-4d87-af86-b9dd672bd460",
+                        "path": "assets/materials/round_mine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere 75a87a6f",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "7bbebcea-55f1-4735-a5fb-1d16e4447bb1"
+                },
+                "TagComponent": {
+                    "tag": "Magpie Round"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.07500000298023224,
+                        0.07500000298023224,
+                        0.07500000298023224
+                    ],
+                    "translation": [
+                        -0.09000000357627869,
+                        -1.340000033378601,
+                        0.3400000035762787
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Magpie Round"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.16500000655651093,
+                        -1.2649999856948853,
+                        0.4150000214576721
+                    ],
+                    "min": [
+                        0.015000000596046448,
+                        -1.415000081062317,
+                        0.26499998569488525
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "a9f6550b-6211-4d87-af86-b9dd672bd460",
+                        "path": "assets/materials/round_mine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere 6fb8aa87",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "616a911a-a5d5-4cd9-bae2-847568e7d4ec"
+                },
+                "TagComponent": {
+                    "tag": "Magpie Round"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.07500000298023224,
+                        0.07500000298023224,
+                        0.07500000298023224
+                    ],
+                    "translation": [
+                        0.09000000357627869,
+                        -1.340000033378601,
+                        0.3400000035762787
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Magpie Round"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "min": [
+                        -1.0,
+                        -1.0,
+                        -1.0
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "a03210d6-3901-4aa9-a097-4f5d377e5a80",
+                        "path": "assets/materials/beam.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere 710dd084",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "e22890be-4e9f-4612-a528-a2f4458031aa"
+                },
+                "TagComponent": {
+                    "tag": "Magpie Beam"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.04500000178813934,
+                        3.5,
+                        0.04500000178813934
+                    ],
+                    "translation": [
+                        0.0,
+                        -4.900000095367432,
+                        0.15000000596046448
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Magpie Beam"
+        }
+    ],
+    "format": "ORBITUS_SUBTREE_JSON",
+    "rootIndex": 0,
+    "version": "15.0"
+}

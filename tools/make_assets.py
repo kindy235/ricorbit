@@ -246,6 +246,14 @@ def prism(mesh, sides, rings, turn=0.0, x=0.0, z=0.0):
                                                     ring(r1, y1)[(i + 1) % sides], ring(r1, y1)[i]] for i in range(sides)])
 
 
+def strut(mesh, low, high, wide, thick):
+    """One length of a leg, from (out, up) to (out, up)."""
+    a0, a1, wide = [low[0], low[1], 0.0], [high[0], high[1], 0.0], [0.0, 0.0, wide]
+    quad0 = [add(add(a0, wide), thick), sub(add(a0, wide), thick), sub(sub(a0, wide), thick), add(sub(a0, wide), thick)]
+    quad1 = [add(p, sub(a1, a0)) for p in quad0]
+    mesh.convex([quad0, quad1] + [[quad0[k], quad0[(k + 1) % 4], quad1[(k + 1) % 4], quad1[k]] for k in range(4)])
+
+
 def make_machine():
     """A lantern on three legs, in the parts it breaks into. The hull is about
     its own middle, 1.3 above the ground, and a leg about its hip, reaching out
@@ -255,12 +263,8 @@ def make_machine():
     prism(mesh, 8, [(0.52, 0.05), (0.52, -0.05)], math.pi / 8)
     mesh.write('hull', (0.2, 0.2, 0.22), 0.6, 0.4)
     mesh = Mesh()
-    for (r0, y0), (r1, y1), w, thick in (((0.0, 0.0), (0.40, -0.27), 0.058, [0.0, 0.05, 0.0]),
-                                         ((0.40, -0.25), (0.28, -1.05), 0.045, [0.05, 0.0, 0.0])):
-        a0, a1, wide = [r0, y0, 0.0], [r1, y1, 0.0], [0.0, 0.0, w]
-        quad0 = [add(add(a0, wide), thick), sub(add(a0, wide), thick), sub(sub(a0, wide), thick), add(sub(a0, wide), thick)]
-        quad1 = [add(p, sub(a1, a0)) for p in quad0]
-        mesh.convex([quad0, quad1] + [[quad0[k], quad0[(k + 1) % 4], quad1[(k + 1) % 4], quad1[k]] for k in range(4)])
+    strut(mesh, (0.0, 0.0), (0.40, -0.27), 0.058, [0.0, 0.05, 0.0])
+    strut(mesh, (0.40, -0.25), (0.28, -1.05), 0.045, [0.05, 0.0, 0.0])
     mesh.write('leg', (0.2, 0.2, 0.22), 0.6, 0.4)
 
 
@@ -282,6 +286,72 @@ def make_shield():
              [outer[1][0], top[1], outer[1][1]], [outer[0][0], top[0], outer[0][1]]]
         mesh.convex([a, b] + [[a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]] for k in range(4)])
     mesh.write('shield', (0.1, 0.4, 0.6), 0.2, 0.3)
+
+
+def make_tick():
+    """Lower than a round in orbit: a plate on six legs, its middle 0.34 above
+    the ground. A leg is about its hip, reaching out along +X."""
+    mesh = Mesh()
+    prism(mesh, 7, [(0.08, 0.17), (0.28, 0.11), (0.42, -0.01), (0.34, -0.09), (0.12, -0.13)], math.pi / 14)
+    for i in range(3):      # a ridge down its back
+        z = 0.20 - 0.20 * i
+        mesh.convex(wedge([-0.03, 0.10, z - 0.07], [0.03, 0.10, z + 0.07], 0.24 - 0.03 * i, -0.05))
+    mesh.write('tick', (0.2, 0.2, 0.22), 0.6, 0.4)
+    mesh = Mesh()
+    strut(mesh, (0.0, 0.0), (0.20, 0.13), 0.035, [0.0, 0.028, 0.0])
+    strut(mesh, (0.19, 0.13), (0.36, -0.32), 0.026, [0.028, 0.0, 0.0])
+    mesh.write('tick_leg', (0.2, 0.2, 0.22), 0.6, 0.4)
+
+
+def wedge(low, high, top, back):
+    """The faces of a fin: a base from @low to @high, and an edge @top high, set
+    @back behind its middle."""
+    (x0, y, z0), (x1, _, z1) = low, high
+    base = [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]]
+    middle, z = (x0 + x1) / 2.0, (z0 + z1) / 2.0 + back
+    edge = [[middle, top, z - 0.02], [middle, top, z + 0.02]]
+    return [base, [base[0], base[1], edge[0]], [base[2], base[3], edge[1]], [base[1], base[2], edge[1], edge[0]],
+            [base[3], base[0], edge[0], edge[1]]]
+
+
+def make_scythe():
+    """A mast on three legs, its middle 1.2 above the ground, and the blade it
+    sweeps at the knee: a crescent about the mast, +Z ahead."""
+    mesh = Mesh()
+    prism(mesh, 6, [(0.05, 0.62), (0.15, 0.46), (0.21, 0.10), (0.10, -0.36), (0.19, -0.56), (0.19, -0.80), (0.08, -0.92)])
+    prism(mesh, 6, [(0.27, 0.13), (0.27, 0.07)])
+    mesh.write('scythe', (0.2, 0.2, 0.22), 0.6, 0.4)
+    mesh, count = Mesh(), 10
+
+    def across(i):
+        a = math.radians(-78.0 + 156.0 * i / count)
+        wide = 0.03 + 0.26 * math.cos(a) ** 0.8 if abs(a) < 1.55 else 0.03
+        return [[math.sin(a) * r, y, math.cos(a) * r] for r, y in ((0.90 - wide, 0.022), (0.90, 0.0), (0.90 - wide, -0.022))]
+    for i in range(count):
+        a, b = across(i), across(i + 1)
+        mesh.convex([a, b] + [[a[k], a[(k + 1) % 3], b[(k + 1) % 3], b[k]] for k in range(3)])
+    mesh.write('blade', (0.5, 0.2, 0.8), 0.3, 0.3)
+
+
+def make_magpie():
+    """A bird of a thing on two of a lantern's legs, its middle 1.12 above the
+    ground, +Z ahead: a beak, a back to lay rounds on and a tail."""
+    mesh, sides = Mesh(), 7
+    rings = [(0.06, -0.46, 0.06), (0.20, -0.24, 0.02), (0.27, 0.02, 0.0), (0.20, 0.24, 0.05), (0.13, 0.36, 0.09), (0.015, 0.68, 0.0)]
+
+    def ring(r, z, y):
+        return [[r * 0.85 * math.cos(math.pi / 2 + 2 * math.pi * i / sides), y + r * math.sin(math.pi / 2 + 2 * math.pi * i / sides), z]
+                for i in range(sides)]
+    for p, q in zip(rings, rings[1:]):
+        a, b = ring(*p), ring(*q)
+        mesh.convex([a, b] + [[a[k], a[(k + 1) % sides], b[(k + 1) % sides], b[k]] for k in range(sides)])
+    for side in (-1.0, 0.0, 1.0):
+        root = [[side * 0.05 - 0.04, 0.05, -0.38], [side * 0.05 + 0.04, 0.05, -0.38]]
+        tip = [[side * 0.24 + 0.05, 0.20 - 0.05 * abs(side), -0.98 + 0.10 * abs(side)], [side * 0.24 - 0.05, 0.20 - 0.05 * abs(side), -0.98 + 0.10 * abs(side)]]
+        top = root + tip
+        low = [sub(p, [0.0, 0.02, 0.0]) for p in top]
+        mesh.convex([top, low] + [[top[k], top[(k + 1) % 4], low[(k + 1) % 4], low[k]] for k in range(4)])
+    mesh.write('magpie', (0.2, 0.2, 0.22), 0.6, 0.4)
 
 
 def make_beacon():
@@ -340,6 +410,9 @@ def make_models():
     make_moon()
     make_machine()
     make_shield()
+    make_tick()
+    make_scythe()
+    make_magpie()
     make_beacon()
     make_gun()
     make_rock()
@@ -378,6 +451,10 @@ def make_textures():
     # An arrowhead pointing up, for a round that is coming.
     make_mask('mark', 64, 64, lambda x, y: smoothstep(0.10, 0.0, abs(x) * 1.1 + y - 0.75) *
               smoothstep(-0.10, 0.0, abs(x) * 1.1 + y - 0.15))
+    # The same with a bar under it, for one to jump.
+    make_mask('mark_low', 64, 64, lambda x, y: max(
+        smoothstep(0.10, 0.0, abs(x) * 1.1 + y - 0.85) * smoothstep(-0.10, 0.0, abs(x) * 1.1 + y - 0.35),
+        smoothstep(0.80, 0.72, abs(x)) * smoothstep(0.17, 0.11, abs(y + 0.62))))
 
     # Four ticks round the middle, for a shot of yours that landed.
     make_mask('hit', 64, 64, lambda x, y: smoothstep(0.10, 0.04, abs(abs(x) - abs(y))) *
@@ -559,6 +636,25 @@ def make_audio():
     write_wav('step', layered(noise_burst(0.16, 10, lambda t: 180.0, falling(2600.0, 500.0, 22.0),
                                           lambda t: min(1.0, t / 0.006) * math.exp(-t * 30.0)),
                               tone(0.16, ((82.0, 0.35, 0.03),), 0.002)), peak=0.5)
+
+    # A tick's feet, a second of them that goes round: light, dry and uneven.
+    steps, rng = [0.0] * RATE, random.Random(14)
+    for i in range(18):
+        start, high, loud = int(RATE * (i + rng.uniform(-0.18, 0.18)) / 18.0) % RATE, rng.uniform(1500.0, 3100.0), rng.uniform(0.55, 1.0)
+        for k in range(int(RATE * 0.035)):
+            t = k / RATE
+            steps[(start + k) % RATE] += loud * min(1.0, t / 0.0008) * math.exp(-t * 190.0) * (
+                math.sin(2.0 * math.pi * high * t) + 0.6 * rng.uniform(-1.0, 1.0) + 0.5 * math.sin(2.0 * math.pi * 240.0 * t))
+    write_wav('skitter', steps, peak=0.85, fade=1.0 / RATE)
+    # A magpie with something of yours: two notes, the wrong way round.
+    cry = [0.0] * int(RATE * 0.5)
+    for start, high, low in ((0.0, 1480.0, 1100.0), (0.16, 1100.0, 660.0)):
+        turn = 0.0
+        for k in range(int(RATE * 0.22)):
+            t = k / RATE
+            turn += 2.0 * math.pi * mix(high, low, min(1.0, t / 0.12)) / RATE
+            cry[int(RATE * start) + k] += min(1.0, t / 0.004) * math.exp(-t * 14.0) * (math.sin(turn) + 0.45 * math.sin(2.0 * turn) + 0.3 * math.sin(3.0 * turn))
+    write_wav('taken', cry, peak=0.6)
 
     def chord(seconds, notes, spacing):
         return layered(*[[0.0] * int(RATE * spacing * i) + tone(seconds - spacing * i, ((f, 1.0, 1.1), (f * 2, 0.35, 0.6), (f * 3, 0.12, 0.3)), 0.01)

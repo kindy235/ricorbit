@@ -38,12 +38,18 @@ class Pool
     }
 }
 
-// The one of this name that hangs from `whole`.
-Entity partOf(const Entity &in whole, const string &in name)
+// Those of this name that hang from `whole`.
+Entity[] partsOf(const Entity &in whole, const string &in name)
 {
     Entity[] all = scene::findAll(name);
-    for (uint i = 0; i < all.length(); ++i)
-        if (all[i].parent == whole)
-            return all[i];
-    return Entity();
+    for (int i = int(all.length()) - 1; i >= 0; --i)
+        if (all[uint(i)].parent != whole)
+            all.removeAt(uint(i));
+    return all;
+}
+
+Entity partOf(const Entity &in whole, const string &in name)
+{
+    Entity[] parts = partsOf(whole, name);
+    return parts.length() > 0 ? parts[0] : Entity();
 }

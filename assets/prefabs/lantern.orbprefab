@@ -1,0 +1,468 @@
+{
+    "entities": [
+        {
+            "childIndices": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "components": {
+                "PrefabLinkComponent": {
+                    "id": "82aa8c8f-4043-4cb3-97c3-ea9c9079bb1c"
+                },
+                "TagComponent": {
+                    "tag": "Machine"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "name": "Machine"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.4804173707962036,
+                        -0.85999995470047,
+                        0.4804173707962036
+                    ],
+                    "min": [
+                        -0.4804173707962036,
+                        -1.7999999523162842,
+                        -0.4804173707962036
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "3efda99e-84be-4f80-8dc9-64643eb09d8c",
+                        "path": "assets/materials/machine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/hull.glb",
+                        "params": {
+                            "data": {
+                                "asset": "478ae75e-d904-46f0-9472-4a00f8e56bee",
+                                "path": "assets/models/hull.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "b6b72c5e-cc7e-497f-abd4-2de4e38a08d8"
+                },
+                "TagComponent": {
+                    "tag": "Machine Hull"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        -1.2999999523162842,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Hull"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.609237015247345,
+                        0.0,
+                        -0.059770528227090836
+                    ],
+                    "min": [
+                        0.16152559220790863,
+                        -1.0999999046325684,
+                        -0.3852294683456421
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "3efda99e-84be-4f80-8dc9-64643eb09d8c",
+                        "path": "assets/materials/machine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/leg.glb",
+                        "params": {
+                            "data": {
+                                "asset": "3e2ce8eb-0d7d-49fc-849b-38926754f8b6",
+                                "path": "assets/models/leg.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "bb0ba4d0-9a1b-40b9-9918-a815f1afab49"
+                },
+                "TagComponent": {
+                    "tag": "Machine Leg"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.258819043636322,
+                        0.0,
+                        0.9659258127212524
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.1905255913734436,
+                        -1.0499999523162842,
+                        -0.10999999940395355
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Leg"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        -0.16152559220790863,
+                        0.0,
+                        -0.059770531952381134
+                    ],
+                    "min": [
+                        -0.6092369556427002,
+                        -1.0999999046325684,
+                        -0.3852294683456421
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "3efda99e-84be-4f80-8dc9-64643eb09d8c",
+                        "path": "assets/materials/machine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/leg.glb",
+                        "params": {
+                            "data": {
+                                "asset": "3e2ce8eb-0d7d-49fc-849b-38926754f8b6",
+                                "path": "assets/models/leg.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "6f0d0765-f4d8-4850-9654-a202f494379e"
+                },
+                "TagComponent": {
+                    "tag": "Machine Leg"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.9659258127212524,
+                        0.0,
+                        0.258819043636322
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -0.1905255913734436,
+                        -1.0499999523162842,
+                        -0.10999999940395355
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Leg"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.05800002068281174,
+                        0.0,
+                        0.6699999570846558
+                    ],
+                    "min": [
+                        -0.05799999460577965,
+                        -1.0999999046325684,
+                        0.2199999988079071
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "3efda99e-84be-4f80-8dc9-64643eb09d8c",
+                        "path": "assets/materials/machine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/leg.glb",
+                        "params": {
+                            "data": {
+                                "asset": "3e2ce8eb-0d7d-49fc-849b-38926754f8b6",
+                                "path": "assets/models/leg.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "aae8576b-1d4c-4c09-bfbc-d1b949721e92"
+                },
+                "TagComponent": {
+                    "tag": "Machine Leg"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.7071067690849304,
+                        0.0,
+                        -0.7071067690849304
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -4.041334481182156e-17,
+                        -1.0499999523162842,
+                        0.2199999988079071
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Leg"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.17000000178813934,
+                        -1.25,
+                        -0.1900000125169754
+                    ],
+                    "min": [
+                        -0.17000000178813934,
+                        -1.5899999141693115,
+                        -0.5300000309944153
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "6b1a7727-36e0-473d-84cf-039974921c6c",
+                        "path": "assets/materials/eye.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere ef1b42f8",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "55494ca7-9899-4d27-a105-52cb9d900504"
+                },
+                "TagComponent": {
+                    "tag": "Machine Lens"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.17000000178813934,
+                        0.17000000178813934,
+                        0.17000000178813934
+                    ],
+                    "translation": [
+                        0.0,
+                        -1.4199999570846558,
+                        -0.36000001430511475
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Lens"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "PrefabLinkComponent": {
+                    "id": "a23f8210-2054-4057-949d-c4832d865951"
+                },
+                "SpriteComponent": {
+                    "billboard": "camera",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        0.8999999761581421,
+                        0.8999999761581421
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/glow.png",
+                        "params": {
+                            "data": {
+                                "asset": "3bf3a34c-703b-4be0-b567-a7db10472990",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/glow.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        1.600000023841858,
+                        0.3499999940395355,
+                        0.11999999731779099,
+                        0.75
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Machine Eye"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        -1.4199999570846558,
+                        -0.5600000023841858
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Eye"
+        }
+    ],
+    "format": "ORBITUS_SUBTREE_JSON",
+    "rootIndex": 0,
+    "version": "15.0"
+}

@@ -9,6 +9,7 @@ const float POST_TALL = 14.0f;
 // -- Rounds -------------------------------------------------------------------
 const float LAP = 6.0f;                   // once round the moon, for a player's
 const float ORBIT_HEIGHT = 1.35f;         // where a round settles: a standing chest
+const float KNEE = 0.5f;                  // where a scythe's settles: into somebody crouching, and under a jump
 const float SETTLE = 1.2f;                // how firmly it is drawn there
 const float ROUND_SIZE = 0.12f;
 const float OWN_GRACE = 0.4f;             // before a round can hit who fired it
@@ -22,7 +23,7 @@ const float RUN = 7.0f;
 const float CROUCHED_RUN = 3.0f;
 const float JUMP = 7.2f;                  // 1.85 up, half a second above a round
 const float TALL = 1.8f;
-const float CROUCHED = 1.0f;
+const float CROUCHED = 0.9f;              // under a shot aimed at a standing chest, by a hand
 const float GIRTH = 0.45f;
 const float EYE_BELOW_TOP = 0.15f;
 
@@ -61,6 +62,32 @@ const float WALKER_NEAR = 6.0f;           // it stops here
 const float WALKER_TURNS = 1.1f;
 const float SHIELD_FACING = 0.25f;        // the cosine a round has to come from ahead of it
 
+// A tick is lower than anything in orbit. It runs at you, gathers itself, and
+// leaps.
+const float TICK_RUN = 5.6f;              // slower than you, or there is no leaving it
+const float TICK_TALL = 0.6f;
+const float TICK_NEAR = 3.6f;             // where it gathers
+const float TICK_GATHERS = 0.5f;
+const float TICK_SPRING = 3.8f;           // up, and over half a second in the air
+const float TICK_LUNGE = 8.5f;            // along the ground: about four metres
+const float TICK_RESTS = 1.5f;            // after a leap, which is when to shoot it
+
+// A scythe stays over the horizon and fires along the ground, at the knee.
+const float SCYTHE_NEAR = 17.0f;
+const float SCYTHE_FAR = 24.0f;
+const float SCYTHE_SEES = 32.0f;
+const float SCYTHE_CHARGE = 1.1f;
+const float SCYTHE_ROUND_SPEED = 24.0f;
+
+// A magpie runs off with rounds that lie about, and is slower for each.
+const float MAGPIE_RUN = 5.6f;
+const int MAGPIE_HOLDS = 6;
+const float MAGPIE_LADEN = 0.5f;          // of its speed, for each it holds
+const float MAGPIE_SHY = 7.0f;            // from you: what lies nearer than this is safe
+const float MAGPIE_NEAR = 13.0f;
+const float MAGPIE_FAR = 19.0f;
+const float MAGPIE_AWAY = 24.0f;          // as far as it takes what it has
+
 // -- The feel -----------------------------------------------------------------
 const float HELD_PACE = 0.05f;            // of time, for the moment a hit that matters holds it
 const float KILL_HOLDS = 0.07f;
@@ -72,9 +99,18 @@ const int WRECKS_KEPT = 14;               // machines, for the run; then the old
 const float WRECK_GRAVITY = 7.0f;         // half a body's, so parts are seen to fall
 const float HUM_LOUD = 1.0f;
 const float HEARD = 110.0f;               // as far as a round is given a voice: the whole moon
+const float TICK_WARNS = 9.0f;            // how near one is when an arrowhead points to it
 const float WARNS = 1.5f;                 // before a round is here, when its voice starts to climb
 
 // -- Waves --------------------------------------------------------------------
-const int FIRST_WAVE = 2;
-const int MOST_MACHINES = 9;
+const int MOST_MACHINES = 12;
+const float WAVE_SIX_WEIGHS = 7.0f;       // in lanterns: kinds.as has what each kind counts for
+const float WAVE_GAINS = 0.8f;            // with each wave after it
+const int KEEN_FROM = 5;                  // the last wave whose machines aim at where you are
+const float KEEN_OVER = 10.0f;            // waves later they aim where you will be, and rest half as long
 const float WAVE_PAUSE = 2.5f;
+
+// -- The trials, which tools/play.py runs ---------------------------------------
+const float TRIAL_STEP = 1.0f / 60.0f;
+const float TRIAL_STEPS = 36.0f;          // in one frame, at most
+const float STUCK_AFTER = 15.0f;          // of a machine that neither moves a metre nor fires

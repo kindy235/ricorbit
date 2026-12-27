@@ -20,8 +20,8 @@ class Person
     }
 }
 
-// Keeps its distance, circles, and warns before it fires. A walker comes straight
-// on instead.
+// A machine's. Each kind has a way of its own, and asks for an answer that the
+// others do not: docs/DESIGN.md has which.
 class Machine
 {
     Body@ body;
@@ -30,7 +30,12 @@ class Machine
     private float untilTurn = 0.0f;
     private float rests = 0.0f;
     private float charged = 0.0f;
+    private float age = 0.0f;
     private Random dice;
+    // Where the player is from here, this frame.
+    private float far = 0.0f;
+    private vec3 toward;
+    private float off = 0.0f;       // radians to the right
 
     Machine(Body@ of, uint seed)
     {
@@ -40,38 +45,171 @@ class Machine
         rests = dice.range(0.4f, MACHINE_RESTS);
     }
 
-    void decide(Command@ c, Body@ prey, float dt, Events@ events)
+    // `keen` is 0 in the first waves and grows to 1.
+    void decide(Command@ c, Body@ prey, Rounds@ rounds, float keen, float dt, Events@ events)
     {
         if (asleep)
             return;
-        float far = walk(body.up, prey.up);
-        vec3 toward = bearing(body.up, prey.up);
+        age += dt;
+        rests -= dt;
+        far = walk(body.up, prey.up);
+        toward = bearing(body.up, prey.up);
         if (toward.length() < 0.5f)
             toward = body.ahead;
-        float off = math::atan2(dot(toward, body.right()), dot(toward, body.ahead));
-        float turns = (body.shielded ? WALKER_TURNS : MACHINE_TURNS) * dt;
-        c.turn = math::clamp(off, -turns, turns);
-
-        // It looks at the chest, along the straight line its round will fly.
-        vec3 line = (prey.chest() - body.eye()).normalized();
-        float want = math::asin(math::clamp(dot(line, body.up), -1.0f, 1.0f));
-        c.tilt = math::clamp(want - body.pitch, -MACHINE_TURNS * dt, MACHINE_TURNS * dt);
-
         untilTurn -= dt;
         if (untilTurn <= 0.0f)
         {
             side = -side;
             untilTurn = dice.range(1.5f, 4.0f);
         }
-        c.move = vec2(far < MACHINE_SEES ? side * 0.8f : 0.0f,
-                      far > MACHINE_FAR ? 1.0f : far < MACHINE_NEAR ? -1.0f : 0.0f);
-        if (body.shielded)
-            c.move = vec2(0.0f, far > WALKER_NEAR ? 1.0f : 0.0f);
-        else if (charged > 0.0f)
-            c.move = c.move * 0.35f;        // it steadies itself, which is when to shoot it
+        switch (body.kind)
+        {
+        case WALKER: comeOn(c, prey, rounds, keen, dt, events); break;
+        case TICK: pounce(c, prey, rounds, dt, events); break;
+        case SCYTHE: mow(c, prey, rounds, keen, dt, events); break;
+        case MAGPIE: steal(c, prey, rounds, dt); break;
+        default: circle(c, prey, rounds, keen, dt, events);
+        }
+    }
 
-        rests -= dt;
-        bool sees = far < MACHINE_SEES && math::abs(off) < 0.15f && prey.health > 0;
+    // Keeps its distance, goes round, and warns before it fires.
+    private void circle(Command@ c, Body@ prey, Rounds@ rounds, float keen, float dt, Events@ events)
+    {
+        aim(c, prey, keen, MACHINE_TURNS, dt);
+        keepBetween(c, rounds, MACHINE_NEAR, MACHINE_FAR, MACHINE_SEES);
+        shoot(c, prey, far < MACHINE_SEES, MACHINE_CHARGE, keen, dt, events);
+    }
+
+    // Straight on, behind its shield.
+    private void comeOn(Command@ c, Body@ prey, Rounds@ rounds, float keen, float dt, Events@ events)
+    {
+        aim(c, prey, keen, WALKER_TURNS, dt);
+        if (far > WALKER_NEAR)
+            go(c, toward, rounds);
+        shoot(c, prey, far < MACHINE_SEES, MACHINE_CHARGE, keen, dt, events);
+    }
+
+    // From over the horizon, along the ground.
+    private void mow(Command@ c, Body@ prey, Rounds@ rounds, float keen, float dt, Events@ events)
+    {
+        aim(c, prey, keen, MACHINE_TURNS, dt);
+        c.tilt = -body.pitch;
+        keepBetween(c, rounds, SCYTHE_NEAR, SCYTHE_FAR, SCYTHE_SEES);
+        shoot(c, prey, far < SCYTHE_SEES, SCYTHE_CHARGE, keen, dt, events);
+    }
+
+    // Runs at the player, this way and that, gathers itself and leaps.
+    private void pounce(Command@ c, Body@ prey, Rounds@ rounds, float dt, Events@ events)
+    {
+        if (!body.standing())
+        {
+            c.move = vec2(0.0f, 1.0f);
+            return;
+        }
+        turn(c, toward, MACHINE_TURNS * 2.0f * dt);
+        if (charged > 0.0f)
+        {
+            charged += dt;
+            body.warning = math::min(1.0f, charged / TICK_GATHERS);
+            if (charged < TICK_GATHERS)
+                return;
+            charged = 0.0f;
+            body.warning = 0.0f;
+            rests = TICK_RESTS;
+            c.jump = true;
+            return;
+        }
+        if (rests > 0.0f && body.sinceLeapt < TICK_RESTS + 1.0f)
+            return;
+        if (far < TICK_NEAR && math::abs(off) < 0.2f && prey.health > 0)
+        {
+            charged = dt;
+            events.add(CHARGING, body.eye(), body);
+            return;
+        }
+        if (far > 1.5f)
+            go(c, toward + cross(toward, body.up) * (side * 0.5f * math::sin(age * 3.0f)), rounds);
+    }
+
+    // Goes for the nearest round on the ground that is not at the player's feet,
+    // and away with what it has.
+    private void steal(Command@ c, Body@ prey, Rounds@ rounds, float dt)
+    {
+        vec3 way = vec3(0);
+        Round@ found = body.gun < body.holds ? rounds.lyingNear(body.up, prey.up, MAGPIE_SHY) : null;
+        if (found !is null)
+        {
+            // Past the player, not through.
+            way = bearing(body.up, found.at.normalized());
+            if (far < MAGPIE_NEAR && dot(way, toward) > 0.0f)
+                way = way - toward * (1.6f * (1.0f - far / MAGPIE_NEAR));
+        }
+        else if (body.gun > 0)
+            way = far < MAGPIE_AWAY ? -toward : cross(toward, body.up) * (0.5f * side);
+        else
+        {
+            keepBetween(c, rounds, MAGPIE_NEAR, MAGPIE_FAR, MACHINE_SEES);
+            turn(c, toward, MACHINE_TURNS * dt);
+            return;
+        }
+        if (way.length() > 0.1f)
+        {
+            turn(c, way, 2.0f * MACHINE_TURNS * dt);
+            go(c, way.length() > 1.0f ? way.normalized() : way, rounds);
+        }
+    }
+
+    // -- What they share --------------------------------------------------------
+
+    private void turn(Command@ c, const vec3 &in to, float most)
+    {
+        off = math::atan2(dot(to, body.right()), dot(to, body.ahead));
+        c.turn = math::clamp(off, -most, most);
+    }
+
+    // At the chest, along the straight line its round will fly. A keen one aims
+    // at where the chest will be by then.
+    private void aim(Command@ c, Body@ prey, float keen, float turns, float dt)
+    {
+        vec3 at = prey.chest() + prey.velocity * (keen * far / body.roundSpeed);
+        turn(c, keen > 0.0f ? bearing(body.up, at.normalized()) : toward, turns * dt);
+        float want = math::asin(math::clamp(dot((at - body.eye()).normalized(), body.up), -1.0f, 1.0f));
+        c.tilt = math::clamp(want - body.pitch, -MACHINE_TURNS * dt, MACHINE_TURNS * dt);
+    }
+
+    private void keepBetween(Command@ c, Rounds@ rounds, float near, float reach, float sees)
+    {
+        vec3 way = far > reach ? toward : far < near ? -toward : vec3(0);
+        if (far < sees)
+            way = way + cross(toward, body.up) * (side * 0.8f);
+        go(c, way * (charged > 0.0f ? 0.35f : 1.0f), rounds);     // it steadies itself, which is when to shoot it
+    }
+
+    // Sets off along `way`, and round any beacon that stands in it.
+    private void go(Command@ c, vec3 way, Rounds@ rounds)
+    {
+        float pace = way.length();
+        if (pace < 0.01f)
+            return;
+        for (uint i = 0; i < rounds.posts.length(); ++i)
+        {
+            vec3 post = rounds.posts[i];
+            if (dot(body.up, post) < 0.995f)        // 5 m
+                continue;
+            vec3 to = bearing(body.up, post);
+            if (dot(way, to) < 0.7f * pace)
+                continue;
+            // On the side it is nearer to already.
+            vec3 over = cross(to, body.up);
+            float aside = dot(way, over) / pace;
+            way = (way + over * (1.2f * pace * (math::abs(aside) < 0.03f ? 1.0f : aside < 0.0f ? -1.0f : 1.0f))).normalized() * pace;
+        }
+        c.move = vec2(dot(way, body.right()), dot(way, body.ahead));
+    }
+
+    private void shoot(Command@ c, Body@ prey, bool sees, float charge, float keen, float dt, Events@ events)
+    {
+        sees = sees && math::abs(off) < 0.15f && prey.health > 0;
         if (charged <= 0.0f && (!sees || rests > 0.0f))
         {
             body.warning = 0.0f;
@@ -80,14 +218,15 @@ class Machine
         if (charged <= 0.0f)
             events.add(CHARGING, body.eye(), body);
         charged += dt;
-        body.warning = math::min(1.0f, charged / MACHINE_CHARGE);
-        if (charged < MACHINE_CHARGE)
+        body.warning = math::min(1.0f, charged / charge);
+        if (charged < charge)
             return;
         charged = 0.0f;
         body.warning = 0.0f;
-        rests = MACHINE_RESTS * dice.range(0.8f, 1.3f);
+        rests = MACHINE_RESTS * dice.range(0.8f, 1.3f) * (1.0f - 0.5f * keen);
         c.turn += dice.range(-MACHINE_STRAYS, MACHINE_STRAYS);
-        c.tilt += dice.range(-MACHINE_STRAYS, MACHINE_STRAYS) * 0.5f;
+        if (!body.low)
+            c.tilt += dice.range(-MACHINE_STRAYS, MACHINE_STRAYS) * 0.5f;
         c.fire = true;
     }
 }

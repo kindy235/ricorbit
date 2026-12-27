@@ -9,7 +9,7 @@ round, or lies where it fell under a beam of light. Made in the
 AngelScript and no C++ of its own.
 
 [docs/DESIGN.md](docs/DESIGN.md) is the design, and what exists so far: waves of
-two kinds of machine on one moon.
+five kinds of machine on one moon.
 
 ## Playing
 
@@ -34,6 +34,11 @@ jump, B to crouch.
   sounds dull, one ahead clear, and its voice climbs when it is about to arrive.
 - Machines whine before they fire. Their rounds go round too, and hit anyone.
 - A walker's shield stops what comes at its face. Turn your back on it, and fire.
+- Ticks run under what is in orbit. Aim low, and step out of the leap, or catch it.
+- A scythe's rounds are violet and come at the knee: jump them. Their arrowhead has
+  a bar under it.
+- A magpie runs off with rounds that lie about, and the light goes with them. Run it
+  down and catch it, and they are yours again.
 
 ## Building
 
@@ -41,7 +46,7 @@ It needs an Orbitus source tree built in Release, next to this folder or named
 by `ORBITUS_HOME`, and Python 3 with nothing installed.
 
 ```bash
-python tools/play.py                                # export the game, then test and play it by itself, ~1 min
+python tools/play.py                                # export the game, then test and play it by itself, 2 to 3 min
 packages/WhatGoesAround/WhatGoesAround.exe          # what that left: a folder that runs on its own
 ```
 
@@ -51,7 +56,7 @@ stop and press Play after an edit.
 
 | Tool | What it does |
 |---|---|
-| [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, losing, a bot that has to see the second wave gone, and, on Windows with `g++`, a recording from which a round has to be placed by ear alone |
+| [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, losing, a bot that has to see the third wave gone, four games that play themselves for ten minutes each to show that no machine gets stuck and that waves get harder, and, on Windows with `g++`, a recording from which a round has to be placed by ear alone |
 | [tools/check_layers.py](tools/check_layers.py) | Fails when the rules name something of the screen, the speakers or the keys |
 | [tools/make_assets.py](tools/make_assets.py) | Writes the models, textures, sky and sounds again, byte for byte |
 | [tools/make_scene.py](tools/make_scene.py) | Builds the materials, prefabs and the moon again, through a running editor's automation API |

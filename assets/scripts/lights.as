@@ -70,10 +70,16 @@ class Lights
                 continue;
             lit[i] = math::min(1.0f, lit[i] + dt * 5.0f);
             glows[i].transform.position = r.at;
-            glows[i].light.color = r.owner.person ? vec3(1.0f, 0.62f, 0.22f) : vec3(1.0f, 0.16f, 0.07f);
+            glows[i].light.color = colourOf(r);
             glows[i].light.intensity = 7.0f * lit[i];
         }
     }
+}
+
+// Gold for the player's, red for the machines', and violet for one to jump.
+vec3 colourOf(Round@ r)
+{
+    return r.owner.person ? vec3(1.0f, 0.62f, 0.22f) : r.low ? vec3(0.75f, 0.16f, 1.0f) : vec3(1.0f, 0.16f, 0.07f);
 }
 
 // The nearest round in flight within `reach` that is not one of `taken`.

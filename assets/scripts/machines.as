@@ -95,6 +95,10 @@ class Piece
     }
 }
 
+// The colour each kind's eye is lit in.
+const array<vec3> KIND_EYES = {vec3(1), vec3(1.6f, 0.35f, 0.12f), vec3(1.6f, 0.35f, 0.12f), vec3(0.95f, 1.5f, 0.12f),
+                               vec3(1.2f, 0.25f, 1.7f), vec3(1.3f, 1.3f, 1.5f)};
+
 // A machine's entity, the parts of it that move, and what is left of it.
 class MachineLook
 {
@@ -106,12 +110,18 @@ class MachineLook
     private Entity shield;
     private Entity core;
     private Entity coreGlow;
+    private Entity blade;
+    private Entity beam;            // over a magpie that has something
+    private Entity[] carried;
     private Entity[] legs;
     private quat[] stands;
+    private float eyeSize = 0.9f;
     private float stride = 0.0f;
     private float ground = 0.0f;
     private float kick = 0.0f;
-    private float age = 0.0f;           // since it broke
+    private float swing = 0.0f;
+    private int held = -1;
+    private float age = 0.0f;       // since it broke
     private Piece@[] pieces;
     private quat facing;
 
@@ -122,17 +132,17 @@ class MachineLook
         hull = partOf(made, "Machine Hull");
         lens = partOf(made, "Machine Lens");
         eye = partOf(made, "Machine Eye");
+        eyeSize = eye.sprite.size.x;
+        legs = partsOf(made, "Machine Leg");
+        for (uint i = 0; i < legs.length(); ++i)
+            stands.insertLast(legs[i].transform.rotation);
+        // Empty for a kind that has none.
         shield = partOf(made, "Walker Shield");
         core = partOf(made, "Walker Core");
         coreGlow = partOf(made, "Walker Glow");
-        Entity[] all = scene::findAll("Machine Leg");
-        for (uint i = 0; i < all.length(); ++i)
-        {
-            if (all[i].parent != made)
-                continue;
-            legs.insertLast(all[i]);
-            stands.insertLast(all[i].transform.rotation);
-        }
+        blade = partOf(made, "Scythe Blade");
+        beam = partOf(made, "Magpie Beam");
+        carried = partsOf(made, "Magpie Round");
         ground = groundAt(of.up);
     }
 
@@ -142,14 +152,16 @@ class MachineLook
     {
         Body@ b = body;
         vec3 up = b.up;
+        float w = b.warning;
         float pace = b.velocity.length();
-        stride += pace * dt * 3.4f;
+        stride += pace * dt * (b.kind == TICK ? 6.0f : 3.4f);
         kick = math::max(0.0f, kick - dt * 4.0f);
         ground += (groundAt(up) - ground) * ease(10.0f, dt);
-        // A model's own up is its -Y.
-        facing = math::lookRotation(b.ahead, -up) * quat(0.22f * kick * kick, vec3(1, 0, 0));
+        // A model's own up is its -Y. A tick rears as it leaps, and crouches first.
+        float rears = b.kind == TICK ? (b.standing() ? -0.25f * w : 0.55f * math::clamp(b.rise / TICK_SPRING, -0.6f, 1.0f)) : 0.22f * kick * kick;
+        facing = math::lookRotation(b.ahead, -up) * quat(rears, vec3(1, 0, 0));
         Transform t = whole.transform;
-        t.position = up * (RADIUS + ground + b.height + 0.03f * math::abs(math::sin(stride)));
+        t.position = up * (RADIUS + ground + b.height + 0.03f * math::abs(math::sin(stride)) - (b.kind == TICK ? 0.10f * w : 0.0f));
         t.rotation = facing;
 
         // Each foot goes out, over and down in its turn.
@@ -157,29 +169,59 @@ class MachineLook
         vec3 across = effort > 0.02f ? vec3(-dot(b.velocity, b.ahead), 0, dot(b.velocity, b.right())).normalized() : vec3(1, 0, 0);
         for (uint i = 0; i < legs.length(); ++i)
         {
-            float turn = stride + 2.0f * math::PI * i / legs.length();
+            float turn = stride + 2.0f * math::PI * (legs.length() > 3 ? 0.5f * i : float(i) / legs.length());
             legs[i].transform.rotation = quat(0.34f * effort * math::sin(turn), across) * stands[i] *
                                          quat(-0.30f * effort * math::max(0.0f, math::cos(turn)), vec3(0, 0, 1));
         }
-        float w = b.warning;
-        eye.sprite.size = vec2(0.9f + 1.5f * w * w);
-        eye.sprite.tint = vec4(1.6f + 3.0f * w, 0.35f + 1.6f * w * w, 0.12f + 0.9f * w * w, 0.75f + 0.25f * w);
+        vec3 lit = KIND_EYES[b.kind] * (1.0f + 1.9f * w) + vec3(0.0f, 1.0f, 0.7f) * (w * w);
+        eye.sprite.size = vec2(eyeSize * (1.0f + 1.7f * w * w));
+        eye.sprite.tint = vec4(lit.x, lit.y, lit.z, 0.75f + 0.25f * w);
+
+        if (b.kind == SCYTHE)
+        {
+            // Drawn back while it warns, and swept across as it fires.
+            float drawn = w > 0.0f ? 0.9f * w : -0.9f * kick;
+            swing += (drawn - swing) * ease(w > 0.0f ? 8.0f : 24.0f, dt);
+            blade.transform.rotation = quat(swing + 0.08f * math::sin(stride), vec3(0, 1, 0));
+        }
+        if (b.kind == MAGPIE && held != b.gun)
+            carry(b.gun);
+    }
+
+    private void carry(int count)
+    {
+        held = count;
+        beam.visible = count > 0;
+        for (uint i = 0; i < carried.length(); ++i)
+            carried[i].visible = int(i) < count;
     }
 
     // It comes apart where it stands, and what it was made of flies.
     void shatter()
     {
-        // The model's own ways: up is -Y, and a leg reaches out along +X.
-        pieces.insertLast(Piece(hull, vec3(0), vec3(0.82f, 0.57f, 0), 0.33f, 0.35f));
+        // The models' own ways: up is -Y, and a leg reaches out along +X.
+        vec3 lies = vec3(0.82f, 0.57f, 0);
+        float high = 0.33f;
+        vec3 knee = vec3(0.30f, 0.52f, 0);
+        float lens_ = 0.16f;
+        switch (body.kind)
+        {
+        case TICK: lies = vec3(0, 1, 0); high = 0.12f; knee = vec3(0.20f, 0.10f, 0); lens_ = 0.10f; break;
+        case SCYTHE: lies = vec3(1, 0, 0); high = 0.17f; break;
+        case MAGPIE: lies = vec3(0.82f, 0.57f, 0); high = 0.20f; lens_ = 0.11f; carry(0); break;
+        }
+        pieces.insertLast(Piece(hull, vec3(0), lies, high, 0.35f));
         for (uint i = 0; i < legs.length(); ++i)
-            pieces.insertLast(Piece(legs[i], vec3(0.30f, 0.52f, 0), vec3(0, 0, 1), 0.07f, 1.0f));
-        pieces.insertLast(Piece(lens, vec3(0), vec3(0, 1, 0), 0.16f, 1.2f));
+            pieces.insertLast(Piece(legs[i], knee, vec3(0, 0, 1), body.kind == TICK ? 0.03f : 0.07f, 1.0f));
+        pieces.insertLast(Piece(lens, vec3(0), vec3(0, 1, 0), lens_, 1.2f));
         if (shield.valid)
         {
             pieces.insertLast(Piece(shield, vec3(0, -1.15f, -0.62f), vec3(0, 0, 1), 0.16f, 0.6f));
             core.visible = false;
             coreGlow.visible = false;
         }
+        if (blade.valid)
+            pieces.insertLast(Piece(blade, vec3(0, 0, -0.70f), vec3(0, 1, 0), 0.05f, 0.8f));
         vec3 from = whole.transform.position;
         whole.transform.position = vec3(0);
         whole.transform.rotation = quat();
@@ -218,8 +260,9 @@ class MachineLook
             vec3 at = lens.transform.position;
             eye.transform.position = at + (from - at).normalized() * 0.3f;
             float left = (1.0f - age / dies) * (random::chance(0.25f) ? 0.3f : 1.0f);
-            eye.sprite.size = vec2(0.5f + 0.5f * left);
-            eye.sprite.tint = vec4(1.6f, 0.35f, 0.12f, 0.8f * left);
+            vec3 lit = KIND_EYES[body.kind];
+            eye.sprite.size = vec2(eyeSize * (0.55f + 0.55f * left));
+            eye.sprite.tint = vec4(lit.x, lit.y, lit.z, 0.8f * left);
         }
         return hardest;
     }

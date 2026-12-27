@@ -11,9 +11,19 @@
                 "ScriptComponent": {
                     "assets": [
                         {
-                            "asset": "52913ed7-435c-4356-9930-4c079106a7b3",
-                            "name": "machine",
-                            "path": "assets/prefabs/machine.orbprefab"
+                            "asset": "8074fc98-ffd2-4001-a839-ea6567c1166d",
+                            "name": "lantern",
+                            "path": "assets/prefabs/lantern.orbprefab"
+                        },
+                        {
+                            "asset": "ac27185e-2ec0-43fa-ae64-ffb441773b90",
+                            "name": "low",
+                            "path": "assets/prefabs/round_low.orbprefab"
+                        },
+                        {
+                            "asset": "8b7faed6-dd78-48ed-bc07-c0dd943247c9",
+                            "name": "magpie",
+                            "path": "assets/prefabs/magpie.orbprefab"
                         },
                         {
                             "asset": "736b69c9-110c-4d71-920f-910d177d66a5",
@@ -21,9 +31,19 @@
                             "path": "assets/prefabs/round_mine.orbprefab"
                         },
                         {
+                            "asset": "0def3683-23e8-4c85-a604-3ccebaff8027",
+                            "name": "scythe",
+                            "path": "assets/prefabs/scythe.orbprefab"
+                        },
+                        {
                             "asset": "bc1d1d3d-eba1-43cf-a53f-c4481379973c",
                             "name": "theirs",
                             "path": "assets/prefabs/round_theirs.orbprefab"
+                        },
+                        {
+                            "asset": "57fe9e2a-4ec9-47bb-b871-0bf66337963b",
+                            "name": "tick",
+                            "path": "assets/prefabs/tick.orbprefab"
                         },
                         {
                             "asset": "256fb72e-2556-403c-b96d-fc2630bcf9d9",
@@ -60,14 +80,14 @@
                     ]
                 }
             },
-            "id": 143,
+            "id": 148,
             "name": "Game"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "TagComponent": {
                     "tag": "Wave Text"
@@ -142,14 +162,14 @@
                     ]
                 }
             },
-            "id": 142,
+            "id": 147,
             "name": "Wave Text"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -232,14 +252,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 141,
+            "id": 146,
             "name": "Chamber 12"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -322,14 +342,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 140,
+            "id": 145,
             "name": "Chamber 11"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -412,14 +432,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 139,
+            "id": 144,
             "name": "Chamber 10"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -502,14 +522,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 138,
+            "id": 143,
             "name": "Chamber 9"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -592,14 +612,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 137,
+            "id": 142,
             "name": "Chamber 8"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -682,14 +702,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 136,
+            "id": 141,
             "name": "Chamber 7"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -772,14 +792,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 135,
+            "id": 140,
             "name": "Chamber 6"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -862,14 +882,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 134,
+            "id": 139,
             "name": "Chamber 5"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -952,14 +972,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 133,
+            "id": 138,
             "name": "Chamber 4"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1042,14 +1062,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 132,
+            "id": 137,
             "name": "Chamber 3"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1132,14 +1152,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 131,
+            "id": 136,
             "name": "Chamber 2"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1222,14 +1242,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 130,
+            "id": 135,
             "name": "Chamber 1"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1312,14 +1332,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 129,
+            "id": 134,
             "name": "Heart 3"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1402,14 +1422,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 128,
+            "id": 133,
             "name": "Heart 2"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 126
+                    "parent": 131
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1492,18 +1512,13 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 127,
+            "id": 132,
             "name": "Heart 1"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [
-                        127,
-                        128,
-                        129,
-                        130,
-                        131,
                         132,
                         133,
                         134,
@@ -1514,7 +1529,12 @@
                         139,
                         140,
                         141,
-                        142
+                        142,
+                        143,
+                        144,
+                        145,
+                        146,
+                        147
                     ],
                     "parent": 4294967295
                 },
@@ -1540,14 +1560,14 @@
                     ]
                 }
             },
-            "id": 126,
+            "id": 131,
             "name": "Screen"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 115
+                    "parent": 117
                 },
                 "TagComponent": {
                     "tag": "Message"
@@ -1622,14 +1642,464 @@
                     ]
                 }
             },
-            "id": 125,
+            "id": 130,
             "name": "Message"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 115
+                    "parent": 117
+                },
+                "SpriteComponent": {
+                    "billboard": "none",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        0.06599999964237213,
+                        0.06599999964237213
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/mark_low.png",
+                        "params": {
+                            "data": {
+                                "asset": "c1dfbe4c-2eca-46ed-b0f4-d4ab927244bf",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/mark_low.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Low Mark"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "id": 129,
+            "name": "Low Mark"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 117
+                },
+                "SpriteComponent": {
+                    "billboard": "none",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        0.06599999964237213,
+                        0.06599999964237213
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/mark_low.png",
+                        "params": {
+                            "data": {
+                                "asset": "c1dfbe4c-2eca-46ed-b0f4-d4ab927244bf",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/mark_low.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Low Mark"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "id": 128,
+            "name": "Low Mark"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 117
+                },
+                "SpriteComponent": {
+                    "billboard": "none",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        0.06599999964237213,
+                        0.06599999964237213
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/mark_low.png",
+                        "params": {
+                            "data": {
+                                "asset": "c1dfbe4c-2eca-46ed-b0f4-d4ab927244bf",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/mark_low.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Low Mark"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "id": 127,
+            "name": "Low Mark"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 117
+                },
+                "SpriteComponent": {
+                    "billboard": "none",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        0.05000000074505806,
+                        0.05000000074505806
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/mark.png",
+                        "params": {
+                            "data": {
+                                "asset": "1f16668a-ef81-47c5-a141-2cfaa7d9456b",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/mark.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Mark"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "id": 126,
+            "name": "Mark"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 117
+                },
+                "SpriteComponent": {
+                    "billboard": "none",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        0.05000000074505806,
+                        0.05000000074505806
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/mark.png",
+                        "params": {
+                            "data": {
+                                "asset": "1f16668a-ef81-47c5-a141-2cfaa7d9456b",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/mark.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Mark"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "id": 125,
+            "name": "Mark"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 117
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -1719,7 +2189,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 115
+                    "parent": 117
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -1809,7 +2279,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 115
+                    "parent": 117
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -1899,7 +2369,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 115
+                    "parent": 117
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -1989,187 +2459,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 115
-                },
-                "SpriteComponent": {
-                    "billboard": "none",
-                    "orderInLayer": 0,
-                    "pivot": [
-                        0.5,
-                        0.5
-                    ],
-                    "screenOrder": 0,
-                    "screenPosition": [
-                        80.0,
-                        80.0
-                    ],
-                    "screenSize": [
-                        128.0,
-                        128.0
-                    ],
-                    "size": [
-                        0.05000000074505806,
-                        0.05000000074505806
-                    ],
-                    "sizing": "custom",
-                    "sortingLayer": "Default",
-                    "space": "world",
-                    "texture": {
-                        "name": "assets/textures/mark.png",
-                        "params": {
-                            "data": {
-                                "asset": "1f16668a-ef81-47c5-a141-2cfaa7d9456b",
-                                "config": {
-                                    "addressMode": "REPEAT",
-                                    "format": "BC7_SRGB_BLOCK",
-                                    "generateMipmaps": true,
-                                    "magFilter": "LINEAR",
-                                    "minFilter": "LINEAR"
-                                },
-                                "path": "assets/textures/mark.png"
-                            },
-                            "type": "file"
-                        }
-                    },
-                    "tint": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        0.0
-                    ],
-                    "uvRect": [
-                        0.0,
-                        0.0,
-                        1.0,
-                        1.0
-                    ]
-                },
-                "TagComponent": {
-                    "tag": "Mark"
-                },
-                "TransformComponent": {
-                    "rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "scale": [
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "translation": [
-                        0.0,
-                        0.0,
-                        -1.0
-                    ]
-                },
-                "VisibilityComponent": {
-                    "castShadows": false,
-                    "hidden": false,
-                    "receiveShadows": true,
-                    "renderLayerMask": 4294967295
-                }
-            },
-            "id": 120,
-            "name": "Mark"
-        },
-        {
-            "components": {
-                "NodeComponent": {
-                    "children": [],
-                    "parent": 115
-                },
-                "SpriteComponent": {
-                    "billboard": "none",
-                    "orderInLayer": 0,
-                    "pivot": [
-                        0.5,
-                        0.5
-                    ],
-                    "screenOrder": 0,
-                    "screenPosition": [
-                        80.0,
-                        80.0
-                    ],
-                    "screenSize": [
-                        128.0,
-                        128.0
-                    ],
-                    "size": [
-                        0.05000000074505806,
-                        0.05000000074505806
-                    ],
-                    "sizing": "custom",
-                    "sortingLayer": "Default",
-                    "space": "world",
-                    "texture": {
-                        "name": "assets/textures/mark.png",
-                        "params": {
-                            "data": {
-                                "asset": "1f16668a-ef81-47c5-a141-2cfaa7d9456b",
-                                "config": {
-                                    "addressMode": "REPEAT",
-                                    "format": "BC7_SRGB_BLOCK",
-                                    "generateMipmaps": true,
-                                    "magFilter": "LINEAR",
-                                    "minFilter": "LINEAR"
-                                },
-                                "path": "assets/textures/mark.png"
-                            },
-                            "type": "file"
-                        }
-                    },
-                    "tint": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        0.0
-                    ],
-                    "uvRect": [
-                        0.0,
-                        0.0,
-                        1.0,
-                        1.0
-                    ]
-                },
-                "TagComponent": {
-                    "tag": "Mark"
-                },
-                "TransformComponent": {
-                    "rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "scale": [
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "translation": [
-                        0.0,
-                        0.0,
-                        -1.0
-                    ]
-                },
-                "VisibilityComponent": {
-                    "castShadows": false,
-                    "hidden": false,
-                    "receiveShadows": true,
-                    "renderLayerMask": 4294967295
-                }
-            },
-            "id": 119,
-            "name": "Mark"
-        },
-        {
-            "components": {
-                "NodeComponent": {
-                    "children": [],
-                    "parent": 115
+                    "parent": 117
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2235,14 +2525,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 118,
+            "id": 120,
             "name": "Hurt"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 115
+                    "parent": 117
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2325,14 +2615,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 117,
+            "id": 119,
             "name": "Hit"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 115
+                    "parent": 117
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2415,15 +2705,13 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 116,
+            "id": 118,
             "name": "Crosshair"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [
-                        116,
-                        117,
                         118,
                         119,
                         120,
@@ -2431,7 +2719,12 @@
                         122,
                         123,
                         124,
-                        125
+                        125,
+                        126,
+                        127,
+                        128,
+                        129,
+                        130
                     ],
                     "parent": 0
                 },
@@ -2457,7 +2750,7 @@
                     ]
                 }
             },
-            "id": 115,
+            "id": 117,
             "name": "Glass"
         },
         {
@@ -2499,7 +2792,7 @@
                     ]
                 }
             },
-            "id": 114,
+            "id": 116,
             "name": "Lantern"
         },
         {
@@ -2525,7 +2818,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 4c06581a",
+                        "name": "Sphere 51d53fca",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2537,7 +2830,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 100
+                    "parent": 102
                 },
                 "TagComponent": {
                     "tag": "Loaded 12"
@@ -2567,7 +2860,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 113,
+            "id": 115,
             "name": "Loaded 12"
         },
         {
@@ -2593,7 +2886,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere f9154c63",
+                        "name": "Sphere b1283e17",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2605,7 +2898,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 100
+                    "parent": 102
                 },
                 "TagComponent": {
                     "tag": "Loaded 11"
@@ -2635,7 +2928,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 112,
+            "id": 114,
             "name": "Loaded 11"
         },
         {
@@ -2661,7 +2954,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere db613201",
+                        "name": "Sphere 0505b2c1",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2673,7 +2966,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 100
+                    "parent": 102
                 },
                 "TagComponent": {
                     "tag": "Loaded 10"
@@ -2703,7 +2996,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 111,
+            "id": 113,
             "name": "Loaded 10"
         },
         {
@@ -2729,7 +3022,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 078ab00d",
+                        "name": "Sphere a3f8717c",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2741,7 +3034,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 100
+                    "parent": 102
                 },
                 "TagComponent": {
                     "tag": "Loaded 9"
@@ -2771,7 +3064,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 110,
+            "id": 112,
             "name": "Loaded 9"
         },
         {
@@ -2797,7 +3090,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere edb1ba57",
+                        "name": "Sphere 0a58dc8f",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2809,7 +3102,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 100
+                    "parent": 102
                 },
                 "TagComponent": {
                     "tag": "Loaded 8"
@@ -2839,7 +3132,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 109,
+            "id": 111,
             "name": "Loaded 8"
         },
         {
@@ -2865,7 +3158,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 2d8e7165",
+                        "name": "Sphere 87ac2d8a",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2877,7 +3170,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 100
+                    "parent": 102
                 },
                 "TagComponent": {
                     "tag": "Loaded 7"
@@ -2907,7 +3200,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 108,
+            "id": 110,
             "name": "Loaded 7"
         },
         {
@@ -2933,7 +3226,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere d322f500",
+                        "name": "Sphere 9510680b",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2945,7 +3238,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 100
+                    "parent": 102
                 },
                 "TagComponent": {
                     "tag": "Loaded 6"
@@ -2975,7 +3268,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 107,
+            "id": 109,
             "name": "Loaded 6"
         },
         {
@@ -3001,7 +3294,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 32282073",
+                        "name": "Sphere f1165d6c",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3013,7 +3306,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 100
+                    "parent": 102
                 },
                 "TagComponent": {
                     "tag": "Loaded 5"
@@ -3043,7 +3336,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 106,
+            "id": 108,
             "name": "Loaded 5"
         },
         {
@@ -3069,7 +3362,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 86c45051",
+                        "name": "Sphere c5e8c7a2",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3081,7 +3374,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 100
+                    "parent": 102
                 },
                 "TagComponent": {
                     "tag": "Loaded 4"
@@ -3111,7 +3404,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 105,
+            "id": 107,
             "name": "Loaded 4"
         },
         {
@@ -3137,7 +3430,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 35590066",
+                        "name": "Sphere 5b83bf46",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3149,7 +3442,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 100
+                    "parent": 102
                 },
                 "TagComponent": {
                     "tag": "Loaded 3"
@@ -3179,7 +3472,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 104,
+            "id": 106,
             "name": "Loaded 3"
         },
         {
@@ -3205,7 +3498,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere f3552ac3",
+                        "name": "Sphere 8c4e61fb",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3217,7 +3510,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 100
+                    "parent": 102
                 },
                 "TagComponent": {
                     "tag": "Loaded 2"
@@ -3247,7 +3540,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 103,
+            "id": 105,
             "name": "Loaded 2"
         },
         {
@@ -3273,7 +3566,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 073b14b2",
+                        "name": "Sphere 535097ea",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3285,7 +3578,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 100
+                    "parent": 102
                 },
                 "TagComponent": {
                     "tag": "Loaded 1"
@@ -3315,14 +3608,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 102,
+            "id": 104,
             "name": "Loaded 1"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 99
+                    "parent": 101
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -3405,7 +3698,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 101,
+            "id": 103,
             "name": "Muzzle Flame"
         },
         {
@@ -3443,8 +3736,6 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        102,
-                        103,
                         104,
                         105,
                         106,
@@ -3454,9 +3745,11 @@
                         110,
                         111,
                         112,
-                        113
+                        113,
+                        114,
+                        115
                     ],
-                    "parent": 99
+                    "parent": 101
                 },
                 "TagComponent": {
                     "tag": "Drum"
@@ -3486,7 +3779,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 100,
+            "id": 102,
             "name": "Drum"
         },
         {
@@ -3524,8 +3817,8 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        100,
-                        101
+                        102,
+                        103
                     ],
                     "parent": 0
                 },
@@ -3557,8 +3850,92 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 99,
+            "id": 101,
             "name": "Gun"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "PointLightComponent": {
+                    "castShadows": false,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "iconSize": 0.0,
+                    "lightIntensity": 0.0,
+                    "radius": 20.0
+                },
+                "TagComponent": {
+                    "tag": "Round Light"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 100,
+            "name": "Round Light"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "PointLightComponent": {
+                    "castShadows": false,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "iconSize": 0.0,
+                    "lightIntensity": 0.0,
+                    "radius": 20.0
+                },
+                "TagComponent": {
+                    "tag": "Round Light"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 99,
+            "name": "Round Light"
         },
         {
             "components": {
@@ -3620,7 +3997,7 @@
                     "radius": 20.0
                 },
                 "TagComponent": {
-                    "tag": "Round Light"
+                    "tag": "Flash Light"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -3642,7 +4019,7 @@
                 }
             },
             "id": 97,
-            "name": "Round Light"
+            "name": "Flash Light"
         },
         {
             "components": {
@@ -3662,7 +4039,7 @@
                     "radius": 20.0
                 },
                 "TagComponent": {
-                    "tag": "Round Light"
+                    "tag": "Flash Light"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -3684,7 +4061,7 @@
                 }
             },
             "id": 96,
-            "name": "Round Light"
+            "name": "Flash Light"
         },
         {
             "components": {
@@ -3730,23 +4107,41 @@
         },
         {
             "components": {
+                "AudioSourceComponent": {
+                    "attenuationModel": "INVERSE",
+                    "clip": {
+                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
+                        "filepath": "assets/audio/hum_behind.wav",
+                        "residency": "in_memory"
+                    },
+                    "coneDirection": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    "coneInnerAngle": 6.2831854820251465,
+                    "coneOuterAngle": 6.2831854820251465,
+                    "coneOuterGain": 1.0,
+                    "desiredState": "STOPPED",
+                    "dopplerFactor": 1.399999976158142,
+                    "group": "Music",
+                    "looping": true,
+                    "maxDistance": 110.0,
+                    "minDistance": 1.600000023841858,
+                    "pan": 0.0,
+                    "pitch": 1.0,
+                    "playOnStart": true,
+                    "rolloffFactor": 1.0,
+                    "spatial": true,
+                    "type": "SFX",
+                    "volume": 0.0
+                },
                 "NodeComponent": {
                     "children": [],
                     "parent": 45
                 },
-                "PointLightComponent": {
-                    "castShadows": false,
-                    "color": [
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "iconSize": 0.0,
-                    "lightIntensity": 0.0,
-                    "radius": 20.0
-                },
                 "TagComponent": {
-                    "tag": "Flash Light"
+                    "tag": "Hum Behind"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -3768,27 +4163,45 @@
                 }
             },
             "id": 94,
-            "name": "Flash Light"
+            "name": "Hum Behind"
         },
         {
             "components": {
+                "AudioSourceComponent": {
+                    "attenuationModel": "INVERSE",
+                    "clip": {
+                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
+                        "filepath": "assets/audio/hum.wav",
+                        "residency": "in_memory"
+                    },
+                    "coneDirection": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    "coneInnerAngle": 6.2831854820251465,
+                    "coneOuterAngle": 6.2831854820251465,
+                    "coneOuterGain": 1.0,
+                    "desiredState": "STOPPED",
+                    "dopplerFactor": 1.399999976158142,
+                    "group": "Music",
+                    "looping": true,
+                    "maxDistance": 110.0,
+                    "minDistance": 1.600000023841858,
+                    "pan": 0.0,
+                    "pitch": 1.0,
+                    "playOnStart": true,
+                    "rolloffFactor": 1.0,
+                    "spatial": true,
+                    "type": "SFX",
+                    "volume": 0.0
+                },
                 "NodeComponent": {
                     "children": [],
                     "parent": 45
                 },
-                "PointLightComponent": {
-                    "castShadows": false,
-                    "color": [
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "iconSize": 0.0,
-                    "lightIntensity": 0.0,
-                    "radius": 20.0
-                },
                 "TagComponent": {
-                    "tag": "Flash Light"
+                    "tag": "Hum"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -3810,7 +4223,7 @@
                 }
             },
             "id": 93,
-            "name": "Flash Light"
+            "name": "Hum"
         },
         {
             "components": {
@@ -4297,8 +4710,8 @@
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
-                        "filepath": "assets/audio/hum_behind.wav",
+                        "asset": "7aa93b4c-4258-41bf-8351-599982586ed6",
+                        "filepath": "assets/audio/skitter.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -4310,11 +4723,11 @@
                     "coneOuterAngle": 6.2831854820251465,
                     "coneOuterGain": 1.0,
                     "desiredState": "STOPPED",
-                    "dopplerFactor": 1.399999976158142,
+                    "dopplerFactor": 0.0,
                     "group": "Music",
                     "looping": true,
-                    "maxDistance": 110.0,
-                    "minDistance": 1.600000023841858,
+                    "maxDistance": 60.0,
+                    "minDistance": 7.0,
                     "pan": 0.0,
                     "pitch": 1.0,
                     "playOnStart": true,
@@ -4328,7 +4741,7 @@
                     "parent": 45
                 },
                 "TagComponent": {
-                    "tag": "Hum Behind"
+                    "tag": "Skitter"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -4350,15 +4763,15 @@
                 }
             },
             "id": 84,
-            "name": "Hum Behind"
+            "name": "Skitter"
         },
         {
             "components": {
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
-                        "filepath": "assets/audio/hum.wav",
+                        "asset": "5f85f5b8-df9e-45c5-bba0-b4d5e1685945",
+                        "filepath": "assets/audio/taken.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -4370,25 +4783,25 @@
                     "coneOuterAngle": 6.2831854820251465,
                     "coneOuterGain": 1.0,
                     "desiredState": "STOPPED",
-                    "dopplerFactor": 1.399999976158142,
+                    "dopplerFactor": 0.0,
                     "group": "Music",
-                    "looping": true,
-                    "maxDistance": 110.0,
-                    "minDistance": 1.600000023841858,
+                    "looping": false,
+                    "maxDistance": 60.0,
+                    "minDistance": 5.0,
                     "pan": 0.0,
                     "pitch": 1.0,
-                    "playOnStart": true,
+                    "playOnStart": false,
                     "rolloffFactor": 1.0,
                     "spatial": true,
                     "type": "SFX",
-                    "volume": 0.0
+                    "volume": 0.8999999761581421
                 },
                 "NodeComponent": {
                     "children": [],
                     "parent": 45
                 },
                 "TagComponent": {
-                    "tag": "Hum"
+                    "tag": "Taken Sound"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -4410,7 +4823,7 @@
                 }
             },
             "id": 83,
-            "name": "Hum"
+            "name": "Taken Sound"
         },
         {
             "components": {
@@ -6807,7 +7220,9 @@
                         95,
                         96,
                         97,
-                        98
+                        98,
+                        99,
+                        100
                     ],
                     "parent": 4294967295
                 },
@@ -8375,7 +8790,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Stars"
@@ -8431,7 +8846,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere d14bee70",
+                        "name": "Sphere 9c823f95",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -8443,7 +8858,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Planet"
@@ -8480,7 +8895,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -8589,7 +9004,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere fe0fd4fb",
+                        "name": "Sphere f7cd8519",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -8601,7 +9016,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Sun Disc"
@@ -8652,7 +9067,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Sun"
@@ -8792,7 +9207,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere d0f9b8fe",
+                        "name": "Sphere 698d7455",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -8875,7 +9290,7 @@
                         38,
                         39
                     ],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -9021,7 +9436,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 3dcde0cc",
+                        "name": "Sphere e7be0386",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -9104,7 +9519,7 @@
                         35,
                         36
                     ],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -9250,7 +9665,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 6460e3bd",
+                        "name": "Sphere e6755ec9",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -9333,7 +9748,7 @@
                         32,
                         33
                     ],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -9479,7 +9894,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 75c7bfe5",
+                        "name": "Sphere 0d546cce",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -9562,7 +9977,7 @@
                         29,
                         30
                     ],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -9708,7 +10123,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere e1214e2c",
+                        "name": "Sphere b846f1a4",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -9791,7 +10206,7 @@
                         26,
                         27
                     ],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -9937,7 +10352,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 8d70c7cb",
+                        "name": "Sphere cb0630a6",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -10020,7 +10435,7 @@
                         23,
                         24
                     ],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -10166,7 +10581,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere cd6535ba",
+                        "name": "Sphere ce01d0d8",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -10249,7 +10664,7 @@
                         20,
                         21
                     ],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -10395,7 +10810,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere a81325a7",
+                        "name": "Sphere 63cc8c58",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -10478,7 +10893,7 @@
                         17,
                         18
                     ],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -10515,7 +10930,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 13
+                    "parent": 4194312
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -10624,7 +11039,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 557a32b3",
+                        "name": "Sphere a75cd59b",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -10636,7 +11051,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 13
+                    "parent": 4194312
                 },
                 "TagComponent": {
                     "tag": "Beacon Lamp"
@@ -10707,7 +11122,7 @@
                         14,
                         15
                     ],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -10737,14 +11152,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 13,
+            "id": 4194312,
             "name": "Beacon"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 2097159
+                    "parent": 6291458
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -10827,7 +11242,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 12,
+            "id": 8388612,
             "name": "Beacon Glow"
         },
         {
@@ -10853,7 +11268,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 00805ed4",
+                        "name": "Sphere f1e6ce3b",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -10865,7 +11280,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 2097159
+                    "parent": 6291458
                 },
                 "TagComponent": {
                     "tag": "Beacon Lamp"
@@ -10895,7 +11310,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 11,
+            "id": 8388611,
             "name": "Beacon Lamp"
         },
         {
@@ -10933,10 +11348,10 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        11,
-                        12
+                        8388611,
+                        8388612
                     ],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -10966,14 +11381,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 2097159,
+            "id": 6291458,
             "name": "Beacon"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 3145730
+                    "parent": 5242887
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -11056,7 +11471,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 2097158,
+            "id": 5242885,
             "name": "Beacon Glow"
         },
         {
@@ -11082,7 +11497,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 909586e1",
+                        "name": "Sphere a2e58333",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -11094,7 +11509,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 3145730
+                    "parent": 5242887
                 },
                 "TagComponent": {
                     "tag": "Beacon Lamp"
@@ -11124,7 +11539,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 2097157,
+            "id": 5242886,
             "name": "Beacon Lamp"
         },
         {
@@ -11162,10 +11577,10 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        2097157,
-                        2097158
+                        5242886,
+                        5242885
                     ],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -11195,14 +11610,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 3145730,
+            "id": 5242887,
             "name": "Beacon"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 1048584
+                    "parent": 1048587
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -11285,7 +11700,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 4194308,
+            "id": 3145737,
             "name": "Beacon Glow"
         },
         {
@@ -11311,7 +11726,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere bf6092cc",
+                        "name": "Sphere f9d9760c",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -11323,7 +11738,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 1048584
+                    "parent": 1048587
                 },
                 "TagComponent": {
                     "tag": "Beacon Lamp"
@@ -11353,7 +11768,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 4194307,
+            "id": 3145738,
             "name": "Beacon Lamp"
         },
         {
@@ -11391,10 +11806,10 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        4194307,
-                        4194308
+                        3145738,
+                        3145737
                     ],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -11424,7 +11839,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 1048584,
+            "id": 1048587,
             "name": "Beacon"
         },
         {
@@ -11886,7 +12301,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "TagComponent": {
                     "tag": "Rocks"
@@ -11916,7 +12331,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 1048585,
+            "id": 1048588,
             "name": "Rocks"
         },
         {
@@ -11974,7 +12389,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 5242881
+                    "parent": 9437185
                 },
                 "RigidBodyComponent": {
                     "angularDamping": 0.05000000074505806,
@@ -12034,19 +12449,19 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 1048586,
+            "id": 1048589,
             "name": "Ground"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [
-                        1048586,
-                        1048585,
-                        1048584,
-                        3145730,
-                        2097159,
-                        13,
+                        1048589,
+                        1048588,
+                        1048587,
+                        5242887,
+                        6291458,
+                        4194312,
                         16,
                         19,
                         22,
@@ -12085,7 +12500,7 @@
                     ]
                 }
             },
-            "id": 5242881,
+            "id": 9437185,
             "name": "Moon"
         },
         {
@@ -12141,9 +12556,9 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        99,
-                        114,
-                        115
+                        101,
+                        116,
+                        117
                     ],
                     "parent": 4294967295
                 },
@@ -12184,9 +12599,9 @@
     "format": "ORBITUS_SCENE_JSON",
     "metadata": {
         "author": "Orbitus Engine",
-        "created": 1798402438908,
+        "created": 1798406680907,
         "description": "Orbitus Engine Scene",
-        "entityCount": 144,
+        "entityCount": 149,
         "name": "moon (2)"
     },
     "renderSettings": {
@@ -12274,7 +12689,7 @@
         },
         "wireframe": false
     },
-    "serializedAt": 1798402438908,
+    "serializedAt": 1798406680907,
     "spriteSettings": {
         "pixelsPerUnit": 100.0,
         "sortingLayers": [
