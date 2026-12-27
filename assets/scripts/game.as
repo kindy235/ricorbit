@@ -13,6 +13,7 @@ class Game : Behaviour
     int seed = 0;               // 0 for one that differs every run
     float firstPause = 3.0f;
     int firstWave = 1;
+    float hour = 0.0f;          // seconds into the day as a run begins
     // For the checks:
     bool quiet = false;         // nobody comes
     float target = 0.0f;        // but one machine, which stands this far ahead
@@ -36,7 +37,10 @@ class Game : Behaviour
         view.prepare(mine, theirs, low, machines);
         Entity[] beacons = scene::findAll("Beacon");
         for (uint i = 0; i < beacons.length(); ++i)
-            match.rounds.posts.insertLast(beacons[i].transform.worldPosition.normalized());
+            match.rounds.moon.standPost(beacons[i].transform.worldPosition);
+        Entity[] stones = scene::findAll("Monolith");
+        for (uint i = 0; i < stones.length(); ++i)
+            match.rounds.moon.standStone(stones[i].transform.worldPosition, stones[i].transform.rotation * vec3(0, 0, 1));
         begin();
     }
 
@@ -83,7 +87,7 @@ class Game : Behaviour
         match.spared = trial > 0.0f;
         uint chosen = seed != 0 ? uint(seed) : uint(random::range(1, 1000000000));
         rival = Rival(chosen);
-        match.begin(chosen, firstPause, firstWave);
+        match.begin(chosen, firstPause, firstWave, hour);
         if (target > 0.0f)
             match.place(Kind(targetKind), rolled(match.player.up, match.player.ahead, target / RADIUS) * match.player.up, !wakes);
     }

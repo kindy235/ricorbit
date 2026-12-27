@@ -1,6 +1,6 @@
-// How far the ground is above the ball the rules stand on: craters go down from
-// it. Nothing is found on the first frame, before the ground is there to meet.
-float groundAt(const vec3 &in up)
+// How high the ground is as it is drawn, dents and all, which the rules know
+// nothing of. Nothing is found on the first frame, before it is there to meet.
+float drawnAt(const vec3 &in up)
 {
     RayHit hit;
     return physics::raycast(up * (RADIUS + 3.0f), -up, 6.0f, hit) ? hit.point.length() - RADIUS : 0.0f;
@@ -56,7 +56,7 @@ class Piece
         at = at + way * dt;
         float height = at.length() - RADIUS;
         if (height < 1.2f)
-            ground = groundAt(up);
+            ground = drawnAt(up);
         if (height < ground + rests)
         {
             at = up * (RADIUS + ground + rests);
@@ -117,7 +117,7 @@ class MachineLook
     private quat[] stands;
     private float eyeSize = 0.9f;
     private float stride = 0.0f;
-    private float ground = 0.0f;
+    private float rough = 0.0f;     // from the ground of the rules to the ground as drawn
     private float kick = 0.0f;
     private float swing = 0.0f;
     private int held = -1;
@@ -143,7 +143,7 @@ class MachineLook
         blade = partOf(made, "Scythe Blade");
         beam = partOf(made, "Magpie Beam");
         carried = partsOf(made, "Magpie Round");
-        ground = groundAt(of.up);
+        rough = drawnAt(of.up) - of.floor;
     }
 
     void fired() { kick = 1.0f; }
@@ -156,12 +156,12 @@ class MachineLook
         float pace = b.velocity.length();
         stride += pace * dt * (b.kind == TICK ? 6.0f : 3.4f);
         kick = math::max(0.0f, kick - dt * 4.0f);
-        ground += (groundAt(up) - ground) * ease(10.0f, dt);
+        rough += (drawnAt(up) - b.floor - rough) * ease(10.0f, dt);
         // A model's own up is its -Y. A tick rears as it leaps, and crouches first.
         float rears = b.kind == TICK ? (b.standing() ? -0.25f * w : 0.55f * math::clamp(b.rise / TICK_SPRING, -0.6f, 1.0f)) : 0.22f * kick * kick;
         facing = math::lookRotation(b.ahead, -up) * quat(rears, vec3(1, 0, 0));
         Transform t = whole.transform;
-        t.position = up * (RADIUS + ground + b.height + 0.03f * math::abs(math::sin(stride)) - (b.kind == TICK ? 0.10f * w : 0.0f));
+        t.position = up * (RADIUS + rough + b.height + 0.03f * math::abs(math::sin(stride)) - (b.kind == TICK ? 0.10f * w : 0.0f));
         t.rotation = facing;
 
         // Each foot goes out, over and down in its turn.

@@ -31,16 +31,21 @@ class Rival
         float far = mark is null ? 1000.0f : walk(me.up, mark.up);
         if (fetch !is null && (me.gun < 4 || far > 22.0f))
             way = bearing(me.up, fetch.at.normalized());
-        else if (mark !is null && (far > 18.0f || (me.gun == 0 && mark.frail)) && !waits)
+        else if (mark !is null && !waits && (far > 18.0f || (me.gun == 0 && mark.frail) ||
+                                             (far > 3.0f && !match.rounds.moon.clear(me.muzzle(), mark.mark()))))
             way = bearing(me.up, mark.up);
         if (waits && walk(me.up, sentFrom) > 0.3f)
             way = bearing(me.up, sentFrom);
+        // What orbits passes over a walker in a hole, and none is sent round from
+        // one: out of it, and the walker comes after.
+        if (mark !is null && mark.kind == WALKER && far < 14.0f && (me.height < IN_A_HOLE || mark.height < IN_A_HOLE))
+            way = -bearing(me.up, mark.up);
         if (mark !is null && (me.gun > 0 || mark.frail))
-            engage(c, me, mark, far, dt);
+            engage(c, me, mark, far, match.rounds.moon, dt);
         else if (way.length() > 0.5f)
             face(c, me, way, 0.0f, dt);
         way = sidestep(me, match, way);
-        way = dodge(c, me, match.rounds, way);
+        way = match.rounds.moon.round(me.up, dodge(c, me, match.rounds, way));
         if (way.length() > 1.0f)
             way = way.normalized();
         c.move = vec2(dot(way, me.right()), dot(way, me.ahead));
@@ -77,10 +82,10 @@ class Rival
         c.tilt = math::clamp(pitch - me.pitch, -most, most);
     }
 
-    private void engage(Command@ c, Body@ me, Body@ mark, float far, float dt)
+    private void engage(Command@ c, Body@ me, Body@ mark, float far, Moon@ moon, float dt)
     {
         bool round = mark.kind == WALKER;       // the long way
-        vec3 at = mark.chest() + mark.velocity * (far / me.roundSpeed);
+        vec3 at = mark.mark() + mark.velocity * (far / me.roundSpeed);
         vec3 way = bearing(me.up, at.normalized());
         if (round)
             way = -way;
@@ -91,6 +96,11 @@ class Rival
             c.grasp = dice.chance(0.5f);
         float off = math::abs(math::atan2(dot(way, me.right()), dot(way, me.ahead)));
         if (me.gun <= 0 || me.sinceFired < 0.45f || off > 0.02f || math::abs(pitch - me.pitch) > 0.02f || far > (round ? 20.0f : 24.0f))
+            return;
+        // Not into a stone, a rim, or the wall of a hole it is in.
+        bool level = round || far > 14.0f;
+        if ((level && (me.height < IN_A_HOLE || mark.height < IN_A_HOLE)) ||
+            !moon.clear(me.muzzle(), level ? me.muzzle() + me.look() * 8.0f : mark.mark()))
             return;
         c.turn += dice.range(-0.015f, 0.015f);
         c.tilt += dice.range(-0.010f, 0.010f);
@@ -149,8 +159,8 @@ class Rival
                 way = aside.length() > 0.05f ? aside.normalized() : me.right();
                 continue;
             }
-            float due = rounds.passes(r, me.up, 1.1f);
-            if (due < 0.0f || due > 0.5f || !heed(i, r, me))
+            float due = me.under(r.height) ? -1.0f : rounds.passes(r, me.up, 1.1f, 0.5f);
+            if (due < 0.0f || !heed(i, r, me))
                 continue;
             if (r.low)
                 c.jump = true;

@@ -16,9 +16,17 @@ class Lights
     private Entity[] glows;         // under the nearest rounds in flight
     private Round@[] glowing;
     private float[] lit;
+    private Entity sun;             // it, its disc and its glare turn together about the moon's middle
+    private Entity lamp;            // the player's own
+    private Entity[] pools;         // what each beacon lights of the ground
+    private float lampful = 0.0f;
 
     void prepare()
     {
+        sun = scene::find("Sun");
+        lamp = scene::find("Lantern");
+        lampful = lamp.light.intensity;
+        pools = scene::findAll("Beacon Light");
         Entity[] found = scene::findAll("Flash Light");
         for (uint i = 0; i < found.length(); ++i)
         {
@@ -41,6 +49,19 @@ class Lights
         f.strength = strength;
         f.seconds = seconds;
         f.left = seconds;
+    }
+
+    // The sun where the rules have it, and what is lit for want of it.
+    void showDay(Moon@ moon, const vec3 &in up)
+    {
+        sun.transform.rotation = moon.turn;
+        lamp.light.intensity = lampful * smooth((0.12f - dot(up, moon.sun)) / 0.20f);
+        for (uint i = 0; i < pools.length(); ++i)
+        {
+            bool on = dot(pools[i].transform.worldPosition.normalized(), moon.sun) < 0.10f;
+            if (pools[i].visible != on)
+                pools[i].visible = on;
+        }
     }
 
     void show(Rounds@ rounds, const vec3 &in eye, float dt)

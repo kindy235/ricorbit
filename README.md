@@ -9,7 +9,7 @@ round, or lies where it fell under a beam of light. Made in the
 AngelScript and no C++ of its own.
 
 [docs/DESIGN.md](docs/DESIGN.md) is the design, and what exists so far: waves of
-five kinds of machine on one moon.
+five kinds of machine on one moon, with craters, monoliths, a day and a night.
 
 ## Playing
 
@@ -40,13 +40,22 @@ jump, B to crouch.
 - A magpie runs off with rounds that lie about, and the light goes with them. Run it
   down and catch it, and they are yours again.
 
+- Down in a crater, what orbits passes over you, and machines have to come near to
+  hit you. Nothing you fire level gets out, and what falls in rolls to the bottom.
+- A monolith turns a round, as a mirror does light. Every way round this moon comes
+  back to where it set off, so the round is at the stone's other side a lap later,
+  is turned again, and is with you after two.
+- Machines have to see you. Stone hides you, and so does the night: they see half as
+  far in it, until you fire. The crosshair goes blue while you are hidden. Round a
+  beacon it is never dark.
+
 ## Building
 
 It needs an Orbitus source tree built in Release, next to this folder or named
 by `ORBITUS_HOME`, and Python 3 with nothing installed.
 
 ```bash
-python tools/play.py                                # export the game, then test and play it by itself, 2 to 3 min
+python tools/play.py                                # export the game, then test and play it by itself, about 4 min
 packages/WhatGoesAround/WhatGoesAround.exe          # what that left: a folder that runs on its own
 ```
 
@@ -56,13 +65,16 @@ stop and press Play after an edit.
 
 | Tool | What it does |
 |---|---|
-| [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, losing, a bot that has to see the third wave gone, four games that play themselves for ten minutes each to show that no machine gets stuck and that waves get harder, and, on Windows with `g++`, a recording from which a round has to be placed by ear alone |
+| [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, what a crater, a monolith and the night do, losing, a bot that has to see the third wave gone, four games that play themselves for ten minutes each to show that no machine gets stuck and that waves get harder, how long a frame takes at 1920 x 1080 in a full wave, and, on Windows with `g++`, a recording from which a round has to be placed by ear alone |
 | [tools/check_layers.py](tools/check_layers.py) | Fails when the rules name something of the screen, the speakers or the keys |
-| [tools/make_assets.py](tools/make_assets.py) | Writes the models, textures, sky and sounds again, byte for byte |
+| [tools/moon_map.py](tools/moon_map.py) | Where everything on the moon is, which the next two and `play.py` read. Run by itself, it says how often a shot comes back |
+| [tools/make_assets.py](tools/make_assets.py) | Writes the models, textures, sky and sounds again, byte for byte, and `assets/scripts/map.as`, which tells the rules where the craters are |
 | [tools/make_scene.py](tools/make_scene.py) | Builds the materials, prefabs and the moon again, through a running editor's automation API |
 
 `make_scene.py` replaces the scene, so an edit made to it by hand in the editor
-is lost if the script is run again.
+is lost if the script is run again. A monolith or a beacon may be moved in the
+editor, and the rules follow. A crater is part of the ground's model: change
+`moon_map.py`, then run `make_assets.py moon` and `make_scene.py`.
 
 ## Licences
 

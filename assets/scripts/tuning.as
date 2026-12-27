@@ -5,6 +5,20 @@ const float RADIUS = 50.0f;               // from its middle to the ground
 const float GRAVITY = 14.0f;              // on bodies; rounds have their own
 const float POST_GIRTH = 0.9f;            // a beacon's
 const float POST_TALL = 14.0f;
+const float RIM = 0.22f;                  // how far a crater's stands above the ball
+const float RIM_ENDS = 1.4f;              // of its reach, where that has sloped away again
+const float IN_A_HOLE = -0.2f;            // so far down, what is fired level meets the wall
+const float ROLL = 2.5f;                  // of a round that fell on a crater's wall, to its floor
+const float STONE_WIDE = 3.6f;            // a monolith's
+const float STONE_THICK = 0.5f;           // it turns a round at its middle, so one that comes back does so exactly
+const float STONE_TALL = 9.0f;
+
+// -- Day and night ------------------------------------------------------------
+const float DAY = 360.0f;                 // night goes over the ground at a walk, 0.9 m/s
+const float DUSK = 0.05f;                 // the sine of how far down the sun is before it is dark
+const float NIGHT_SIGHT = 0.5f;           // of how far a machine sees, what is left in the dark
+const float SHOWN_FOR = 2.0f;             // after a shot, somebody in the dark is seen as by day
+const float POST_LIGHTS = 8.0f;           // round a beacon it is never dark
 
 // -- Rounds -------------------------------------------------------------------
 const float LAP = 6.0f;                   // once round the moon, for a player's

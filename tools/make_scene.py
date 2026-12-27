@@ -16,22 +16,14 @@ import argparse
 import math
 import os
 import random
-import re
 import time
 
+import moon_map
+from moon_map import RADIUS, cross, tuning, unit
 from orbitus import PROJECT, client
 
 SCRIPT = 'assets/scripts/goes_around.as'
 SCENE = 'assets/scenes/moon.orbscene'
-
-
-def tuning(name):
-    with open(os.path.join(PROJECT, 'assets', 'scripts', 'tuning.as'), encoding='utf-8') as f:
-        return float(re.search(r'\b%s = ([\d.]+)f?;' % name, f.read()).group(1))
-
-
-RADIUS = tuning('RADIUS')
-SUN_ABOVE = math.radians(20.0)      # the horizon, where the player starts
 
 
 def at(x, height, z):
@@ -165,15 +157,6 @@ class Editor:
 # ---------------------------------------------------------------------------
 # Turning things to stand on a ball
 # ---------------------------------------------------------------------------
-def cross(a, b):
-    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
-
-
-def unit(v):
-    long = math.sqrt(sum(c * c for c in v))
-    return [c / long for c in v]
-
-
 def scale3(v, by):
     return [c * by for c in v]
 
@@ -185,7 +168,16 @@ def standing(up, turn=0.0):
     other = cross(up, side)
     x = [side[i] * math.cos(turn) + other[i] * math.sin(turn) for i in range(3)]
     y = [-c for c in up]
-    z = cross(x, y)
+    return turned_to(x, y, cross(x, y))
+
+
+def facing(up, ahead):
+    """The one that stands a model at @up with its Z along @ahead."""
+    y = [-c for c in up]
+    return turned_to(cross(y, ahead), y, ahead)
+
+
+def turned_to(x, y, z):
     m = [[x[i], y[i], z[i]] for i in range(3)]
     trace = m[0][0] + m[1][1] + m[2][2]
     if trace > 0.0:
@@ -197,14 +189,6 @@ def standing(up, turn=0.0):
     q = [0.0, 0.0, 0.0, (m[k][j] - m[j][k]) / s]
     q[i], q[j], q[k] = s / 4.0, (m[j][i] + m[i][j]) / s, (m[k][i] + m[i][k]) / s
     return q
-
-
-def spread(count, start):
-    """Places spread evenly over a ball, the first of them its top."""
-    for i in range(count):
-        y = -1.0 + 2.0 * i / (count - 1)
-        out, turn = math.sqrt(max(0.0, 1.0 - y * y)), start + i * math.pi * (3.0 - math.sqrt(5.0))
-        yield [out * math.cos(turn), y, out * math.sin(turn)]
 
 
 # ---------------------------------------------------------------------------
@@ -232,7 +216,9 @@ def make_materials(ed):
                         'metallicRoughnessAoEmission': [0.0, 0.6, 1.0, strength]})
 
     dust = {'albedo': 'assets/textures/dust_albedo.png', 'normal': 'assets/textures/dust_normal.png'}
-    surface('moon', (0.52, 0.50, 0.48), 0.0, 0.92, normalScale=0.35, maps=dust)
+    surface('moon', (0.66, 0.645, 0.62), 0.0, 0.92, normalScale=1.0, maps=dust)     # and its vertices darken it
+    surface('monolith', (0.30, 0.31, 0.36), 1.0, 0.16)
+    glow('carving', (1.0, 0.62, 0.24), 0.9)
     surface('rock', (0.44, 0.42, 0.41), 0.0, 0.9)
     surface('beacon', (0.24, 0.25, 0.28), 0.3, 0.55)
     surface('machine', (0.16, 0.16, 0.19), 0.6, 0.38)
@@ -341,7 +327,7 @@ def make_moon(ed, m):
     moon = ed.entity('Moon')
     ground = ed.model('Ground', 'moon', m['moon'], moon)
     # What the machines' feet and what is left of them come down on. Nothing in
-    # the rules asks it: to them the moon is a ball.
+    # the rules asks it: they have the craters from map.as, and not the dents.
     ed.add(ground, 'ColliderComponent', shapeType='mesh')
     ed.set(ground, 'ColliderComponent', convex=False)
     ed.drop(ground, 'assets/models/moon.glb', component='ColliderComponent')
@@ -349,37 +335,55 @@ def make_moon(ed, m):
 
     rng = random.Random(4)
     rows = []
-    for _ in range(420):
+    for i in range(700):
         up = unit([rng.gauss(0.0, 1.0) for _ in range(3)])
-        size = 0.10 + 0.30 * rng.random() ** 4
-        rows.append(' '.join('%.4f' % v for v in [c * (RADIUS - 0.25 * size) for c in up] +
+        if i % 2:                                   # half of them where a crater threw them
+            middle, reach, _ = moon_map.craters[rng.randrange(len(moon_map.craters))]
+            way = unit(cross(middle, up))
+            up = moon_map.turned(way, reach * rng.uniform(0.95, 1.9) / RADIUS, middle)
+        size = 0.08 + 0.34 * rng.random() ** 4
+        rows.append(' '.join('%.4f' % v for v in [c * (RADIUS + moon_map.ground(up) - 0.25 * size) for c in up] +
                              standing(up, rng.uniform(0.0, 6.28)) + [size * rng.uniform(0.8, 1.4), size, size]))
     rocks = ed.model('Rocks', 'rock', m['rock'], moon)
     ed.add(rocks, 'MeshInstancesComponent', instances=rows)
 
     # Two colours, one for each half, so a look round says where you are.
-    for i, up in enumerate(spread(12, 2.2)):      # 2.2 keeps them off the first shot's way round
-        lean = unit([up[0] + 0.24, up[1], up[2] + 0.16])     # none where the player starts
+    for i, up in enumerate(moon_map.beacons):
         beacon = ed.model('Beacon', 'beacon', m['beacon'], moon)
-        ed.place(beacon, [c * RADIUS for c in lean], rotation=standing(lean, i * 1.0))
-        half = 'a' if lean[2] >= 0.0 else 'b'
+        ed.place(beacon, [c * RADIUS for c in up], rotation=standing(up, i * 1.0))
+        half = 'a' if up[2] >= 0.0 else 'b'
         lamp = ed.ball('Beacon Lamp', 0.5, m['beacon_' + half], beacon)
         ed.place(lamp, at(0.0, 14.3, 0.0), 0.5)
         glow = ed.sprite('Beacon Glow', 'glow', [6.0, 6.0], [0.25, 0.9, 1.3, 0.5] if half == 'a' else [0.7, 0.42, 1.4, 0.5], beacon)
         ed.place(glow, at(0.0, 14.3, 0.0))
+        # What it lights at night, when nothing in it is hidden. A little wider than
+        # the rules' circle, since its edge is dim. A spot light's direction is the
+        # world's: it does not turn with what it hangs from.
+        pool = ed.entity('Beacon Light', 'light.spot', beacon)
+        ed.place(pool, at(0.0, 13.0, 0.0))
+        wide = math.atan(tuning('POST_LIGHTS') * 1.15 / 13.0)
+        ed.set(pool, 'SpotLightComponent', color=[0.45, 0.80, 1.0] if half == 'a' else [0.72, 0.52, 1.0], intensity=1800.0,
+               direction=scale3(up, -1.0), innerCutoff=wide * 0.55, outerCutoff=wide, range=40.0, castShadows=False, iconSize=0.0)
 
-    # Low where the player starts, so there is a day side and a night side, and
-    # a long shadow says where a thing stands.
+    for up, face in moon_map.stones:
+        stone = ed.model('Monolith', 'monolith', m['monolith'], moon)
+        ed.place(stone, [c * RADIUS for c in up], rotation=facing(up, face))
+        ed.model('Carving', 'carving', m['carving'], stone, shadows=False)
+        for side in (1.0, -1.0):
+            glow = ed.sprite('Stone Glow', 'glow', [tuning('STONE_WIDE') * 1.7, tuning('STONE_TALL') * 1.3], [0.0, 0.0, 0.0, 0.0], stone,
+                             billboard='none')
+            ed.place(glow, at(0.0, 0.5 * tuning('STONE_TALL'), side * (0.5 * tuning('STONE_THICK') + 0.03)),
+                     rotation=[0.0, 0.0, 0.0, 1.0] if side > 0 else [0.0, 1.0, 0.0, 0.0])
+
+    # Low where a run begins, so a long shadow says where a thing stands. The rules
+    # carry it round: this turns about the moon's middle, and all that is of it.
     sun = ed.entity('Sun', 'light.directional', moon)
-    c, s = math.cos(SUN_ABOVE), math.sin(SUN_ABOVE)
-    toward = [-0.8 * c, -s, 0.6 * c]         # to the left and ahead, so shadows rake across
-    ed.set(sun, 'DirectionalLightComponent', direction=toward, color=[1.0, 0.90, 0.76], intensity=4.2,
+    ed.set(sun, 'DirectionalLightComponent', direction=moon_map.SUN, color=[1.0, 0.90, 0.76], intensity=4.2,
            castShadows=True)
-
-    disc = ed.ball('Sun Disc', 9.0, m['sun'], moon)
-    ed.place(disc, scale3(toward, 600.0), 9.0)
-    glow = ed.sprite('Sun Glow', 'glow', [190.0, 190.0], [1.5, 1.15, 0.8, 0.55], moon)
-    ed.place(glow, scale3(toward, 590.0))
+    disc = ed.ball('Sun Disc', 9.0, m['sun'], sun)
+    ed.place(disc, scale3(moon_map.SUN, 600.0), 9.0)
+    glow = ed.sprite('Sun Glow', 'glow', [190.0, 190.0], [1.5, 1.15, 0.8, 0.55], sun)
+    ed.place(glow, scale3(moon_map.SUN, 590.0))
 
     planet = ed.ball('Planet', 130.0, m['planet'], moon)
     ed.place(planet, scale3(unit([0.62, -0.42, 0.66]), 560.0), 130.0, rotation=standing(unit([0.3, -1.0, 0.2])))
@@ -474,7 +478,7 @@ def make_camera(ed, camera, m):
         one = ed.ball('Loaded %d' % (i + 1), tuning('LOADED_SIZE'), m['round_mine'], drum)
         ed.place(one, [0.052 * math.sin(turn), 0.052 * math.cos(turn), 0.020], tuning('LOADED_SIZE'))
 
-    # A lantern, for the night side.
+    # A lantern, for the night side: lights.as has it out by day.
     lantern = ed.entity('Lantern', 'light.point', camera)
     ed.place(lantern, [0.0, 1.1, 0.7])       # behind the head, or the gun is all it lights
     ed.set(lantern, 'PointLightComponent', color=[1.0, 0.86, 0.66], lightIntensity=16.0, radius=18.0, castShadows=False,

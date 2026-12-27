@@ -70,7 +70,7 @@ class Voices
             float ahead = to.length() > 0.01f ? dot(to.normalized(), ear.look()) : 1.0f;
             float front = math::clamp(0.5f + ahead * 1.2f, 0.0f, 1.0f);
             // About to be here: it climbs, and falls away as it goes by.
-            float due = rounds.passes(r, ear.up, 2.0f);
+            float due = rounds.passes(r, ear.up, 2.0f, WARNS);
             float near = due >= 0.0f && due < WARNS ? 1.0f - due / WARNS : 0.0f;
             warning[v] += (near - warning[v]) * ease(25.0f, dt);
             float loud = HUM_LOUD * swell[v] * (1.0f + warning[v]);

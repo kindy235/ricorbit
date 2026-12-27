@@ -36,6 +36,8 @@ class Machine
     private float far = 0.0f;
     private vec3 toward;
     private float off = 0.0f;       // radians to the right
+    private float sees = 0.0f;      // as far as this, of the way it could in the light: 0 behind something
+    private float untilLook = 0.0f;
 
     Machine(Body@ of, uint seed)
     {
@@ -62,6 +64,12 @@ class Machine
             side = -side;
             untilTurn = dice.range(1.5f, 4.0f);
         }
+        untilLook -= dt;
+        if (untilLook <= 0.0f)
+        {
+            untilLook = 0.2f;
+            seek(prey, rounds.moon);
+        }
         switch (body.kind)
         {
         case WALKER: comeOn(c, prey, rounds, keen, dt, events); break;
@@ -72,12 +80,21 @@ class Machine
         }
     }
 
+    // A stone or a rim between hides somebody, and the dark half does, until they
+    // fire. A scythe needs no sight of whom it fires at, but to be out of a hole.
+    private void seek(Body@ prey, Moon@ moon)
+    {
+        sees = prey.sinceFired > SHOWN_FOR && moon.dark(prey.up) ? NIGHT_SIGHT : 1.0f;
+        if (body.low ? body.height < IN_A_HOLE : far < MACHINE_SEES && !moon.clear(body.muzzle(), prey.mark()))
+            sees = 0.0f;
+    }
+
     // Keeps its distance, goes round, and warns before it fires.
     private void circle(Command@ c, Body@ prey, Rounds@ rounds, float keen, float dt, Events@ events)
     {
         aim(c, prey, keen, MACHINE_TURNS, dt);
         keepBetween(c, rounds, MACHINE_NEAR, MACHINE_FAR, MACHINE_SEES);
-        shoot(c, prey, far < MACHINE_SEES, MACHINE_CHARGE, keen, dt, events);
+        shoot(c, prey, far < MACHINE_SEES * sees, MACHINE_CHARGE, keen, dt, events);
     }
 
     // Straight on, behind its shield.
@@ -86,7 +103,7 @@ class Machine
         aim(c, prey, keen, WALKER_TURNS, dt);
         if (far > WALKER_NEAR)
             go(c, toward, rounds);
-        shoot(c, prey, far < MACHINE_SEES, MACHINE_CHARGE, keen, dt, events);
+        shoot(c, prey, far < MACHINE_SEES * sees, MACHINE_CHARGE, keen, dt, events);
     }
 
     // From over the horizon, along the ground.
@@ -95,7 +112,7 @@ class Machine
         aim(c, prey, keen, MACHINE_TURNS, dt);
         c.tilt = -body.pitch;
         keepBetween(c, rounds, SCYTHE_NEAR, SCYTHE_FAR, SCYTHE_SEES);
-        shoot(c, prey, far < SCYTHE_SEES, SCYTHE_CHARGE, keen, dt, events);
+        shoot(c, prey, far < SCYTHE_SEES * sees, SCYTHE_CHARGE, keen, dt, events);
     }
 
     // Runs at the player, this way and that, gathers itself and leaps.
@@ -167,50 +184,38 @@ class Machine
         c.turn = math::clamp(off, -most, most);
     }
 
-    // At the chest, along the straight line its round will fly. A keen one aims
-    // at where the chest will be by then.
+    // At the chest, or as much of somebody down a hole as shows, along the straight
+    // line its round will fly. A keen one aims at where that will be by then.
     private void aim(Command@ c, Body@ prey, float keen, float turns, float dt)
     {
-        vec3 at = prey.chest() + prey.velocity * (keen * far / body.roundSpeed);
+        vec3 at = prey.mark() + prey.velocity * (keen * far / body.roundSpeed);
         turn(c, keen > 0.0f ? bearing(body.up, at.normalized()) : toward, turns * dt);
         float want = math::asin(math::clamp(dot((at - body.eye()).normalized(), body.up), -1.0f, 1.0f));
         c.tilt = math::clamp(want - body.pitch, -MACHINE_TURNS * dt, MACHINE_TURNS * dt);
     }
 
-    private void keepBetween(Command@ c, Rounds@ rounds, float near, float reach, float sees)
+    // Between `near` and `reach` of the player, and nearer if it has to be to see.
+    private void keepBetween(Command@ c, Rounds@ rounds, float near, float reach, float sight)
     {
+        reach = math::min(reach, 0.9f * sight * sees);
+        near = math::min(near, 0.7f * reach);
         vec3 way = far > reach ? toward : far < near ? -toward : vec3(0);
-        if (far < sees)
+        if (far < sight)
             way = way + cross(toward, body.up) * (side * 0.8f);
         go(c, way * (charged > 0.0f ? 0.35f : 1.0f), rounds);     // it steadies itself, which is when to shoot it
     }
 
-    // Sets off along `way`, and round any beacon that stands in it.
+    // Sets off along `way`, and round anything that stands in it.
     private void go(Command@ c, vec3 way, Rounds@ rounds)
     {
-        float pace = way.length();
-        if (pace < 0.01f)
-            return;
-        for (uint i = 0; i < rounds.posts.length(); ++i)
-        {
-            vec3 post = rounds.posts[i];
-            if (dot(body.up, post) < 0.995f)        // 5 m
-                continue;
-            vec3 to = bearing(body.up, post);
-            if (dot(way, to) < 0.7f * pace)
-                continue;
-            // On the side it is nearer to already.
-            vec3 over = cross(to, body.up);
-            float aside = dot(way, over) / pace;
-            way = (way + over * (1.2f * pace * (math::abs(aside) < 0.03f ? 1.0f : aside < 0.0f ? -1.0f : 1.0f))).normalized() * pace;
-        }
+        way = rounds.moon.round(body.up, way);
         c.move = vec2(dot(way, body.right()), dot(way, body.ahead));
     }
 
-    private void shoot(Command@ c, Body@ prey, bool sees, float charge, float keen, float dt, Events@ events)
+    private void shoot(Command@ c, Body@ prey, bool seen, float charge, float keen, float dt, Events@ events)
     {
-        sees = sees && math::abs(off) < 0.15f && prey.health > 0;
-        if (charged <= 0.0f && (!sees || rests > 0.0f))
+        seen = seen && math::abs(off) < 0.15f && prey.health > 0;
+        if (charged <= 0.0f && (!seen || rests > 0.0f))
         {
             body.warning = 0.0f;
             return;

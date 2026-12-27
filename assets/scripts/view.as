@@ -68,6 +68,7 @@ class View
     private Entity message;
     private Entity hurt;
     private Entity hit;
+    private Entity crosshair;
     private Entity waveText;
     private Entity[] marks;
     private Entity[] lowMarks;
@@ -94,6 +95,10 @@ class View
                                 "A SCYTHE CUTS AT THE KNEE.\nDO NOT DUCK. JUMP.",
                                 "A MAGPIE TAKES WHAT LIES ABOUT.\nFOLLOW THE LIGHT, AND CATCH IT."};
     private bool[] told;
+    // And what the moon itself does, each said once.
+    private bool toldStone = false;
+    private bool toldHole = false;
+    private bool toldNight = false;
     private float normal = 0.0f;        // how wide the view is when nothing happens
     private float rush = 0.0f;
     private float shake = 0.0f;
@@ -105,6 +110,8 @@ class View
     private float walked = 0.0f;
     private float messageFor = 0.0f;
     private float fallen = 0.0f;
+    private Entity[] stoneGlows;        // over the faces of the monoliths, lit as they turn a round
+    private float[] ringing;
 
     // `kinds_` has the prefab of each kind of machine, at its number.
     void prepare(const Prefab &in mine, const Prefab &in theirs, const Prefab &in low, Prefab[]@ kinds_)
@@ -116,6 +123,9 @@ class View
         message = scene::find("Message");
         hurt = scene::find("Hurt");
         hit = scene::find("Hit");
+        crosshair = scene::find("Crosshair");
+        stoneGlows = scene::findAll("Stone Glow");
+        ringing.resize(stoneGlows.length());
         waveText = scene::find("Wave Text");
         normal = camera::fieldOfView;
         for (int i = 0; i < ROUND_SLOTS; ++i)
@@ -159,6 +169,8 @@ class View
         showCounts(match.player);
         steps(match.player, dt);
         gun.show(match.player, dt);
+        showPlace(match, dt);
+        lights.showDay(match.rounds.moon, match.player.up);
         lights.show(match.rounds, match.player.eye(), dt);
         voices.show(match.rounds, match.player, dt);
         voices.showFeet(match.bodies, match.player, dt);
@@ -247,6 +259,20 @@ class View
             if (byMe)
                 marked(vec3(0.3f, 0.8f, 1.4f));
             break;
+        case TURNED:
+            // The same plate struck, an octave and more lower: something large.
+            play("Stopped", e.at, 0.9f, 0.40f);
+            blue.burst(e.at, 8);
+            lights.flash(e.at, byMe ? vec3(1.0f, 0.66f, 0.28f) : vec3(1.0f, 0.3f, 0.15f), 26.0f, 0.35f);
+            for (uint i = 0; i < stoneGlows.length(); ++i)
+                if ((stoneGlows[i].transform.worldPosition - e.at).length() < STONE_TALL)
+                    ringing[i] = 1.0f;
+            if (byMe && !toldStone)
+            {
+                toldStone = true;
+                say("STONE TURNS A ROUND.\nIT WILL BE BACK AT THE STONE.", 4.0f);
+            }
+            break;
         case FETCHED: play("Caught", e.at, 0.4f, 1.5f); break;
         case EMPTY: play("Empty", e.at); break;
         case TAKEN:
@@ -328,6 +354,32 @@ class View
             play("Lost", e.at * RADIUS);
             say("WAVE " + match.wave + ", " + match.broken + " BROKEN\nFIRE TO GO AGAIN", 600.0f);
             break;
+        }
+    }
+
+    // What the place the player is in does for them, and the stones that ring.
+    private void showPlace(Survival@ match, float dt)
+    {
+        Body@ p = match.player;
+        bool dark = match.rounds.moon.dark(p.up);
+        bool hidden = dark && p.sinceFired > SHOWN_FOR;
+        crosshair.sprite.tint = hidden ? vec4(0.30f, 0.60f, 1.0f, 0.55f) : vec4(1.0f, 0.95f, 0.85f, 0.9f);
+        if (dark && !toldNight && messageFor <= 0.0f)
+        {
+            toldNight = true;
+            say("NIGHT.   THEY SEE HALF AS FAR,\nUNTIL YOU FIRE.", 4.5f);
+        }
+        if (p.under(ORBIT_HEIGHT) && p.standing() && !toldHole && messageFor <= 0.0f)
+        {
+            toldHole = true;
+            say("DOWN HERE, WHAT ORBITS PASSES OVER.\nWHAT FALLS IN, STAYS IN.", 4.0f);
+        }
+        for (uint i = 0; i < stoneGlows.length(); ++i)
+        {
+            ringing[i] = math::max(0.0f, ringing[i] - dt * 0.8f);
+            float lit = ringing[i] * ringing[i];
+            stoneGlows[i].visible = lit > 0.0f;
+            stoneGlows[i].sprite.tint = vec4(2.2f, 1.25f, 0.45f, 0.85f * lit);
         }
     }
 
@@ -433,8 +485,8 @@ class View
         for (uint i = 0; i < match.rounds.all.length(); ++i)
         {
             Round@ r = match.rounds.all[i];
-            float due = match.rounds.passes(r, p.up, 1.6f);
-            if (due < 0.0f || due > 1.5f || match.over)
+            float due = p.under(r.height) ? -1.0f : match.rounds.passes(r, p.up, 1.6f, 1.5f);
+            if (due < 0.0f || match.over)
                 continue;
             float near = 1.0f - due / 1.5f;
             if (r.low && usedLow < lowMarks.length())

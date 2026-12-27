@@ -5,7 +5,8 @@
     python tools/play.py --no-export      # play the last export again
     python tools/play.py --only orbit     # one part of it
 
-Each part plays a copy of the package of its own, and they run at once:
+Each part plays a copy of the package of its own. Those that play as a person does
+have the focus, one after another, and those that only watch run behind them:
 
 - **orbit**: a level shot, ducked: it comes back to where it was fired from.
 - **stood**: the same shot, not ducked, hits whoever fired it.
@@ -19,6 +20,15 @@ Each part plays a copy of the package of its own, and they run at once:
 - **scythe**: its rounds hit somebody who crouches, and pass under a jump.
 - **magpie**: it runs off with a round that lies about; caught, it gives it back.
 - **lost**: a player who does nothing loses, and fires to begin again.
+- **hole**: down in a crater a round passes over without ducking, and one fired
+  into its wall comes to lie at its bottom.
+- **wall**: nor does a slow frame carry a round through that wall: the rules by
+  themselves, stepped at 144 to 20 frames a second.
+- **stone**: a round fired at a monolith is turned, comes back to its other side a
+  lap later, is turned again, and finds whoever fired it after two.
+- **night**: a machine in reach by day sees nobody in the dark, until they fire.
+- **cover**: nor anybody behind a monolith, until they step out.
+- **fast**: 144 frames a second at 1920 x 1080, in as full a wave as there is.
 - **ears**: a round goes round, and which side it is on, how far and whether
   ahead or behind are told from a recording of the game alone. Windows only.
 - **waves**: a bot plays, and has to see the third wave gone.
@@ -46,6 +56,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from orbitus import HOME, PROJECT, client
 import listen
+import moon_map
 import orbitus_experiment
 import session_log
 
@@ -56,11 +67,7 @@ EXE = '.exe' if os.name == 'nt' else ''
 CENTRE = (640, 360)
 
 
-def tuning(name):
-    with open(os.path.join(PROJECT, 'assets', 'scripts', 'tuning.as'), encoding='utf-8') as f:
-        return float(re.search(r'\b%s = ([\d.]+)f?;' % name, f.read()).group(1))
-
-
+tuning = moon_map.tuning
 RADIUS = tuning('RADIUS')
 LAP = tuning('LAP')
 
@@ -96,6 +103,16 @@ def copy_of(package, tuned=None, **game):
     with open(path, 'w', encoding='utf-8') as f:
         f.write(text)
     return copy
+
+
+def patch(copy, script, old, new):
+    """In a copy of the package, @old in one of its scripts as @new."""
+    path = os.path.join(copy, 'assets', 'scripts', script)
+    with open(path, encoding='utf-8') as f:
+        text = f.read()
+    assert text.count(old) == 1, old
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(text.replace(old, new))
 
 
 # -- Vectors ------------------------------------------------------------------
@@ -192,10 +209,10 @@ class Game(object):
 
     WATCHED = re.compile(r'Camera|Machine|Machine Eye|Round|Heart \d+|Chamber \d+|Message|Wave Text')
 
-    def __init__(self, package):
+    def __init__(self, package, **environment):
         self.package = package
         self.launched = time.time()
-        env = dict(os.environ, ORBITUS_AUTOMATION='1', ORBITUS_VALIDATION='1')
+        env = dict(dict(os.environ, ORBITUS_AUTOMATION='1', ORBITUS_VALIDATION='1'), **environment)
         env.pop('ORBITUS_EXIT_AFTER_FRAMES', None)
         self.process = subprocess.Popen([os.path.join(package, NAME + EXE)], cwd=package, env=env,
                                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -268,8 +285,11 @@ class Game(object):
 
     def level(self):
         """Look along the ground, neither up nor down."""
-        look = self.look()
-        self.turn(0.0, look.pitch / tuning('RADIANS_PER_PIXEL'))
+        for _ in range(4):
+            look = self.look()
+            if abs(look.pitch) < 0.01:
+                break
+            self.turn(0.0, look.pitch / tuning('RADIANS_PER_PIXEL'))
 
     def said(self):
         """What the game's scripts have logged, in order."""
@@ -315,13 +335,23 @@ def write_png(path, w, h, rgba):
 # ---------------------------------------------------------------------------
 # The parts
 # ---------------------------------------------------------------------------
-def alone(name, play, tuned=None, **game_fields):
+# These wait for what happens, and act at most once. They run behind the others, in
+# windows that open without the focus: here one that has lost it gets 20 frames a
+# second instead of 144, and a check that ducks, chases or aims fails there now and
+# then.
+BEHIND = ('soak', 'wall', 'smoke', 'lost', 'own', 'stood', 'leap', 'stone')
+UNSEEN = {'SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN': '1'}
+
+
+def alone(name, play, tuned=None, patches=(), **game_fields):
     """@play in a copy of the package of its own, then its log."""
     def run(args):
         copy = copy_of(args.package, tuned, **game_fields)
+        for each in patches:
+            patch(copy, *each)
         results, game = [], None
         try:
-            game = Game(copy)
+            game = Game(copy, **(UNSEEN if name.split()[0] in BEHIND else {}))
             try:
                 results.append((name,) + play(game))
             except Exception as e:      # told as this part's failure, and the others still play
@@ -499,15 +529,22 @@ def play_magpie(game):
     taken = game.heard(0, 'taken', 20.0)
     if not taken:
         return False, 'it took nothing: %s; %s' % (game.look().rounds, game.said())
+    # Turning as it runs, and in strides of many frames: at the 20 a second a window
+    # behind another gets, one that stops to look and turn is outrun. Within reach
+    # of the stride the hand goes out again and again.
     until = time.time() + 45.0
     while time.time() < until:
         look = game.look()
         if not look.machines:
             break
         place = list(look.machines.values())[0]
-        chest, far = add(place, unit(place), 1.1), walk(unit(place), look.up)
-        then = [{'down': 'MouseRight'}, {'up': 'MouseRight'}] if far < 2.0 else []
-        game.aim(chest, then + [{'down': 'W'}, {'wait': game.frames(0.5)}, {'up': 'W'}])
+        far, (right, down) = walk(unit(place), look.up), look.pixels_to(add(place, unit(place), 1.1))
+        stride, again = max(0.4, 20 * game.frame), tuning('CATCH_AGAIN') + 0.05
+        grasp = [{'down': 'MouseRight'}, {'up': 'MouseRight'}, {'wait': game.frames(again)}] * int(1 + stride / again) if far < 4.0 else [
+            {'wait': game.frames(1.0 if far > 7.0 else stride)}]
+        game.send({'move': list(CENTRE)}, {'down': 'W'},
+                  {'move': [int(CENTRE[0] + max(-600, min(600, right))), int(CENTRE[1] + max(-350, min(350, down)))]},
+                  *grasp + [{'up': 'W'}])
     told, look = game.heard(0, 'seized'), game.look()
     return told == 'seized: a magpie' and look.gun == 12, '%s; run after: %s, and %d rounds in the gun' % (taken, told, look.gun)
 
@@ -562,6 +599,189 @@ def play_ears(game):
             'a shot is heard after %d ms' % (side, sides, front, fronts, distance, late * 1e3))
 
 
+def go_to(game, place, near=0.4, seconds=12.0):
+    """On foot, by the shortest way: whether it got there."""
+    until = time.time() + seconds
+    while time.time() < until:
+        look = game.look()
+        far = walk(look.up, place)
+        if far < near:
+            return True
+        # The way there, seen level.
+        ahead = add(look.eye, bearing(look.up, place), 10.0)
+        game.aim(ahead, [{'down': 'W'}, {'wait': game.frames(min(0.4, max(0.02, (far - 0.5 * near) / tuning('RUN'))))}, {'up': 'W'}])
+        time.sleep(0.05)
+    return False
+
+
+def play_hole(game):
+    middle, reach, depth = moon_map.craters[0]
+    if not go_to(game, middle):
+        return False, 'did not get to it: %.1f m off' % walk(game.look().up, middle)
+    time.sleep(0.5)
+    look = game.look()
+    down = RADIUS + tuning('TALL') - tuning('EYE_BELOW_TOP') - length(look.eye)
+    # Up over the rim, along a way with nothing in it.
+    side = cross(look.ahead, look.up)
+    ways = [add(scaled(look.ahead, math.cos(a)), side, math.sin(a)) for a in (i * math.pi / 24 for i in range(48))]
+    clear = next(w for w in ways if not moon_map.route(look.up, w))
+    game.aim(add(add(look.eye, clear, 10.0), look.up, 2.2), [{'down': 'MouseLeft'}, {'up': 'MouseLeft'}])
+    lap = game.heard(0, 'lap 1', LAP + 6.0)
+    after = game.look()
+    # And into the wall just under its crest, where the ground is higher than the
+    # ball: it is back at the feet.
+    look = game.look()
+    game.aim(add(add(look.eye, look.ahead, 10.0), look.up, 1.0), [{'down': 'MouseLeft'}, {'up': 'MouseLeft'}])
+    time.sleep(0.25)
+    lies = [walk(unit(p), middle) for p, lying in game.look().rounds.values() if lying]
+    time.sleep(reach / tuning('ROLL'))
+    look = game.look()
+    came = [walk(unit(p), middle) for p, lying in look.rounds.values() if lying] or ([0.0] if look.gun == 11 else [])      # had back
+    return (abs(down - depth) < 0.1 and bool(lap) and after.health == 3 and after.gun == 11 and len(lies) == len(came) == 1
+            and lies[0] > 0.5 * reach and came[0] < 0.27 * reach,
+            '%.2f m down; %s, over a head that did not duck, %d health; one in under the crest was %s m from the middle, and then %s' % (
+                down, lap or game.said(), after.health, *(', '.join('%.1f' % l for l in at) for at in (lies, came))))
+
+
+# Eight rounds up the wall of the first crater, half of them level, and how far from
+# its middle each came down, or -1. The rules alone, a frame of each length after
+# another, before the game draws its first.
+WALL = '''
+        array<float> rates = {144.0f, 60.0f, 30.0f, 20.0f};
+        for (uint f = 0; f < rates.length(); ++f)
+        {
+            string lay;
+            for (int k = 0; k < 8; ++k)
+            {
+                Rounds up;
+                Events none;
+                Body@[] nobody;
+                up.moon.begin(0.0f);
+                vec3 way = anyWay(CRATER_AT[0]);
+                Body@ by = made(PERSON, (CRATER_AT[0] + way * (0.05f * k / RADIUS)).normalized(), way);
+                up.fire(by, (by.ahead + by.up * (k < 4 ? 0.0f : 0.1f)).normalized(), none);
+                for (float t = 0.0f; t < 1.0f && up.all[0].flying(); t += 1.0f / rates[f])
+                    up.step(1.0f / rates[f], nobody, none);
+                lay += " " + (up.all[0].flight == LYING ? walk(up.all[0].at.normalized(), CRATER_AT[0]) : -1.0f);
+            }
+            log("wall:" + lay);
+        }
+'''
+
+
+def wall(args):
+    """Whether a slow frame carries a round through a crater's wall."""
+    copy = copy_of(args.package, quiet='true')
+    begun = 'match.begin(chosen, firstPause, firstWave, hour);'
+    patch(copy, 'game.as', begun, begun + WALL)
+    game = Game(copy, **UNSEEN)
+    try:
+        game.heard(0, 'wall', 10.0)
+        lay = [[float(v) for v in l.split()[1:]] for l in game.said() if l.startswith('wall')]
+    finally:
+        told = log_verdict(game, *game.close())
+        shutil.rmtree(os.path.dirname(copy), ignore_errors=True)
+    through = sum(v < 0.0 for rate in lay for v in rate)
+    apart = max([max(shot) - min(shot) for shot in zip(*lay)] or [9.9])
+    return [('wall', len(lay) == 4 and not through and apart < 0.3,
+             '%d of %d rounds went through it, at 144 to 20 frames a second, and each came down within %.2f m of the same place' % (
+                 through, sum(map(len, lay)), apart)), ('wall log',) + told]
+
+
+def play_stone(game):
+    place, _face = moon_map.stones[0]
+    far = walk(game.look().up, place)
+    game.aim(scaled(place, RADIUS + 1.5), [{'down': 'MouseLeft'}, {'up': 'MouseLeft'}])
+    told = game.heard(0, 'hurt', 2.0 * LAP + 6.0) or ''
+    turned = [float(l.split()[-2]) for l in game.said() if l.startswith('turned')]
+    pace = 2.0 * math.pi * RADIUS / LAP
+    after = re.match(r'hurt: by their own after (\S+) s', told)
+    return (len(turned) == 2 and abs(turned[0] - far / pace) < 0.1 and abs(turned[1] - turned[0] - LAP) < 0.05 * LAP
+            and bool(after) and abs(float(after.group(1)) - 2.0 * LAP) < 0.05 * LAP,
+            '%.0f m off, turned after %s s; then %s' % (far, ' and '.join('%.2f' % t for t in turned) or 'no', told or game.said()))
+
+
+def whines(game, seconds):
+    """Whether a machine is about to fire within that long, and after how long."""
+    began = time.time()
+    while time.time() < began + seconds:
+        if game.look().whining:
+            return time.time() - began
+        time.sleep(0.03)
+    return None
+
+
+def play_night(game):
+    """One that cannot move, 18 m off, where by day it would fire within 4 s."""
+    before = whines(game, 6.0)
+    game.aim(add(game.look().eye, game.look().up, 10.0), [{'down': 'MouseLeft'}, {'up': 'MouseLeft'}])
+    after = whines(game, 3.0)
+    return before is None and after is not None, 'in the dark %s; fired: %s' % (
+        'seen after %.1f s' % before if before is not None else 'not seen in 6 s', 'seen after %.1f s' % after if after is not None else 'not seen in 3 s')
+
+
+def play_cover(game):
+    """Behind the first stone from a machine that cannot move, then a step aside."""
+    look = game.look()
+    machine = unit(list(look.machines.values())[0])
+    place, _face = moon_map.stones[0]
+    way = bearing(place, scaled(machine, -1.0))
+    behind = unit(add(scaled(place, math.cos(2.2 / RADIUS)), way, math.sin(2.2 / RADIUS)))
+    # Round the end of it, not through.
+    round_ = unit(add(behind, unit(cross(way, place)), -4.0 / RADIUS))
+    if not go_to(game, round_, 0.8) or not go_to(game, behind):
+        return False, 'did not get behind it: %.1f m off' % walk(game.look().up, behind)
+    time.sleep(2.0)             # what it had begun, it ends
+    hidden = whines(game, 5.0)
+    went = go_to(game, round_, 0.8)
+    seen = whines(game, 6.0)
+    return hidden is None and went and seen is not None, 'behind it %s; beside it, %.1f m from where it meant to be, %s' % (
+        'seen after %.1f s' % hidden if hidden is not None else 'not seen in 5 s', walk(game.look().up, round_),
+        'seen after %.1f s' % seen if seen is not None else 'not seen in 6 s: %s' % game.said())
+
+
+FRAME = 1000.0 / 144.0
+
+
+def fast(args):
+    """The game plays itself at its own pace, with validation and vsync off, and by
+    itself: another program on the machine would be measured with it. Another machine
+    comes for each that breaks, or half the wave is gone before it is measured."""
+    copy = copy_of(args.package, seed=3, trial=1.0, firstWave=22, firstPause=0.5)
+    gone = 'bodies.removeAt(uint(bodies.findByRef(gone)));'
+    patch(copy, 'survival.as', gone, gone + ' place(gone.kind, -gone.up);')
+    path = os.path.join(copy, 'game.json')
+    with open(path, encoding='utf-8') as f:
+        settings = json.load(f)
+    settings['window'].update(width=1920, height=1080, vsync=False)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(settings, f)
+    game, rows, counts, size = Game(copy, ORBITUS_VALIDATION='0', ORBITUS_VSYNC='0'), [], [], None
+    try:
+        game.eyes.call('profiler.set', {'enabled': True})
+        time.sleep(4.0)
+        game.look()             # asks for the names again: it knows none who came since
+        for _ in range(20):
+            time.sleep(0.7)
+            counts.append(len(game.look().machines))
+            rows.append(game.eyes.call('profiler.timings', {}))
+        w, h, _ = client.read_rgba(game.eyes.call('frame.capture', {'source': 'scene'})['image'])
+        size = (w, h)
+    finally:
+        told = log_verdict(game, *game.close())
+        shutil.rmtree(os.path.dirname(copy), ignore_errors=True)
+
+    def middle(name):
+        return sorted(r[name] for r in rows)[len(rows) // 2]
+    slow, there = max(middle('cpuWorkP99Ms'), middle('gpuBusyP99Ms')), sorted(counts)[len(counts) // 2]
+    # With vsync off the display still sets the pace, here at 144 a second: the
+    # frame's length says it was kept up with, and the work how much room is left.
+    return [('fast', slow < FRAME and middle('frameMedianMs') < 1.02 * FRAME and size == (1920, 1080) and there >= tuning('MOST_MACHINES') - 1,
+             'at %s with %d machines and %d at the least, a frame each %.2f ms: CPU %.2f ms and GPU %.2f ms at the median, %.2f and %.2f at the 99th of 100, of %.2f' % (
+                 '%d x %d' % size, there, min(counts), middle('frameMedianMs'), middle('cpuWorkMedianMs'), middle('gpuBusyMedianMs'), middle('cpuWorkP99Ms'),
+                 middle('gpuBusyP99Ms'), FRAME)), ('fast log',) + told]
+
+
 def play_lost(game):
     told = game.heard(0, 'run: lost', 75.0)
     if not told:
@@ -579,7 +799,8 @@ def play_lost(game):
 
 class Bot(object):
     """Aims at the nearest machine, ducks what comes, and goes for its rounds. It
-    turns its back on a walker and fires, then sees to the others for a lap."""
+    turns its back on a walker and fires, then sees to the others for a lap. Where a
+    stone or a beacon stands in that round's way it steps aside until none does."""
 
     def __init__(self, game):
         self.game = game
@@ -625,9 +846,12 @@ class Bot(object):
             aim, fire = place, far < (12.0 if near in look.ticks else 22.0)
             keys = ['W'] if far > 18.0 else ['S'] if near in look.ticks and far < 9.0 else []
             if near in look.walkers and fire:
-                aim = add(look.eye, bearing(look.up, unit(look.machines[near])), -10.0)
-                keys = []
-                self.sent[near] = now
+                back = scaled(bearing(look.up, unit(look.machines[near])), -1.0)
+                fire = not moon_map.route(look.up, back, 2.0 * math.pi - far / RADIUS)
+                keys = [] if fire else [self.side]
+                if fire:
+                    aim = add(look.eye, back, 10.0)
+                    self.sent[near] = now
         elif fetch:
             aim = add(fetch, unit(fetch), 0.4)
             keys = ['W']
@@ -749,13 +973,11 @@ def export(build, out):
 
 def smoke(args):
     return [('smoke',) + told_of(subprocess.run([orbcook(args.build), '--smoke-test', args.package, '--frames', '300'],
-                                                capture_output=True, text=True), 'smoke-test')]
+                                                env=dict(os.environ, **UNSEEN), capture_output=True, text=True), 'smoke-test')]
 
 
-# The longest first, so the short ones fill in beside them.
 PARTS = {
     'soak': soak,
-    'waves': alone('waves', play_waves, seed=7),
     'lost': alone('lost', play_lost, seed=7, firstPause=0.5),
     'own': alone('own', play_own, {'MACHINE_RUN': 0.0, 'SAFE_SECONDS': 1000.0}, quiet='true', target=14.0, wakes='true'),
     'orbit': alone('orbit', play_orbit, quiet='true'),
@@ -769,9 +991,23 @@ PARTS = {
     'scythe': alone('scythe', play_scythe, {'MACHINE_ROUND_LASTS': 8.0}, quiet='true', target=20.0, targetKind=4, wakes='true'),
     'magpie': alone('magpie', play_magpie, quiet='true', target=16.0, targetKind=5, wakes='true'),
     'falls': alone('falls', play_falls, quiet='true'),
+    'hole': alone('hole', play_hole, quiet='true'),
+    'wall': wall,
+    'stone': alone('stone', play_stone, quiet='true'),
+    'night': alone('night', play_night, {'MACHINE_RUN': 0.0, 'SAFE_SECONDS': 1000.0}, quiet='true', target=18.0, wakes='true', hour=200.0),
+    # What it fires as you walk there comes back to it, and it has to outlive that.
+    'cover': alone('cover', play_cover, {'MACHINE_RUN': 0.0, 'SAFE_SECONDS': 1000.0}, [('body.as', 'int health = 1;', 'int health = 1000;')],
+                   quiet='true', target=14.0, wakes='true'),
+    'waves': alone('waves', play_waves, seed=7),
+    'fast': fast,
     'ears': alone('ears', play_ears, quiet='true'),
     'smoke': smoke,
 }
+
+
+# When the rest have ended: beside four other games `ears` heard 81 moments of 292,
+# and `fast` would time them too.
+ALONE = ('fast', 'ears')
 
 
 def main(argv=None):
@@ -781,7 +1017,7 @@ def main(argv=None):
     parser.add_argument('--no-export', action='store_true')
     parser.add_argument('--only', choices=list(PARTS), action='append')
     parser.add_argument('--pictures', metavar='DIR', help='a picture of the end of each part, there')
-    parser.add_argument('--jobs', type=int, default=5, help='how many games to play at once')
+    parser.add_argument('--jobs', type=int, default=3, help='how many parts to run behind the one with the focus')
     args = parser.parse_args(argv)
     started, results = time.time(), []
 
@@ -796,14 +1032,14 @@ def main(argv=None):
     if 'ears' in parts and not listen.can():
         parts.remove('ears')
         print('SKIP ears: it needs Windows and g++', flush=True)
-    with ThreadPoolExecutor(args.jobs) as pool:
-        for run in as_completed([pool.submit(PARTS[p], args) for p in parts if p != 'ears']):
+    with ThreadPoolExecutor(args.jobs) as behind, ThreadPoolExecutor(1) as front:
+        for run in as_completed([(behind if p in BEHIND else front).submit(PARTS[p], args) for p in parts if p not in ALONE]):
             for told in run.result():
                 tell(*told)
-    # On its own: beside four other games it heard 81 moments of 292.
-    if 'ears' in parts:
-        for told in PARTS['ears'](args):
-            tell(*told)
+    for part in ALONE:
+        if part in parts:
+            for told in PARTS[part](args):
+                tell(*told)
     failed = [r[0] for r in results if not r[1]]
     print('%d of %d passed in %.0f s%s' % (len(results) - len(failed), len(results), time.time() - started,
                                            '; failed: ' + ', '.join(failed) if failed else ''))

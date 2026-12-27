@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Generate everything the moon is made of, apart from the scene and the prefabs.
 
-    python tools/make_assets.py [models textures sky audio]
+    python tools/make_assets.py [models moon textures dust sky audio]
 
 Generated, and the generator committed beside its output, so there is no licence
 to track and every number here was chosen. Run twice, it writes the same bytes.
 Standard library only. The writers came from Perihelion's tool of this name.
 
 Models are written +Y up, as glTF has it; the engine turns them to its own -Y
-at import.
+at import. The ground is shaped by moon_map.py, and `moon` writes what the rules
+need of that into assets/scripts/map.as.
 """
 import json
 import math
@@ -20,9 +21,11 @@ import wave
 import zlib
 from concurrent.futures import ProcessPoolExecutor
 
+import moon_map
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, '..', 'assets'))
-RADIUS = 50.0       # tuning.as's
+RADIUS = moon_map.RADIUS
 
 
 def out_path(*parts):
@@ -112,13 +115,15 @@ class Mesh:
 
     def __init__(self):
         self.positions, self.normals, self.uvs = [], [], []
+        self.colours = []           # of each vertex, for a mesh that has them; the material's is multiplied by it
 
-    def triangle(self, a, b, c, uv=None, normals=None):
+    def triangle(self, a, b, c, uv=None, normals=None, colours=None):
         n = unit(cross(sub(b, a), sub(c, a)))
         for i, p in enumerate((a, b, c)):
             self.positions += p
             self.normals += normals[i] if normals else n
             self.uvs += uv[i] if uv else [p[0] * 0.5 + p[1] * 0.31, p[2] * 0.5 + p[1] * 0.27]
+        self.colours += colours or []
 
     def quad(self, a, b, c, d):
         self.triangle(a, b, c)
@@ -151,6 +156,8 @@ class Mesh:
         rows, order = {}, []
         for i in range(len(self.positions) // 3):
             row = struct.pack('<8f', *self.positions[i * 3:i * 3 + 3], *self.normals[i * 3:i * 3 + 3], *self.uvs[i * 2:i * 2 + 2])
+            if self.colours:
+                row += bytes(int(clamp(c) * 255.0 + 0.5) for c in self.colours[i]) + b'\xff'
             order.append(rows.setdefault(row, len(rows)))
         blobs = [b''.join(row[a:b] for row in rows) for a, b in ((0, 12), (12, 24), (24, 32))]
         blobs.append(struct.pack('<%dI' % len(order), *order))
@@ -164,11 +171,18 @@ class Mesh:
                               'type': ('VEC3', 'VEC3', 'VEC2', 'SCALAR')[i]})
             data += blob
         accessors[0].update(min=[min(a) for a in axes], max=[max(a) for a in axes])
+        attributes = {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2}
+        if self.colours:
+            blob = b''.join(row[32:36] for row in rows)
+            views.append({'buffer': 0, 'byteOffset': len(data), 'byteLength': len(blob), 'target': 34962})
+            accessors.append({'bufferView': 4, 'componentType': 5121, 'normalized': True, 'count': len(rows), 'type': 'VEC4'})
+            attributes['COLOR_0'] = 4
+            data += blob
         document = {
             'asset': {'version': '2.0', 'generator': 'what-goes-around tools/make_assets.py'},
             'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': name, 'mesh': 0}],
             'meshes': [{'name': name, 'primitives': [
-                {'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2}, 'indices': 3, 'material': 0}]}],
+                {'attributes': attributes, 'indices': 3, 'material': 0}]}],
             'materials': [{'name': name, 'pbrMetallicRoughness': {
                 'baseColorFactor': list(colour) + [1.0], 'metallicFactor': metallic, 'roughnessFactor': roughness}}],
             'accessors': accessors, 'bufferViews': views, 'buffers': [{'byteLength': len(data)}]}
@@ -201,39 +215,66 @@ def divided(faces):
 
 
 def make_moon():
-    """The ground the rules know is a perfect ball, so craters go down from it no
-    further than a machine can hover over, and their rims barely stand above."""
-    noise, rng = Noise(5), random.Random(12)
-    craters = [(unit([rng.gauss(0, 1) for _ in range(3)]), rng.uniform(2.0, 9.0)) for _ in range(130)]
+    """The ground: the craters the rules know, shaped by the same `bowl`, then what
+    is too slight for them to: dents, and an unevenness of a few centimetres.
+    Its colour is in its vertices, since a texture this large would be a blur:
+    darker seas, and pale dust thrown out of the youngest craters."""
+    noise, shades, rng = Noise(5), Noise(29), random.Random(12)
+    holes = [(p, r, d, math.cos(r * 3.4 / RADIUS), rng.random() < 0.4, rng.uniform(0.0, 40.0)) for p, r, d in moon_map.craters]
+    dents = [(p, r, math.cos(r * moon_map.RIM_ENDS / RADIUS)) for p, r in moon_map.dents]
 
     def ground(p):
-        down = 0.07 * noise.fbm(p[0] * 9 + 20, p[1] * 9 + 20, p[2] * 9 + 20, 3)
-        for middle, reach in craters:
-            c = sum(x * y for x, y in zip(p, middle))
-            if c > 0.97:
-                d = math.acos(min(1.0, c)) * RADIUS / reach
-                down += 0.075 * reach * smoothstep(0.95, 0.35, d) - 0.16 * math.exp(-((d - 1.0) / 0.13) ** 2)
-        return scale(p, RADIUS - max(-0.16, min(down, 0.6)))
+        x, y, z = p
+        high = (0.10 * (noise.fbm(x * 9 + 20, y * 9 + 20, z * 9 + 20, 3) - 0.5) + 0.05 * (noise.at(x * 55 + 90, y * 55 + 90, z * 55 + 90) - 0.5))
+        sea = smoothstep(0.44, 0.58, shades.fbm(x * 1.7 + 30, y * 1.7 + 30, z * 1.7 + 30, 4))
+        shade = mix(0.80, 0.42, sea) + 0.16 * (shades.fbm(x * 14 + 60, y * 14 + 60, z * 14 + 60, 2) - 0.5)
+        for (a, b, c), reach, depth, edge, young, spun in holes:
+            if x * a + y * b + z * c > edge:
+                d = math.acos(min(1.0, x * a + y * b + z * c)) * RADIUS / reach
+                if d < moon_map.RIM_ENDS:
+                    high += moon_map.bowl(d, depth)
+                    # Seen along the ground from 10 m, a rim is all there is of a crater.
+                    shade += 0.26 * math.exp(-((d - 1.0) / 0.15) ** 2) - 0.10 * smoothstep(0.8, 0.4, d)
+                if young:       # rays, by the way out from its middle
+                    side = unit(cross([a, b, c], [0.31, 0.87, 0.38]))
+                    other = cross([a, b, c], side)
+                    way = math.atan2(x * side[0] + y * side[1] + z * side[2], x * other[0] + y * other[1] + z * other[2])
+                    ray = shades.at(math.cos(way) * 4.0 + spun, math.sin(way) * 4.0 + spun, 3.0)
+                    shade += smoothstep(3.4, 0.9, d) * smoothstep(0.35, 0.8, d) * (0.10 + 0.42 * smoothstep(0.50, 0.75, ray))
+        for (a, b, c), reach, edge in dents:
+            if x * a + y * b + z * c > edge:
+                d = math.acos(min(1.0, x * a + y * b + z * c)) * RADIUS / reach
+                high += moon_map.bowl(d, 0.08 * reach, 0.015 * reach)
+                shade += 0.05 * math.exp(-((d - 1.0) / 0.2) ** 2)
+        warm = 0.5 + 0.5 * (1.0 - sea)
+        # The map is the game's, and import turns a model about X into it.
+        return scale([x, -y, -z], RADIUS + high), (shade, shade * mix(1.0, 0.975, warm), shade * mix(1.02, 0.93, warm))
     faces = icosahedron()
-    for _ in range(6):
+    for _ in range(7):
         faces = divided(faces)
-    places, slopes = {}, {}
+    places, slopes, colours = {}, {}, {}
     keyed = [[tuple(round(c, 7) for c in p) for p in face] for face in faces]
     for face in keyed:
         for key in face:
             if key not in places:
-                places[key], slopes[key] = ground(key), [0.0, 0.0, 0.0]
+                places[key], colours[key] = ground((key[0], -key[1], -key[2]))
+                slopes[key] = [0.0, 0.0, 0.0]
         a, b, c = [places[key] for key in face]
         n = cross(sub(b, a), sub(c, a))
         for key in face:
             slopes[key] = add(slopes[key], n)
-    mesh = Mesh()
+    mesh, smooth = Mesh(), {key: unit(n) for key, n in slopes.items()}
     for face in keyed:
         n = cross(sub(face[1], face[0]), sub(face[2], face[0]))
         axis = max(range(3), key=lambda i: abs(n[i]))
         corners = [places[key] for key in face]
-        mesh.triangle(*corners, normals=[unit(slopes[key]) for key in face], uv=[[p[(axis + 1) % 3] / 3.0, p[(axis + 2) % 3] / 3.0] for p in corners])
+        mesh.triangle(*corners, normals=[smooth[key] for key in face], colours=[colours[key] for key in face],
+                      uv=[[p[(axis + 1) % 3] / 2.5, p[(axis + 2) % 3] / 2.5] for p in corners])
     mesh.write('moon', (0.45, 0.44, 0.43), 0.0, 0.9)
+    path = out_path('scripts', 'map.as')
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(moon_map.script())
+    report(path)
 
 
 def prism(mesh, sides, rings, turn=0.0, x=0.0, z=0.0):
@@ -360,6 +401,40 @@ def make_beacon():
     mesh.write('beacon', (0.3, 0.3, 0.33), 0.2, 0.6)
 
 
+def make_monolith():
+    """A slab that turns rounds, its two faces along Z, and what is cut into them,
+    which glows and so is a model of its own."""
+    wide, thick, tall = (moon_map.tuning('STONE_' + n) for n in ('WIDE', 'THICK', 'TALL'))
+    w, t, edge = wide / 2.0, thick / 2.0, 0.07
+    mesh = Mesh()
+
+    def ring(x, z, y):
+        return [[x, y, z - edge], [x - edge, y, z], [-x + edge, y, z], [-x, y, z - edge],
+                [-x, y, -z + edge], [-x + edge, y, -z], [x - edge, y, -z], [x, y, -z + edge]]
+    rings = [ring(w + 0.25, t + 0.25, -1.0), ring(w + 0.16, t + 0.16, 0.10), ring(w, t, 0.26), ring(w, t, tall - 0.08), ring(w - 0.08, t - 0.08, tall)]
+    for a, b in zip(rings, rings[1:]):
+        mesh.convex([a, b] + [[a[k], a[(k + 1) % 8], b[(k + 1) % 8], b[k]] for k in range(8)])
+    mesh.write('monolith', (0.05, 0.05, 0.06), 0.0, 0.25)
+    # The moon, a way round it, and a round on its way.
+    mesh, middle, out = Mesh(), 5.4, t + 0.004
+
+    def stroke(a, b, side, half=0.030):
+        along = unit([b[0] - a[0], b[1] - a[1], 0.0])
+        off = [-along[1] * half, along[0] * half]
+        corners = [[p[0] + s * off[0], p[1] + s * off[1], side * out] for p, s in ((a, 1), (a, -1), (b, -1), (b, 1))]
+        n = cross(sub(corners[1], corners[0]), sub(corners[2], corners[0]))
+        mesh.quad(*(corners if n[2] * side > 0.0 else corners[::-1]))
+    for side in (1.0, -1.0):
+        def ringed(x, y, r, half, first=0, last=40):
+            arc = [(x + r * math.sin(2 * math.pi * i / 40), y + r * math.cos(2 * math.pi * i / 40)) for i in range(first, last + 1)]
+            for a, b in zip(arc, arc[1:]):
+                stroke(a, b, side, half)
+        ringed(0.0, middle, 0.20, 0.20)
+        ringed(0.0, middle, 1.25, 0.030, 7, 40)
+        ringed(1.25 * math.sin(0.55), middle + 1.25 * math.cos(0.55), 0.055, 0.055)
+    mesh.write('carving', (1.0, 0.7, 0.3), 0.0, 1.0)
+
+
 def make_gun():
     """A barrel, its muzzle to +Z, which import turns to -Z, and the drum of
     twelve it goes through, which turns. The rounds in the drum are the scene's,
@@ -407,13 +482,13 @@ def make_star():
 
 def make_models():
     make_star()
-    make_moon()
     make_machine()
     make_shield()
     make_tick()
     make_scythe()
     make_magpie()
     make_beacon()
+    make_monolith()
     make_gun()
     make_rock()
 
@@ -467,22 +542,6 @@ def make_textures():
         return clamp(1.0 - r / reach) ** 0.8 + 0.6 * clamp(1.0 - r) ** 4.0
     make_mask('flash', 128, 128, star)
 
-    # Dust: a tiling height field, and from it the normal map and the colour.
-    size, cells = 512, 6
-    noise, fine = Noise(3, period=cells), Noise(9, period=cells * 16)
-    field = [noise.fbm(x * cells / size, y * cells / size, 0.5, 5) * 0.78 +
-             fine.at(x * cells * 16 / size, y * cells * 16 / size, 2.5, cells * 16) * 0.22 for y in range(size) for x in range(size)]
-    normal, albedo = bytearray(), bytearray()
-    for y in range(size):
-        for x in range(size):
-            dx = field[y * size + (x + 1) % size] - field[y * size + (x - 1) % size]
-            dy = field[((y + 1) % size) * size + x] - field[((y - 1) % size) * size + x]
-            normal += bytes(int((c * 0.5 + 0.5) * 255) for c in unit([-dx * 8.0, -dy * 8.0, 1.0]))
-            shade = 0.72 + 0.45 * (field[y * size + x] - 0.5) * 2.0
-            albedo += bytes(int(clamp(shade * c) * 255) for c in (1.0, 0.97, 0.92))
-    write_png('dust_normal', (size, size), 3, normal)
-    write_png('dust_albedo', (size, size), 3, albedo)
-
     # The planet: bands, bent by a slow noise that meets itself round the back.
     wide, high, planet = 512, 256, bytearray()
     swirl = Noise(23)
@@ -495,6 +554,54 @@ def make_textures():
             low, high_ = bands[int(t)], bands[(int(t) + 1) % 4]
             planet += bytes(int(255 * mix(p, q, smoothstep(0.2, 0.8, t % 1.0))) for p, q in zip(low, high_))
     write_png('planet_albedo', (wide, high), 3, planet)
+
+
+def make_dust():
+    """The ground from near: a tile of 2.5 m of fine dust, with grains, pits and
+    pebbles in it. A height, and from it the normal map and the colour."""
+    size, cells = 1024, 5
+    noise, rng = Noise(3, period=cells), random.Random(33)
+    coarse = 4          # what is broad is worked out for every fourth pixel, and is smooth between
+    n = size // coarse
+    broad = [noise.fbm(x * cells / n, y * cells / n, 0.5, 4) for y in range(n) for x in range(n)]
+    grain = [rng.random() for _ in range(size * size)]
+    field = [0.0] * (size * size)
+    for y in range(size):
+        v, fy = y // coarse, (y % coarse) / coarse
+        row, below = v * n, ((v + 1) % n) * n
+        up, down = ((y - 1) % size) * size, ((y + 1) % size) * size
+        for x in range(size):
+            u, fx = x // coarse, (x % coarse) / coarse
+            w = (u + 1) % n
+            here = y * size + x
+            left, right = y * size + (x - 1) % size, y * size + (x + 1) % size
+            field[here] = (0.55 * mix(mix(broad[row + u], broad[row + w], fx), mix(broad[below + u], broad[below + w], fx), fy) +
+                           0.040 * (grain[here] * 2.0 + grain[left] + grain[right] + grain[up + x] + grain[down + x]) / 6.0)
+    # Pits go down with a lip round them, and pebbles stand up.
+    for i in range(700):
+        reach, pebble = 2.0 + 15.0 * rng.random() ** 6.0, i % 3 == 0
+        if pebble:
+            reach = 2.0 + 6.0 * rng.random() ** 3.0
+        cx, cy, far = rng.uniform(0, size), rng.uniform(0, size), int(reach * 1.4) + 1
+        for y in range(int(cy) - far, int(cy) + far + 1):
+            for x in range(int(cx) - far, int(cx) + far + 1):
+                d = math.hypot(x + 0.5 - cx, y + 0.5 - cy) / reach
+                if d < 1.4:
+                    field[(y % size) * size + x % size] += reach * (
+                        0.006 * math.sqrt(max(0.0, 1.0 - d * d)) if pebble else moon_map.bowl(d, 0.0042, 0.0014))
+    normal, albedo = bytearray(), bytearray()
+    for y in range(size):
+        up, here, down = ((y - 1) % size) * size, y * size, ((y + 1) % size) * size
+        for x in range(size):
+            dx = field[here + (x + 1) % size] - field[here + (x - 1) % size]
+            dy = field[down + x] - field[up + x]
+            a, b = -dx * 14.0, -dy * 14.0
+            long = 127.5 / math.sqrt(a * a + b * b + 1.0)
+            normal += bytes((int(a * long + 127.5), int(b * long + 127.5), int(long + 127.5)))
+            v = clamp(0.80 + 0.55 * (field[here + x] - 0.30) + 0.10 * (grain[here + x] - 0.5)) * 255.0
+            albedo += bytes((int(v), int(v * 0.985), int(v * 0.955)))
+    write_png('dust_normal', (size, size), 3, normal)
+    write_png('dust_albedo', (size, size), 3, albedo)
 
 
 def write_hdr(name, width, height, pixels):
@@ -664,7 +771,7 @@ def make_audio():
     write_wav('lost', chord(3.2, (220.0, 207.7, 174.6, 130.8), 0.30), peak=0.6, fade=0.4)
 
 
-STAGES = {'models': make_models, 'textures': make_textures, 'sky': make_sky, 'audio': make_audio}
+STAGES = {'models': make_models, 'moon': make_moon, 'textures': make_textures, 'dust': make_dust, 'sky': make_sky, 'audio': make_audio}
 
 
 def run(name):

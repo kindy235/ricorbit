@@ -19,7 +19,8 @@ class Body
     vec3 up = vec3(0, -1, 0);       // where it is on the ground
     vec3 ahead = vec3(0, 0, 1);     // where it faces, along the ground
     float pitch = 0.0f;
-    float height = 0.0f;            // of its feet
+    float height = 0.0f;            // of its feet, above the ball
+    float floor = 0.0f;             // and of the ground under them: less in a crater
     float rise = 0.0f;
     float tall = TALL;
     float stands = TALL;            // how tall it is when it does not crouch
@@ -50,7 +51,11 @@ class Body
     vec3 eye() { return at(tall - EYE_BELOW_TOP); }
     vec3 chest() { return at(tall * 0.62f); }
     vec3 muzzle() { return low ? at(KNEE) : eye() - up * 0.08f; }
-    bool standing() { return height <= 0.0f && rise <= 0.0f; }
+    // What to aim at: the chest, or the head of somebody whose chest is down a hole.
+    vec3 mark() { return at(math::max(tall * 0.62f, math::min(tall - 0.25f, 0.1f - height))); }
+    bool standing() { return height <= floor && rise <= 0.0f; }
+    // Whether a round at that height goes by over its head, standing up.
+    bool under(float above) { return above - ROUND_SIZE > height + stands; }
     bool crouching() { return tall < 0.5f * (TALL + CROUCHED); }
     bool grasping() { return sinceGrasp < CATCH_LASTS; }
 
@@ -71,34 +76,50 @@ class Body
         wish = wish * (c.crouch ? math::min(speed, CROUCHED_RUN) : speed);
         velocity = velocity + (wish - velocity) * ease(standing() ? 12.0f : 2.5f, dt);
 
-        if (c.jump && standing())
+        bool stood = standing();
+        if (c.jump && stood)
         {
+            stood = false;
             rise = spring;
             sinceLeapt = 0.0f;
             if (lunge > 0.0f)
                 velocity = ahead * lunge;
             events.add(JUMPED, at(0.0f), this);
         }
+        float pace = velocity.length();
+        if (pace * dt > 0.00001f)
+        {
+            quat turn = rolled(up, velocity * (1.0f / pace), pace * dt / RADIUS);
+            up = (turn * up).normalized();
+            velocity = alongGround(turn * velocity, up);
+            ahead = alongGround(turn * ahead, up).normalized();
+        }
+        floor = ground(up);
+        if (stood)
+        {
+            height = floor;         // feet keep to the ground, down a crater's wall too
+            return;
+        }
         // Half of the change before the move and half after, so a jump is as
         // high at 20 frames a second as at 144.
         rise -= GRAVITY * dt * 0.5f;
         height += rise * dt;
         rise -= GRAVITY * dt * 0.5f;
-        if (height <= 0.0f)
+        if (height <= floor)
         {
             if (rise < -2.0f)
-                events.add(TOUCHED, at(0.0f), this, null, -rise);
-            height = 0.0f;
+                events.add(TOUCHED, at(floor - height), this, null, -rise);
+            height = floor;
             rise = 0.0f;
         }
+    }
 
-        float pace = velocity.length();
-        if (pace * dt < 0.00001f)
-            return;
-        quat turn = rolled(up, velocity * (1.0f / pace), pace * dt / RADIUS);
-        up = (turn * up).normalized();
-        velocity = alongGround(turn * velocity, up);
-        ahead = alongGround(turn * ahead, up).normalized();
+    // Elsewhere on the ground, by a little: what it stood in is there.
+    void shift(const vec3 &in to)
+    {
+        up = to;
+        velocity = alongGround(velocity, up);
+        ahead = alongGround(ahead, up).normalized();
     }
 
     // Out of something round that stands at `post`.
@@ -110,9 +131,7 @@ class Body
         vec3 way = bearing(post, up);
         if (way.length() < 0.5f)
             way = anyWay(post);
-        up = (rolled(post, way, room / RADIUS) * post).normalized();
-        velocity = alongGround(velocity, up);
-        ahead = alongGround(ahead, up).normalized();
+        shift((rolled(post, way, room / RADIUS) * post).normalized());
     }
 
     // A hit, whatever it was. False when it is too soon after the last.

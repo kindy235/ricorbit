@@ -52,11 +52,28 @@ class Round
         flight = ORBITING;
     }
 
+    // Off a stone, with this much of the frame's way still to go.
+    void glance(const vec3 &in off, float left)
+    {
+        way = way - off * (2.0f * dot(way, off));
+        at = at + way * left + off * 0.01f;
+        if (flight != ORBITING)
+            return;
+        vec3 up = at.normalized();
+        way = alongGround(way, up).normalized();
+        at = up * (RADIUS + height);
+    }
+
     void land()
     {
-        at = at.normalized() * (RADIUS + ROUND_SIZE);
-        flight = LYING;
+        lie(at.normalized());
         age = 0.0f;
+    }
+
+    void lie(const vec3 &in up)
+    {
+        at = up * (RADIUS + ground(up) + ROUND_SIZE);
+        flight = LYING;
     }
 
     void step(float dt)
@@ -88,7 +105,7 @@ class Round
 class Rounds
 {
     Round@[] all;
-    vec3[] posts;           // where a beacon stands and stops what flies into it
+    Moon moon;
     private float clock = 0.0f;
 
     Rounds()
@@ -135,14 +152,36 @@ class Rounds
         {
             Round@ r = all[i];
             if (r.flight == LYING)
+            {
                 fetch(r, bodies, events);
+                // Craters gather what falls in them.
+                vec3 up = r.at.normalized();
+                if (r.flight == LYING && craterAt(up) >= 0)
+                    r.lie(rolledDown(up, ROLL * dt));
+            }
             if (!r.flying())
                 continue;
-            vec3 from = r.at;
+            vec3 from = r.at, off;
             r.step(dt);
+            float far = moon.meets(from, r.at, ROUND_SIZE, off);
+            if (far <= 1.0f)
+            {
+                vec3 whole = r.at - from;
+                r.at = from + whole * far;
+                if (meet(r, from, bodies, events))
+                    continue;
+                from = r.at;
+                events.add(TURNED, r.at, null, r.owner);
+                if (r.owner.person)
+                    log("turned: by a stone after " + (clock - r.firedAt) + " s");
+                r.glance(off, whole.length() * (1.0f - far));
+            }
+            // Up to the ground, and no further: what is behind a wall is not hit.
+            float down = grounded(from, r.at);
+            r.at = from + (r.at - from) * math::min(1.0f, down);
             if (meet(r, from, bodies, events))
                 continue;
-            if (r.at.length() <= RADIUS + ROUND_SIZE || stopped(from, r.at))
+            if (down <= 1.0f || stopped(from, r.at))
             {
                 events.add(LANDED, r.at, null, r.owner);
                 spend(r);
@@ -166,13 +205,34 @@ class Rounds
         }
     }
 
+    // How far along from -> to the ground is met, from 0 to 1, or 2 where it is not.
+    // In short pieces, since a slow frame's flight is longer than a crater's wall.
+    private float grounded(const vec3 &in from, const vec3 &in to)
+    {
+        const float over = RADIUS + ROUND_SIZE;
+        if (math::min(from.length(), to.length()) > over + RIM)
+            return 2.0f;
+        int pieces = 1 + int((to - from).length() / 0.3f);
+        float before = math::max(0.0f, from.length() - over - ground(from.normalized()));
+        for (int i = 1; i <= pieces; ++i)
+        {
+            vec3 p = from + (to - from) * (float(i) / pieces);
+            float high = p.length() - over - ground(p.normalized());
+            if (high <= 0.0f)
+                return (i - 1 + (before > 0.0f ? before / (before - high) : 0.0f)) / pieces;
+            before = high;
+        }
+        return 2.0f;
+    }
+
     private bool stopped(const vec3 &in from, const vec3 &in to)
     {
         if (to.length() > RADIUS + POST_TALL)
             return false;
-        for (uint i = 0; i < posts.length(); ++i)
+        int[]@ near = moon.postsNear.to(to.normalized());
+        for (uint i = 0; i < near.length(); ++i)
         {
-            vec3 p = posts[i] * to.length();
+            vec3 p = moon.posts[near[i]] * to.length();
             if ((from + (to - from) * nearestOn(p, from, to) - p).length() < POST_GIRTH)
                 return true;
         }
@@ -198,19 +258,36 @@ class Rounds
         return found;
     }
 
-    // When `r` will next pass within `reach` of a place on the ground, in
-    // seconds, or -1. An orbit is a circle about the middle, so this is exact.
-    float passes(Round@ r, const vec3 &in place, float reach)
+    // When `r` will pass within `reach` of a place on the ground, in seconds, or
+    // -1 if not within `soon`. An orbit is a circle about the middle, and a stone
+    // turns it as a mirror would, so this is exact.
+    float passes(Round@ r, const vec3 &in place, float reach, float soon)
     {
         if (r.flight != ORBITING || r.run <= 0.0f)
             return -1.0f;
-        vec3 up = r.at.normalized();
-        if (math::abs(dot(place, cross(up, r.way))) * RADIUS > reach)
-            return -1.0f;
-        float angle = math::atan2(dot(place, r.way), dot(place, up));
-        if (angle < 0.0f)
-            angle += 2.0f * math::PI;
-        return angle * (RADIUS + r.height) / r.run;
+        float pace = r.run / (RADIUS + r.height), gone = 0.0f, most = soon * pace;
+        vec3 up = r.at.normalized(), way = r.way;
+        if (dot(up, place) < math::cos(math::min(math::PI, most + reach / RADIUS)))
+            return -1.0f;           // too far off, whichever way it goes
+        for (int leg = 0; leg < 3; ++leg)
+        {
+            Stone@ by;
+            float wall = moon.ahead(up, way, most - gone, by);
+            if (math::abs(dot(place, cross(up, way))) * RADIUS <= reach)
+            {
+                float angle = math::atan2(dot(place, way), dot(place, up));
+                if (angle >= 0.0f && angle <= wall && gone + angle <= most)
+                    return (gone + angle) / pace;
+            }
+            if (by is null || gone + wall > most)
+                return -1.0f;
+            vec3 there = up * math::cos(wall) + way * math::sin(wall);
+            way = way * math::cos(wall) - up * math::sin(wall);
+            way = way - by.face * (2.0f * dot(way, by.face));
+            up = there;
+            gone += wall;
+        }
+        return -1.0f;
     }
 
     // A round has done what it will do: the player's waits on the ground.

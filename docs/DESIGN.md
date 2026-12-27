@@ -16,6 +16,43 @@ Three things follow, and the game is made of them:
 3. **Where you stand is where you fired from.** Stand still after a shot and it
    finds you.
 
+## The moon
+
+`tools/moon_map.py` says where everything is, and the ground's model, the rules, the
+scene and the checks are all made from it.
+
+**Craters are ground.** There are 34, up to 9 m to the rim and 1.9 m deep, a seventh of
+the surface. A round keeps its height above the ball and not above the ground, so it
+passes over whoever is down in one. What that costs is sight, and the way out for your
+own shots: fired level, they meet the wall. A walker comes in after you, and there
+nothing can be sent round into its back. What falls in rolls to the floor, so
+craters are where rounds gather. The flight is held against the ground in pieces of
+0.3 m, or a slow frame, at 20 a second 2.6 m long, would carry a round through the wall.
+
+**A monolith turns a round.** There are ten, and one stands in sight of where a run
+begins. Its two faces are mirrors, and the rest follows from the moon being round:
+every great circle through a point comes back to that point. So a round it turned
+is at its other side a lap later, is turned back to the way it had, and reaches
+whoever fired it after two laps where it would have been one. The rules turn it at the
+stone's middle plane, or it would come back beside where it was fired from by up
+to four times half the stone's thickness. A shot off a stone is also a second way
+into a walker's back, in half a second instead of six.
+
+**The sun goes round in six minutes**, so night crosses the ground at 0.9 m/s, a
+slow walk. It is up as a run begins, and is down over the start after 2 min 40 s.
+
+- **Machines have to see you.** By day a lantern or a walker sees 24 m. In the dark
+  it is half of that, until you fire, and for 2 s after. A monolith or a crater's rim
+  between hides you at any hour. One that does not see you comes closer until it does, so
+  nights are fought at 8 to 11 m where days are fought at 10 to 16.
+- **A scythe needs no sight of you**, but the dark brings it in from over the horizon
+  all the same.
+- **A beacon lights 8 m round it**, and there it is never dark.
+- The crosshair goes blue while the dark hides you, and your lamp comes on by itself.
+
+Of level shots fired from anywhere, 69 % come straight back, 19 % meet a monolith
+first and 11 % end at a beacon. Before there were monoliths, 12 beacons ended 22 %.
+
 ## A round
 
 - It flies dead straight until its nearest point to the moon, so it goes where
@@ -37,6 +74,8 @@ Three things follow, and the game is made of them:
 | Jump | From about 0.7 s to 0.3 s before it arrives, or 0.9 s to 0.1 s for a scythe's | You cannot steer |
 | Catch | Facing it, up to 0.3 s early. A leaping tick and a magpie can be caught too | A try that misses takes 0.75 s |
 | Keep moving | As a machine's whine ends: it aims at where you are | You leave the line your own round comes back along |
+| Crater | Stand at the bottom of one | You see little, and nothing fired level gets out |
+| Monolith | Stand behind one, for one pass | What it turned is at its other side a lap later |
 | Beacon | Stand behind one | Yours lands there too |
 
 A hit costs one of three lives. The lives come back when a wave is gone.
@@ -93,8 +132,8 @@ Catching holds for 50 ms and being hit for 110.
 eye, and its shield or its blade. They are thrown the way the round was going, though not far,
 since the horizon is 13 m away. They fall under half the gravity a body has,
 bounce, come to lie flat, and stay for the run. The last 14 machines are kept.
-They land on the ground as it is drawn, craters and all, which the rules know
-nothing of: to them the moon is a ball.
+They land on the ground as it is drawn, dents and all. The rules know its craters and
+not its dents, which are under 25 cm.
 
 ## A round, heard
 
@@ -113,7 +152,7 @@ is ahead or behind and how far, and holds that against where it was.
 | Part | Files | What it may do |
 |---|---|---|
 | Who decides | `brains.as`, and `rival.as` for the trials | Fills in a `Command`: a person's from the keys, a machine's from what it sees |
-| The rules | `body.as`, `kinds.as`, `rounds.as`, `survival.as`, over `globe.as` and `tuning.as` | Take commands and a time step, and write down what happened in `events.as` |
+| The rules | `moon.as`, `body.as`, `kinds.as`, `rounds.as`, `survival.as`, over `globe.as`, `tuning.as` and `map.as` | Take commands and a time step, and write down what happened in `events.as` |
 | What is shown | `view.as`, over `gun.as`, `machines.as`, `lights.as`, `voices.as` and `pool.as` | Reads the match and its events. Never changes it, but asks for a slower moment as a hit lands |
 | What joins them | `game.as` | The one script that runs: decide, step, show |
 
@@ -134,6 +173,4 @@ Worked round here, and listed for the engine in its roadmap's T4.25:
 
 ## What comes next
 
-The moon itself: craters, monoliths that rounds strike, a day side and a night
-side. Then a match against bots, for which `rival.as` is a beginning, and a menu
-and settings.
+A match against bots, for which `rival.as` is a beginning, and a menu and settings.

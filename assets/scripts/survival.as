@@ -16,8 +16,10 @@ class Survival
     private float pause = 0.0f;
     private Random dice;
 
-    void begin(uint seed, float firstPause, int firstWave = 1)
+    // `hour` is how long ago the sun was where a run finds it, in seconds.
+    void begin(uint seed, float firstPause, int firstWave = 1, float hour = 0.0f)
     {
+        rounds.moon.begin(hour);
         dice = Random(seed);
         rounds.clear();
         machines.resize(0);
@@ -42,6 +44,7 @@ class Survival
             overFor += dt;
             @asked = Command();
         }
+        rounds.moon.shine(dt);
         act(player, asked, dt);
         float keen = math::clamp((wave - KEEN_FROM) / KEEN_OVER, 0.0f, 1.0f);
         for (uint i = 0; i < machines.length(); ++i)
@@ -52,6 +55,7 @@ class Survival
             // Or the ones that come straight on would stand in each other.
             for (uint k = 0; k < i; ++k)
                 machines[i].body.keepOff(machines[k].body.up, GIRTH);
+            rounds.moon.keepOut(machines[i].body);
         }
         touch();
         rounds.step(dt, bodies, events);
@@ -61,8 +65,7 @@ class Survival
     private void act(Body@ b, Command@ c, float dt)
     {
         b.step(c, dt, events);
-        for (uint i = 0; i < rounds.posts.length(); ++i)
-            b.keepOff(rounds.posts[i], POST_GIRTH);
+        rounds.moon.keepOut(b);
         if (c.grasp && b.sinceGrasp >= CATCH_AGAIN)
         {
             b.sinceGrasp = 0.0f;

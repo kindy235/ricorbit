@@ -49,5 +49,7 @@ Body@ made(Kind kind, const vec3 &in up, const vec3 &in ahead)
         break;
     }
     b.tall = b.stands;
+    b.floor = ground(b.up);
+    b.height = b.floor;
     return b;
 }
