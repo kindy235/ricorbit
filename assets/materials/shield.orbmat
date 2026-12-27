@@ -1,0 +1,57 @@
+{
+    "format": "ORBITUS_MATERIAL",
+    "maps": {},
+    "properties": {
+        "albedo": [
+            0.05999999865889549,
+            0.20000000298023224,
+            0.30000001192092896,
+            1.0
+        ],
+        "albedoTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "alphaCutoff": 0.5,
+        "alphaMode": "ALPHA_OPAQUE",
+        "aoTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "emissiveColor": [
+            0.10000000149011612,
+            0.550000011920929,
+            1.0
+        ],
+        "emissiveTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "metallicRoughnessAoEmission": [
+            0.30000001192092896,
+            0.3499999940395355,
+            1.0,
+            0.1599999964237213
+        ],
+        "metallicRoughnessTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "normalScale": 1.0,
+        "normalTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ]
+    },
+    "version": 3
+}

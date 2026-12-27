@@ -1,0 +1,560 @@
+#!/usr/bin/env python3
+"""Generate everything the moon is made of, apart from the scene and the prefabs.
+
+    python tools/make_assets.py [models textures sky audio]
+
+Generated, and the generator committed beside its output, so there is no licence
+to track and every number here was chosen. Run twice, it writes the same bytes.
+Standard library only. The writers came from Perihelion's tool of this name.
+
+Models are written +Y up, as glTF has it; the engine turns them to its own -Y
+at import.
+"""
+import json
+import math
+import os
+import random
+import struct
+import sys
+import wave
+import zlib
+from concurrent.futures import ProcessPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.normpath(os.path.join(HERE, '..', 'assets'))
+RADIUS = 50.0       # tuning.as's
+
+
+def out_path(*parts):
+    path = os.path.join(OUT, *parts)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    return path
+
+
+def report(path):
+    print('%-36s %8.1f KB' % (os.path.relpath(path, OUT), os.path.getsize(path) / 1024.0), flush=True)
+
+
+def clamp(v, lo=0.0, hi=1.0):
+    return lo if v < lo else hi if v > hi else v
+
+
+def mix(a, b, t):
+    return a + (b - a) * t
+
+
+def smoothstep(a, b, v):
+    t = clamp((v - a) / (b - a))
+    return t * t * (3.0 - 2.0 * t)
+
+
+def add(a, b):
+    return [x + y for x, y in zip(a, b)]
+
+
+def sub(a, b):
+    return [x - y for x, y in zip(a, b)]
+
+
+def scale(a, s):
+    return [x * s for x in a]
+
+
+def cross(a, b):
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
+def unit(a):
+    n = math.sqrt(sum(x * x for x in a)) or 1.0
+    return [x / n for x in a]
+
+
+class Noise:
+    """Value noise in three dimensions. `period` wraps x and y, for a texture
+    that tiles."""
+
+    def __init__(self, seed, period=None):
+        rng = random.Random(seed)
+        self.table = [rng.random() for _ in range(4096)]
+        self.period = period
+
+    def cell(self, x, y, z, period):
+        if period:
+            x %= period
+            y %= period
+        return self.table[(x * 73856093 ^ y * 19349663 ^ z * 83492791) & 4095]
+
+    def at(self, x, y, z, period=None):
+        xi, yi, zi = math.floor(x), math.floor(y), math.floor(z)
+        u, v, w = (f * f * (3.0 - 2.0 * f) for f in (x - xi, y - yi, z - zi))
+        c = self.cell
+        lo = mix(mix(c(xi, yi, zi, period), c(xi + 1, yi, zi, period), u),
+                 mix(c(xi, yi + 1, zi, period), c(xi + 1, yi + 1, zi, period), u), v)
+        hi = mix(mix(c(xi, yi, zi + 1, period), c(xi + 1, yi, zi + 1, period), u),
+                 mix(c(xi, yi + 1, zi + 1, period), c(xi + 1, yi + 1, zi + 1, period), u), v)
+        return mix(lo, hi, w)
+
+    def fbm(self, x, y, z, octaves):
+        total = norm = 0.0
+        amplitude, period = 1.0, self.period
+        for _ in range(octaves):
+            total += self.at(x, y, z, period) * amplitude
+            norm += amplitude
+            amplitude *= 0.5
+            x, y, z = x * 2.0, y * 2.0, z * 2.0 + 11.0
+            period = period * 2 if period else None
+        return total / norm
+
+
+class Mesh:
+    """Flat-shaded triangles, each facet catching the light by itself, which is
+    the look of everything but the ground."""
+
+    def __init__(self):
+        self.positions, self.normals, self.uvs = [], [], []
+
+    def triangle(self, a, b, c, uv=None, normals=None):
+        n = unit(cross(sub(b, a), sub(c, a)))
+        for i, p in enumerate((a, b, c)):
+            self.positions += p
+            self.normals += normals[i] if normals else n
+            self.uvs += uv[i] if uv else [p[0] * 0.5 + p[1] * 0.31, p[2] * 0.5 + p[1] * 0.27]
+
+    def quad(self, a, b, c, d):
+        self.triangle(a, b, c)
+        self.triangle(a, c, d)
+
+    def plate(self, corners, outward, thickness):
+        """A slab: `corners` counter-clockwise seen from outside."""
+        inner = [sub(p, scale(outward, thickness)) for p in corners]
+        n = len(corners)
+        for i in range(1, n - 1):
+            self.triangle(corners[0], corners[i], corners[i + 1])
+            self.triangle(inner[0], inner[i + 1], inner[i])
+        for i in range(n):
+            j = (i + 1) % n
+            self.quad(corners[j], corners[i], inner[i], inner[j])
+
+    def convex(self, faces):
+        """The faces of a convex solid, each turned to face away from its middle."""
+        corners = [p for f in faces for p in f]
+        middle = scale([sum(p[i] for p in corners) for i in range(3)], 1.0 / len(corners))
+        for face in faces:
+            n = cross(sub(face[1], face[0]), sub(face[2], face[0]))
+            if sum(x * y for x, y in zip(n, sub(face[0], middle))) < 0.0:
+                face = face[::-1]
+            for i in range(1, len(face) - 1):
+                self.triangle(face[0], face[i], face[i + 1])
+
+    def write(self, name, colour, metallic, roughness):
+        # Each different vertex once, in the order they are first met.
+        rows, order = {}, []
+        for i in range(len(self.positions) // 3):
+            row = struct.pack('<8f', *self.positions[i * 3:i * 3 + 3], *self.normals[i * 3:i * 3 + 3], *self.uvs[i * 2:i * 2 + 2])
+            order.append(rows.setdefault(row, len(rows)))
+        blobs = [b''.join(row[a:b] for row in rows) for a, b in ((0, 12), (12, 24), (24, 32))]
+        blobs.append(struct.pack('<%dI' % len(order), *order))
+        axes = [self.positions[i::3] for i in range(3)]
+        views, accessors, data = [], [], b''
+        for i, blob in enumerate(blobs):
+            views.append({'buffer': 0, 'byteOffset': len(data), 'byteLength': len(blob),
+                          'target': 34963 if i == 3 else 34962})
+            accessors.append({'bufferView': i, 'componentType': 5125 if i == 3 else 5126,
+                              'count': len(order) if i == 3 else len(rows),
+                              'type': ('VEC3', 'VEC3', 'VEC2', 'SCALAR')[i]})
+            data += blob
+        accessors[0].update(min=[min(a) for a in axes], max=[max(a) for a in axes])
+        document = {
+            'asset': {'version': '2.0', 'generator': 'what-goes-around tools/make_assets.py'},
+            'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': name, 'mesh': 0}],
+            'meshes': [{'name': name, 'primitives': [
+                {'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2}, 'indices': 3, 'material': 0}]}],
+            'materials': [{'name': name, 'pbrMetallicRoughness': {
+                'baseColorFactor': list(colour) + [1.0], 'metallicFactor': metallic, 'roughnessFactor': roughness}}],
+            'accessors': accessors, 'bufferViews': views, 'buffers': [{'byteLength': len(data)}]}
+        text = json.dumps(document, separators=(',', ':')).encode('utf-8')
+        text += b' ' * (-len(text) % 4)
+        path = out_path('models', name + '.glb')
+        with open(path, 'wb') as f:
+            f.write(struct.pack('<III', 0x46546C67, 2, 28 + len(text) + len(data)))
+            f.write(struct.pack('<II', len(text), 0x4E4F534A) + text)
+            f.write(struct.pack('<II', len(data), 0x004E4942) + data)
+        report(path)
+
+
+def icosahedron():
+    g = (1.0 + math.sqrt(5.0)) / 2.0
+    points = [unit(p) for p in ([-1, g, 0], [1, g, 0], [-1, -g, 0], [1, -g, 0], [0, -1, g], [0, 1, g],
+                                [0, -1, -g], [0, 1, -g], [g, 0, -1], [g, 0, 1], [-g, 0, -1], [-g, 0, 1])]
+    faces = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2),
+             (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11),
+             (6, 2, 10), (8, 6, 7), (9, 8, 1)]
+    return [[points[i] for i in f] for f in faces]
+
+
+def divided(faces):
+    out = []
+    for a, b, c in faces:
+        ab, bc, ca = unit(add(a, b)), unit(add(b, c)), unit(add(c, a))
+        out += [[a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]]
+    return out
+
+
+def make_moon():
+    """The ground the rules know is a perfect ball, so craters go down from it no
+    further than a machine can hover over, and their rims barely stand above."""
+    noise, rng = Noise(5), random.Random(12)
+    craters = [(unit([rng.gauss(0, 1) for _ in range(3)]), rng.uniform(2.0, 9.0)) for _ in range(130)]
+
+    def ground(p):
+        down = 0.07 * noise.fbm(p[0] * 9 + 20, p[1] * 9 + 20, p[2] * 9 + 20, 3)
+        for middle, reach in craters:
+            c = sum(x * y for x, y in zip(p, middle))
+            if c > 0.97:
+                d = math.acos(min(1.0, c)) * RADIUS / reach
+                down += 0.075 * reach * smoothstep(0.95, 0.35, d) - 0.16 * math.exp(-((d - 1.0) / 0.13) ** 2)
+        return scale(p, RADIUS - max(-0.16, min(down, 0.6)))
+    faces = icosahedron()
+    for _ in range(6):
+        faces = divided(faces)
+    places, slopes = {}, {}
+    keyed = [[tuple(round(c, 7) for c in p) for p in face] for face in faces]
+    for face in keyed:
+        for key in face:
+            if key not in places:
+                places[key], slopes[key] = ground(key), [0.0, 0.0, 0.0]
+        a, b, c = [places[key] for key in face]
+        n = cross(sub(b, a), sub(c, a))
+        for key in face:
+            slopes[key] = add(slopes[key], n)
+    mesh = Mesh()
+    for face in keyed:
+        n = cross(sub(face[1], face[0]), sub(face[2], face[0]))
+        axis = max(range(3), key=lambda i: abs(n[i]))
+        corners = [places[key] for key in face]
+        mesh.triangle(*corners, normals=[unit(slopes[key]) for key in face], uv=[[p[(axis + 1) % 3] / 3.0, p[(axis + 2) % 3] / 3.0] for p in corners])
+    mesh.write('moon', (0.45, 0.44, 0.43), 0.0, 0.9)
+
+
+def prism(mesh, sides, rings, turn=0.0, x=0.0, z=0.0):
+    """Rings of (radius, height) joined into a solid with `sides` sides."""
+    def ring(r, y):
+        return [[x + r * math.cos(turn + 2 * math.pi * i / sides), y, z + r * math.sin(turn + 2 * math.pi * i / sides)]
+                for i in range(sides)]
+    for (r0, y0), (r1, y1) in zip(rings, rings[1:]):
+        mesh.convex([ring(r0, y0), ring(r1, y1)] + [[ring(r0, y0)[i], ring(r0, y0)[(i + 1) % sides],
+                                                    ring(r1, y1)[(i + 1) % sides], ring(r1, y1)[i]] for i in range(sides)])
+
+
+def make_machine():
+    """A lantern on three legs. The eye is not here: it glows, so it is the scene's."""
+    mesh = Mesh()
+    prism(mesh, 8, [(0.10, 1.80), (0.34, 1.62), (0.46, 1.30), (0.30, 0.98), (0.12, 0.86)], math.pi / 8)
+    prism(mesh, 8, [(0.52, 1.35), (0.52, 1.25)], math.pi / 8)
+    for i in range(3):
+        a = 2 * math.pi * i / 3 + math.pi / 6
+        c, s = math.cos(a), math.sin(a)
+        side = [-s * 0.045, 0.0, c * 0.045]
+        for (r0, y0), (r1, y1), w in (((0.22, 1.05), (0.62, 0.78), 1.3), ((0.62, 0.80), (0.50, 0.0), 1.0)):
+            a0, a1 = [c * r0, y0, s * r0], [c * r1, y1, s * r1]
+            wide, thick = scale(side, w), [0.0, 0.05, 0.0] if y1 else [c * 0.05, 0.0, s * 0.05]
+            quad0 = [add(add(a0, wide), thick), sub(add(a0, wide), thick), sub(sub(a0, wide), thick), add(sub(a0, wide), thick)]
+            quad1 = [add(p, sub(a1, a0)) for p in quad0]
+            mesh.convex([quad0, quad1] + [[quad0[k], quad0[(k + 1) % 4], quad1[(k + 1) % 4], quad1[k]] for k in range(4)])
+    mesh.write('machine', (0.2, 0.2, 0.22), 0.6, 0.4)
+
+
+def make_shield():
+    """What a walker holds before it, +Z ahead, taller than the round's path."""
+    mesh = Mesh()
+    count, reach = 6, 0.80
+
+    def post(i, r):
+        a = math.radians(-54.0 + 108.0 * i / count)
+        return math.sin(a) * r, math.cos(a) * r - 0.05
+    for i in range(count):
+        inner, outer = [post(i, reach), post(i + 1, reach)], [post(i, reach + 0.06), post(i + 1, reach + 0.06)]
+        top = [2.02 - 0.10 * abs(k - count / 2.0) ** 1.5 for k in (i, i + 1)]
+        low = [0.28 + 0.06 * abs(k - count / 2.0) for k in (i, i + 1)]
+        a = [[inner[0][0], low[0], inner[0][1]], [inner[1][0], low[1], inner[1][1]],
+             [inner[1][0], top[1], inner[1][1]], [inner[0][0], top[0], inner[0][1]]]
+        b = [[outer[0][0], low[0], outer[0][1]], [outer[1][0], low[1], outer[1][1]],
+             [outer[1][0], top[1], outer[1][1]], [outer[0][0], top[0], outer[0][1]]]
+        mesh.convex([a, b] + [[a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]] for k in range(4)])
+    mesh.write('shield', (0.1, 0.4, 0.6), 0.2, 0.3)
+
+
+def make_beacon():
+    mesh = Mesh()
+    prism(mesh, 6, [(1.15, -0.6), (1.0, 0.5), (0.80, 0.7), (0.42, 13.0), (0.62, 13.3), (0.62, 13.8), (0.2, 14.0)])
+    mesh.write('beacon', (0.3, 0.3, 0.33), 0.2, 0.6)
+
+
+def make_gun():
+    """A barrel through a drum of twelve, its muzzle to +Z, which import turns to
+    -Z. The rounds in the drum are the scene's, since they glow."""
+    mesh = Mesh()
+
+    def tube(sides, rings, wide=1.0, y=0.0):
+        """Rings of (radius, z), widest first or last as they come."""
+        def ring(r, z):
+            return [[wide * r * math.cos(2 * math.pi * (i + 0.5) / sides), y + r * math.sin(2 * math.pi * (i + 0.5) / sides), z]
+                    for i in range(sides)]
+        for (r0, z0), (r1, z1) in zip(rings, rings[1:]):
+            a, b = ring(r0, z0), ring(r1, z1)
+            mesh.convex([a, b] + [[a[k], a[(k + 1) % sides], b[(k + 1) % sides], b[k]] for k in range(sides)])
+    tube(8, [(0.016, 0.02), (0.016, 0.30)])
+    tube(8, [(0.024, 0.29), (0.026, 0.31), (0.022, 0.36)])
+    tube(12, [(0.066, -0.020), (0.078, -0.012), (0.078, 0.030), (0.060, 0.042)])
+    tube(8, [(0.020, -0.20), (0.030, -0.14), (0.026, -0.02)], 0.7)
+    mesh.write('gun', (0.15, 0.15, 0.17), 0.8, 0.35)
+
+
+def make_rock():
+    noise, mesh = Noise(11), Mesh()
+    for face in divided(icosahedron()):
+        mesh.triangle(*[scale(p, 0.55 + 0.6 * noise.fbm(p[0] * 1.7 + 5, p[1] * 1.7 + 5, p[2] * 1.7 + 5, 3)) for p in face])
+    mesh.write('rock', (0.42, 0.41, 0.40), 0.0, 0.9)
+
+
+def make_star():
+    """Seen a pixel or two wide, hundreds at a time."""
+    mesh = Mesh()
+    for face in icosahedron():
+        mesh.triangle(*face)
+    mesh.write('star', (1.0, 1.0, 1.0), 0.0, 1.0)
+
+
+def make_models():
+    make_star()
+    make_moon()
+    make_machine()
+    make_shield()
+    make_beacon()
+    make_gun()
+    make_rock()
+
+
+def write_png(name, size, channels, pixels):
+    def chunk(kind, data):
+        body = kind + data
+        return struct.pack('>I', len(data)) + body + struct.pack('>I', zlib.crc32(body))
+
+    width, height = size
+    stride = width * channels
+    raw = b''.join(b'\0' + bytes(pixels[y * stride:(y + 1) * stride]) for y in range(height))
+    path = out_path('textures', name + '.png')
+    with open(path, 'wb') as f:
+        f.write(b'\x89PNG\r\n\x1a\n')
+        f.write(chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, {3: 2, 4: 6}[channels], 0, 0, 0)))
+        f.write(chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b''))
+    report(path)
+
+
+def make_mask(name, width, height, covered):
+    """A white image whose opacity is `covered` at each pixel's place, both from
+    -1 to 1 with +Y up. The sprite's tint is its colour."""
+    pixels = bytearray()
+    for y in range(height):
+        for x in range(width):
+            a = covered((x + 0.5) / width * 2.0 - 1.0, 1.0 - (y + 0.5) / height * 2.0)
+            pixels += bytes((255, 255, 255, int(clamp(a) * 255)))
+    write_png(name, (width, height), 4, pixels)
+
+
+def make_textures():
+    make_mask('glow', 128, 128, lambda x, y: clamp(1.0 - math.hypot(x, y)) ** 3.0)
+    make_mask('dot', 64, 64, lambda x, y: smoothstep(0.85, 0.65, math.hypot(x, y)))
+    # An arrowhead pointing up, for a round that is coming.
+    make_mask('mark', 64, 64, lambda x, y: smoothstep(0.10, 0.0, abs(x) * 1.1 + y - 0.75) *
+              smoothstep(-0.10, 0.0, abs(x) * 1.1 + y - 0.15))
+
+    # Dust: a tiling height field, and from it the normal map and the colour.
+    size, cells = 512, 6
+    noise, fine = Noise(3, period=cells), Noise(9, period=cells * 16)
+    field = [noise.fbm(x * cells / size, y * cells / size, 0.5, 5) * 0.78 +
+             fine.at(x * cells * 16 / size, y * cells * 16 / size, 2.5, cells * 16) * 0.22 for y in range(size) for x in range(size)]
+    normal, albedo = bytearray(), bytearray()
+    for y in range(size):
+        for x in range(size):
+            dx = field[y * size + (x + 1) % size] - field[y * size + (x - 1) % size]
+            dy = field[((y + 1) % size) * size + x] - field[((y - 1) % size) * size + x]
+            normal += bytes(int((c * 0.5 + 0.5) * 255) for c in unit([-dx * 8.0, -dy * 8.0, 1.0]))
+            shade = 0.72 + 0.45 * (field[y * size + x] - 0.5) * 2.0
+            albedo += bytes(int(clamp(shade * c) * 255) for c in (1.0, 0.97, 0.92))
+    write_png('dust_normal', (size, size), 3, normal)
+    write_png('dust_albedo', (size, size), 3, albedo)
+
+    # The planet: bands, bent by a slow noise that meets itself round the back.
+    wide, high, planet = 512, 256, bytearray()
+    swirl = Noise(23)
+    bands = ((0.86, 0.60, 0.42), (0.62, 0.36, 0.30), (0.93, 0.78, 0.60), (0.45, 0.30, 0.34))
+    for y in range(high):
+        for x in range(wide):
+            a = 2.0 * math.pi * x / wide
+            bend = swirl.fbm(math.cos(a) * 2.0 + 7.0, y / high * 9.0, math.sin(a) * 2.0 + 7.0, 4)
+            t = (y / high * 11.0 + 2.2 * bend) % 4.0
+            low, high_ = bands[int(t)], bands[(int(t) + 1) % 4]
+            planet += bytes(int(255 * mix(p, q, smoothstep(0.2, 0.8, t % 1.0))) for p, q in zip(low, high_))
+    write_png('planet_albedo', (wide, high), 3, planet)
+
+
+def write_hdr(name, width, height, pixels):
+    """Radiance RGBE, uncompressed scanlines."""
+    path = out_path('sky', name + '.hdr')
+    with open(path, 'wb') as f:
+        f.write(b'#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y %d +X %d\n' % (height, width))
+        for i in range(0, len(pixels), 3):
+            m = max(pixels[i:i + 3])
+            if m < 1e-32:
+                f.write(b'\0\0\0\0')
+                continue
+            fraction, exponent = math.frexp(m)
+            s = fraction * 256.0 / m
+            f.write(bytes((int(pixels[i] * s), int(pixels[i + 1] * s), int(pixels[i + 2] * s), exponent + 128)))
+    report(path)
+
+
+def make_sky():
+    """Deep space: a cold haze and a thin nebula. Dim on purpose, since it is
+    all that lights the night side. The stars are the scene's: a pixel of this is
+    a third of a degree, which drew each one as a blob."""
+    width, height = 1024, 512
+    noise = Noise(17)
+    pixels = []
+    for y in range(height):
+        elevation = (0.5 - (y + 0.5) / height) * math.pi
+        for x in range(width):
+            azimuth = ((x + 0.5) / width - 0.5) * 2.0 * math.pi
+            d = [math.cos(elevation) * math.cos(azimuth), math.sin(elevation), math.cos(elevation) * math.sin(azimuth)]
+            p = [c * 1.6 + 9.0 for c in d]
+            warp = noise.fbm(p[0] + 3.0, p[1], p[2], 3) * 1.8
+            cloud = smoothstep(0.50, 0.78, noise.fbm(p[0] + warp, p[1] - warp, p[2] + warp, 5))
+            ember = smoothstep(0.54, 0.80, noise.fbm(p[0] * 1.4 - warp, p[1] * 1.4 + 4.0, p[2] * 1.4 + warp, 5))
+            base = 0.6 + 0.4 * clamp(d[1] * 0.5 + 0.5)
+            pixels += [0.0045 * base + 0.018 * cloud + 0.060 * ember,
+                       0.0065 * base + 0.034 * cloud + 0.018 * ember,
+                       0.0130 * base + 0.070 * cloud + 0.020 * ember]
+    write_hdr('night', width, height, pixels)
+
+
+RATE = 32000
+
+
+def write_wav(name, samples, peak=0.8, fade=0.01):
+    """Normalised to `peak`, its last `fade` seconds taken to silence so a
+    one-shot never ends in a click."""
+    loudest = max(abs(s) for s in samples) or 1.0
+    tail = max(1, int(RATE * fade))
+    count = len(samples)
+    path = out_path('audio', name + '.wav')
+    with wave.open(path, 'wb') as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(RATE)
+        f.writeframes(b''.join(struct.pack('<h', int(s * peak / loudest * min(1.0, (count - i) / tail) * 32767.0))
+                               for i, s in enumerate(samples)))
+    report(path)
+
+
+def tone(seconds, partials, attack=0.002):
+    """Partials of (hertz, loudness, decay in seconds)."""
+    out = []
+    for i in range(int(RATE * seconds)):
+        t = i / RATE
+        out.append(min(1.0, t / attack) * sum(a * math.exp(-t / d) * math.sin(2.0 * math.pi * f * t)
+                                              for f, a, d in partials))
+    return out
+
+
+def noise_burst(seconds, seed, low, high, envelope):
+    """White noise between two one-pole filters whose cutoffs are functions of
+    the time, shaped by `envelope`."""
+    rng = random.Random(seed)
+    slow = fast = 0.0
+    out = []
+    for i in range(int(RATE * seconds)):
+        t = i / RATE
+        white = rng.uniform(-1.0, 1.0)
+        fast += (1.0 - math.exp(-2.0 * math.pi * high(t) / RATE)) * (white - fast)
+        slow += (1.0 - math.exp(-2.0 * math.pi * low(t) / RATE)) * (fast - slow)
+        out.append((fast - slow) * envelope(t))
+    return out
+
+
+def layered(*parts):
+    return [sum(p[i] for p in parts if i < len(p)) for i in range(max(len(p) for p in parts))]
+
+
+def make_audio():
+    def falling(start, end, rate):
+        return lambda t: start * math.exp(-t * rate) + end
+    # The gun: a crack, a body under it, and the ring of the drum.
+    write_wav('fire', layered(noise_burst(0.5, 1, lambda t: 200.0, falling(9000.0, 500.0, 16.0), lambda t: 1.5 * math.exp(-t * 17.0)),
+                              tone(0.5, ((92.0, 1.3, 0.06), (184.0, 0.6, 0.04), (1318.0, 0.16, 0.16), (1975.0, 0.10, 0.12)), 0.001)),
+              peak=0.8)
+    write_wav('land', layered(tone(0.4, ((120.0, 1.0, 0.07), (77.0, 0.8, 0.09)), 0.001),
+                              noise_burst(0.4, 3, lambda t: 200.0, falling(3000.0, 300.0, 12.0), lambda t: math.exp(-t * 16.0))), peak=0.6)
+    write_wav('grasp', noise_burst(0.22, 4, lambda t: 500.0, falling(3500.0, 700.0, 9.0),
+                                   lambda t: min(1.0, t / 0.03) * math.exp(-t * 15.0)), peak=0.35)
+    write_wav('caught', layered(tone(0.9, ((659.3, 1.0, 0.24), (988.0, 0.6, 0.20), (1318.5, 0.5, 0.15), (2637.0, 0.15, 0.05)), 0.001),
+                                tone(0.2, ((150.0, 1.2, 0.04),), 0.001)), peak=0.7)
+    write_wav('stopped', layered(tone(0.7, ((523.0, 1.0, 0.16), (811.0, 0.8, 0.12), (1391.0, 0.6, 0.09), (2210.0, 0.4, 0.05)), 0.001),
+                                 noise_burst(0.7, 7, lambda t: 1500.0, falling(8000.0, 2000.0, 20.0), lambda t: 0.8 * math.exp(-t * 40.0))),
+              peak=0.6)
+    write_wav('fetched', tone(0.4, ((784.0, 1.0, 0.10), (1175.0, 0.4, 0.07)), 0.002), peak=0.4)
+    write_wav('empty', tone(0.12, ((1900.0, 1.0, 0.012), (640.0, 0.7, 0.02)), 0.001), peak=0.35)
+    write_wav('struck', layered(tone(0.8, ((66.0, 1.5, 0.18), (99.0, 0.6, 0.10)), 0.001),
+                                noise_burst(0.8, 5, lambda t: 900.0, falling(6000.0, 700.0, 4.0), lambda t: 0.8 * math.exp(-t * 7.0))),
+              peak=0.85, fade=0.05)
+    rng = random.Random(8)
+    shards = [(rng.uniform(900.0, 4200.0), rng.uniform(0.2, 1.0), rng.uniform(0.04, 0.25)) for _ in range(12)]
+    write_wav('broke', layered(tone(1.2, ((58.0, 2.4, 0.22), (87.0, 1.2, 0.15)), 0.001), tone(1.2, shards, 0.001),
+                               noise_burst(1.2, 6, lambda t: 100.0, falling(7000.0, 250.0, 4.0), lambda t: 2.0 * math.exp(-t * 5.0))),
+              peak=0.85, fade=0.08)
+
+    # A machine about to fire: a whine that climbs for as long as the warning lasts.
+    out, turn = [], 0.0
+    for i in range(int(RATE * 0.9)):
+        t = i / RATE
+        turn += 2.0 * math.pi * (240.0 + 900.0 * (t / 0.9) ** 2) / RATE
+        out.append((0.15 + 0.85 * t / 0.9) * (math.sin(turn) + 0.35 * math.sin(2.0 * turn) + 0.2 * math.sin(3.0 * turn)))
+    write_wav('charging', out, peak=0.5, fade=0.02)
+
+    # A round's voice, which goes round and round: whole cycles only, so its ends meet.
+    out = []
+    for i in range(RATE):
+        t = i / RATE
+        out.append(sum(a * math.sin(2.0 * math.pi * f * t + 0.6 * math.sin(2.0 * math.pi * 31 * t))
+                       for f, a in ((196, 1.0), (294, 0.7), (392, 0.45), (590, 0.3), (1180, 0.12))))
+    write_wav('hum', out, peak=0.6, fade=1.0 / RATE)
+
+    def chord(seconds, notes, spacing):
+        return layered(*[[0.0] * int(RATE * spacing * i) + tone(seconds - spacing * i, ((f, 1.0, 1.1), (f * 2, 0.35, 0.6), (f * 3, 0.12, 0.3)), 0.01)
+                         for i, f in enumerate(notes)])
+    write_wav('wave', chord(1.8, (146.8, 220.0, 293.7), 0.10), peak=0.5, fade=0.3)
+    write_wav('still', chord(2.4, (220.0, 277.2, 329.6, 440.0), 0.11), peak=0.5, fade=0.4)
+    write_wav('lost', chord(3.2, (220.0, 207.7, 174.6, 130.8), 0.30), peak=0.6, fade=0.4)
+
+
+STAGES = {'models': make_models, 'textures': make_textures, 'sky': make_sky, 'audio': make_audio}
+
+
+def run(name):
+    STAGES[name]()
+
+
+def main(argv):
+    names = argv or list(STAGES)
+    for name in names:
+        if name not in STAGES:
+            print('unknown stage %r; there are %s' % (name, ', '.join(STAGES)))
+            return 1
+    # No stage reads what another writes, so each has a process of its own.
+    with ProcessPoolExecutor(len(names)) as pool:
+        list(pool.map(run, names))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

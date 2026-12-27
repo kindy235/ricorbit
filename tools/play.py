@@ -1,0 +1,617 @@
+#!/usr/bin/env python3
+"""Export the game, then play the package and say what it did.
+
+    python tools/play.py                  # export, then smoke-test and play it
+    python tools/play.py --no-export      # play the last export again
+    python tools/play.py --only orbit     # one part of it
+
+Each part plays a copy of the package of its own, and they run at once:
+
+- **orbit**: a level shot, ducked: it comes back to where it was fired from.
+- **stood**: the same shot, not ducked, hits whoever fired it.
+- **jumped**, **caught**: the same shot, jumped, and turned round to and caught.
+- **falls**: the same shot, left to go round until it falls, and fetched.
+- **target**: a machine that stands still, shot at.
+- **own**: a machine that never moves is broken by its own round.
+- **walker**: its shield stops a round; one fired the other way breaks it.
+- **lost**: a player who does nothing loses, and fires to begin again.
+- **waves**: a bot plays, and has to see the second wave gone.
+- **smoke**: `orbcook --smoke-test`, 300 frames from a copy of the package.
+
+What is seen is the game's own state, through the automation API, and what its
+scripts log. What is expected is worked out here from tuning.as. It needs a
+display, a Vulkan device, and an Orbitus source tree built in Release: `--build`
+names the tree, `$ORBITUS_HOME/build-windows` by default.
+"""
+import argparse
+import glob
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+from orbitus import HOME, PROJECT, client
+import orbitus_experiment
+import session_log
+
+TITLE = 'What Goes Around'
+NAME = 'WhatGoesAround'
+SCENE = 'assets/scenes/moon.orbscene'
+EXE = '.exe' if os.name == 'nt' else ''
+CENTRE = (640, 360)
+
+
+def tuning(name):
+    with open(os.path.join(PROJECT, 'assets', 'scripts', 'tuning.as'), encoding='utf-8') as f:
+        return float(re.search(r'\b%s = ([\d.]+)f?;' % name, f.read()).group(1))
+
+
+RADIUS = tuning('RADIUS')
+LAP = tuning('LAP')
+
+
+def copy_of(package, tuned=None, **game):
+    """A copy of the package. @tuned are numbers of tuning.as to change, and
+    @game the fields of the scene's Game to set."""
+    copy = os.path.join(tempfile.mkdtemp(prefix='goes-around-'), NAME)
+
+    def bring(source, target):
+        # What is edited here is copied; the rest is the same file.
+        if not source.endswith(('.orbscene', '.as', '.json')):
+            try:
+                return os.link(source, target)
+            except OSError:
+                pass
+        return shutil.copy2(source, target)
+    shutil.copytree(package, copy, copy_function=bring, ignore=shutil.ignore_patterns('logs'))
+    path = os.path.join(copy, SCENE)
+    with open(path, encoding='utf-8') as f:
+        scene = json.load(f)
+    script = next(e for e in scene['entities'] if e['name'] == 'Game')['components']['ScriptComponent']
+    script['properties'] = [p for p in script['properties'] if p['name'] not in game] + [
+        {'name': k, 'value': str(v)} for k, v in game.items()]
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(scene, f)
+    path = os.path.join(copy, 'assets', 'scripts', 'tuning.as')
+    with open(path, encoding='utf-8') as f:
+        text = f.read()
+    for name, value in (tuned or {}).items():
+        text, made = re.subn(r'(\b%s = )[\d.]+' % name, lambda m: m.group(1) + str(value), text)
+        assert made == 1, name
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(text)
+    return copy
+
+
+# -- Vectors ------------------------------------------------------------------
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def cross(a, b):
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
+def add(a, b, by=1.0):
+    return [x + y * by for x, y in zip(a, b)]
+
+
+def length(v):
+    return math.sqrt(dot(v, v))
+
+
+def unit(v):
+    long = length(v) or 1.0
+    return [c / long for c in v]
+
+
+def turned(q, v):
+    """@v turned by the quaternion @q, (x, y, z, w)."""
+    t = [2.0 * c for c in cross(q[:3], v)]
+    return add(add(v, t, q[3]), cross(q[:3], t))
+
+
+def bearing(a, b):
+    """The way along the ground from @a toward @b."""
+    return unit(add(b, a, -dot(a, b)))
+
+
+def walk(a, b):
+    return math.atan2(length(cross(a, b)), dot(a, b)) * RADIUS
+
+
+class Look(object):
+    """The game at one frame."""
+
+    def __init__(self, names, got):
+        self.at = time.time()
+        self.machines, self.rounds, self.health, self.gun = {}, {}, 0, 0
+        self.walkers = {parent for name, parent in names.values() if name == 'Walker Shield'}
+        self.message = self.wave = ''
+        for i, (name, _parent) in names.items():
+            c = got.get(i)
+            if c is None:
+                continue
+            place = c['TransformComponent']['translation']
+            if name == 'Camera':
+                self.eye = place
+                self.up = unit(place)
+                q = c['TransformComponent']['rotation']
+                self.way = turned(q, [0.0, 0.0, -1.0])
+                self.right = turned(q, [1.0, 0.0, 0.0])
+                self.ahead = unit(add(self.way, self.up, -dot(self.way, self.up)))
+                self.pitch = math.asin(max(-1.0, min(1.0, dot(self.way, self.up))))
+            elif name == 'Machine':
+                self.machines[i] = place
+            elif name == 'Round' and length(place) > 1.0:
+                self.rounds[i] = (place, c['TransformComponent']['scale'][2] < 0.5)
+            elif name.startswith('Heart '):
+                self.health += c['SpriteComponent']['tint'][2] > 1.0
+            elif name.startswith('Chamber '):
+                self.gun += c['SpriteComponent']['tint'][0] > 1.0
+            elif name == 'Message':
+                self.message = c['TextComponent']['content'] if c['TextComponent']['color'][3] > 0.0 else ''
+            elif name == 'Wave Text':
+                self.wave = c['TextComponent']['content']
+
+    def pixels_to(self, place):
+        """How far the mouse has to go to put the crosshair on @place."""
+        to = unit(add(place, self.eye, -1.0))
+        turn = math.atan2(dot(to, self.right), dot(to, self.ahead))
+        tilt = math.asin(max(-1.0, min(1.0, dot(to, self.up)))) - self.pitch
+        by = tuning('RADIANS_PER_PIXEL')
+        return turn / by, -tilt / by
+
+
+class Game(object):
+    """One running copy of the package."""
+
+    WATCHED = re.compile(r'Camera|Machine|Round|Heart \d+|Chamber \d+|Message|Wave Text')
+
+    def __init__(self, package):
+        self.package = package
+        self.launched = time.time()
+        env = dict(os.environ, ORBITUS_AUTOMATION='1', ORBITUS_VALIDATION='1')
+        env.pop('ORBITUS_EXIT_AFTER_FRAMES', None)
+        self.process = subprocess.Popen([os.path.join(package, NAME + EXE)], cwd=package, env=env,
+                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.eyes = self._connect(60)
+        self.log_path = os.path.join(os.path.dirname(self.eyes.endpoint_path), 'engine.log')
+        self.names = {}
+        self.ticks, self.frame, self.frames_seen = [], 0.007, []
+        self.look()
+
+    def _connect(self, seconds):
+        until = time.time() + seconds
+        while time.time() < until:
+            if self.process.poll() is not None:
+                raise RuntimeError('the game exited with %s before it answered' % self.process.returncode)
+            for path in glob.glob(os.path.join(self.package, 'logs', NAME + '*', 'automation.json')):
+                try:
+                    with open(path, encoding='utf-8') as f:
+                        if json.load(f).get('pid') == self.process.pid:
+                            return client.Session(path)
+                except (OSError, ValueError, client.TransportError):
+                    pass
+            time.sleep(0.05)
+        raise RuntimeError('the game did not answer in %d s' % seconds)
+
+    def _tick(self, tick):
+        """Keeps `frame`, how long a frame lasts here: about 7 ms with the focus
+        and 50 without, and input is held for a number of them."""
+        now = time.time()
+        self.ticks.append((now, tick))
+        while len(self.ticks) > 2 and now - self.ticks[1][0] > 0.25:
+            self.ticks.pop(0)
+        (then, first), span = self.ticks[0], tick - self.ticks[0][1]
+        if now - then > 0.2 and span > 0:
+            self.frame = (now - then) / span
+            self.frames_seen.append(self.frame)
+
+    def look(self):
+        """What is watched, at one frame. The list of entities is the last
+        look's, so what appeared since is seen on the next."""
+        wanted = [i for i, (n, _p) in self.names.items() if self.WATCHED.fullmatch(n)]
+        answers = self.eyes.batch([('scene.entities', {})] + [('entity.get', {'entity': i}) for i in wanted]
+                                  + [('engine.status', {})])
+        if isinstance(answers[0], Exception):
+            raise answers[0]
+        self._tick(answers.pop()['simulation']['tick'])
+        fresh = not self.names
+        self.names = {e['id']: (e['name'], e['parent']) for e in answers[0]['entities']}
+        got = {i: a['components'] for i, a in zip(wanted, answers[1:]) if not isinstance(a, Exception) and i in self.names}
+        return self.look() if fresh else Look(self.names, got)
+
+    def send(self, *steps):
+        self.eyes.call('input.send', {'steps': list(steps)})
+
+    def frames(self, seconds):
+        return min(560, max(1, int(round(seconds / self.frame))))
+
+    def press(self, key):
+        steps = [{'down': key}, {'up': key}]
+        self.send(*([{'move': list(CENTRE)}] if key.startswith('Mouse') else []) + steps)
+
+    def turn(self, right, down, then=()):
+        """The mouse, by that many pixels, in steps no larger than 400."""
+        steps, count = [{'move': list(CENTRE)}], max(1, int(math.ceil(max(abs(right), abs(down)) / 400.0)))
+        for i in range(1, count + 1):
+            steps.append({'move': [int(round(CENTRE[0] + right * i / count)), int(round(CENTRE[1] + down * i / count))]})
+        self.send(*steps + list(then))
+
+    def aim(self, place, then=()):
+        self.turn(*self.look().pixels_to(place), then=then)
+
+    def level(self):
+        """Look along the ground, neither up nor down."""
+        look = self.look()
+        self.turn(0.0, look.pitch / tuning('RADIANS_PER_PIXEL'))
+
+    def said(self):
+        """What the game's scripts have logged, in order."""
+        with open(self.log_path, encoding='utf-8', errors='replace') as f:
+            text = f.read()
+        mark = text.rfind('(process %d)' % self.process.pid)
+        return re.findall(r'\[script\] \S+ \([^)]*\): (.*)', text[mark:])
+
+    def heard(self, start, wanted, seconds=8.0):
+        """The first line logged from line @start on that begins with @wanted.
+        The log is written out every few seconds, so a line is there some time
+        after what it tells of."""
+        end = time.time() + seconds
+        while True:
+            found = next((l for l in self.said()[start:] if l.startswith(wanted)), None)
+            if found or time.time() > end:
+                return found
+            time.sleep(0.1)
+
+    def picture(self, path):
+        w, h, rgba = client.read_rgba(self.eyes.call('frame.capture', {'source': 'scene'})['image'])
+        write_png(path, w, h, rgba)
+
+    def close(self):
+        """Closed, then what the session's log says of the whole run."""
+        orbitus_experiment.close_program(self.process, 30)
+        return self.process.returncode, session_log.find(os.path.join(self.package, 'logs'), NAME, self.process.pid,
+                                                          self.launched)
+
+
+def write_png(path, w, h, rgba):
+    import struct
+    import zlib
+
+    def chunk(tag, data):
+        return struct.pack('>I', len(data)) + tag + data + struct.pack('>I', zlib.crc32(tag + data))
+    rows = b''.join(b'\0' + bytes(rgba[y * w * 4:(y + 1) * w * 4]) for y in range(h))
+    with open(path, 'wb') as f:
+        f.write(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 6, 0, 0, 0)) +
+                chunk(b'IDAT', zlib.compress(rows, 6)) + chunk(b'IEND', b''))
+
+
+# ---------------------------------------------------------------------------
+# The parts
+# ---------------------------------------------------------------------------
+def alone(name, play, tuned=None, **game_fields):
+    """@play in a copy of the package of its own, then its log."""
+    def run(args):
+        copy = copy_of(args.package, tuned, **game_fields)
+        results, game = [], None
+        try:
+            game = Game(copy)
+            try:
+                results.append((name,) + play(game))
+            except Exception as e:      # told as this part's failure, and the others still play
+                results.append((name, False, '%s: %s' % (type(e).__name__, e)))
+            if args.pictures:
+                os.makedirs(args.pictures, exist_ok=True)
+                game.picture(os.path.join(args.pictures, name + '.png'))
+        finally:
+            if game:
+                results.append((name + ' log',) + log_verdict(game, *game.close()))
+            shutil.rmtree(os.path.dirname(copy), ignore_errors=True)
+        return results
+    return run
+
+
+def level_shot(game, then=()):
+    """One round fired along the ground: when. @then follows at once."""
+    game.level()
+    game.look()
+    mark = time.time()
+    game.send({'move': list(CENTRE)}, {'down': 'MouseLeft'}, {'up': 'MouseLeft'}, *then)
+    return mark
+
+
+def duck(game, when):
+    """Down from a while before @when to a while after, in one hold if it lasts:
+    between two a key comes up for a frame, and a round was once there in that
+    frame. One is cut short when the game gets the focus while it lasts, since
+    its frames are then a seventh as long, so the clock says whether to go on."""
+    while time.time() < when - 0.8:
+        game.look()                 # for the length of a frame, which a hold is counted in
+        time.sleep(0.05)
+    while time.time() < when + 0.4:
+        game.send({'down': 'LeftCtrl'}, {'wait': game.frames(when + 0.6 - time.time())}, {'up': 'LeftCtrl'})
+        game.look()
+
+
+def play_orbit(game):
+    began = level_shot(game)
+    duck(game, began + LAP)
+    look = game.look()
+    told = game.heard(0, 'lap 1')
+    if not told:
+        return False, 'no lap was made: %s' % game.said()
+    after, off, height = map(float, re.match(r'lap 1: after (\S+) s, (\S+) from where it was fired, at (\S+)', told).groups())
+    return (abs(after - LAP) < 0.05 * LAP and off < 1.0 and abs(height - tuning('ORBIT_HEIGHT')) < 0.1 and look.health == 3
+            and look.gun == 11, '%s; ducked, with %d health and %d rounds' % (told, look.health, look.gun))
+
+
+def play_falls(game):
+    """After its last lap it lies where it was fired from, and is had back."""
+    began, laps = level_shot(game), int(tuning('TIRES_AFTER'))
+    for lap in range(1, laps + 1):
+        duck(game, began + lap * LAP)
+    time.sleep(0.4)
+    look, told = game.look(), game.heard(0, 'lap %d' % laps)
+    flying = [p for p, lying in look.rounds.values() if not lying]
+    return (bool(told) and not flying and look.gun == 12 and look.health == 3,
+            '%s; %d in flight, %d rounds in the gun' % (told or game.said(), len(flying), look.gun))
+
+
+def play_stood(game):
+    level_shot(game)
+    time.sleep(LAP + 0.7)
+    look, told = game.look(), game.heard(0, 'hurt')
+    return (bool(told) and 'their own' in told and look.health == 2 and look.gun == 12,
+            '%s; %d health, and the round at their feet makes %d' % (told, look.health, look.gun))
+
+
+def play_jumped(game):
+    """In the air from 0.28 s to 0.75 s after, high enough."""
+    began = level_shot(game)
+    time.sleep(max(0.0, began + LAP - 0.62 - time.time()))
+    game.press('Space')
+    time.sleep(1.4)
+    look, told = game.look(), game.heard(0, 'lap 1')
+    return bool(told) and look.health == 3, '%s; %d health' % (told or game.said(), look.health)
+
+
+def play_caught(game):
+    began = level_shot(game)
+    game.turn(math.pi / tuning('RADIANS_PER_PIXEL'), 0.0)
+    time.sleep(max(0.0, began + LAP - 0.3 - time.time()))
+    game.press('MouseRight')
+    time.sleep(0.8)
+    look, told = game.look(), game.heard(0, 'caught')
+    return (bool(told) and 'their own' in told and look.health == 3 and look.gun == 12,
+            '%s; %d health, %d rounds' % (told or game.said(), look.health, look.gun))
+
+
+def play_target(game):
+    game.look()
+    machine = list(game.look().machines.values())[0]
+    game.aim(add(machine, unit(machine), 1.1), [{'down': 'MouseLeft'}, {'up': 'MouseLeft'}])
+    time.sleep(1.0)
+    look, told = game.look(), game.heard(0, 'broken')
+    return told == 'broken: by the player' and not look.machines, '%s; %d machines left' % (told, len(look.machines))
+
+
+def play_own(game):
+    """Any way round a ball comes back to where it began, so one that never
+    moves is always behind its own gun. In a copy where the first hit is the
+    only one the player takes, so what follows it flies on."""
+    told = game.heard(0, 'broken', 30.0)
+    return told == 'broken: by its own round', told or 'none broke in 30 s: %s' % game.said()
+
+
+def play_walker(game):
+    """From the front its shield stops a round. Turned away from and fired at
+    the far side of the sky, it is broken from behind: about a lap later."""
+    walker = list(game.look().machines.values())[0]
+    game.aim(add(walker, unit(walker), 1.1), [{'down': 'MouseLeft'}, {'up': 'MouseLeft'}])
+    stopped = game.heard(0, 'stopped')
+    look = game.look()
+    if not stopped or not look.machines or look.health < 1:
+        return False, 'the shot at its face: %s; %d machines' % (stopped, len(look.machines))
+    walker = list(look.machines.values())[0]
+    behind = add(look.eye, bearing(look.up, unit(walker)), -10.0)
+    game.aim(behind, [{'down': 'MouseLeft'}, {'up': 'MouseLeft'}])
+    told = game.heard(0, 'broken', LAP + 6.0)
+    return told == 'broken: by the player', '%s; then fired the other way: %s' % (stopped, told)
+
+
+def play_lost(game):
+    told = game.heard(0, 'run: lost', 75.0)
+    if not told:
+        return False, 'not lost in 75 s: %s' % game.said()
+    look = game.look()
+    message = look.message
+    time.sleep(1.2)
+    game.press('MouseLeft')
+    time.sleep(0.5)
+    again = game.look()
+    return ('BROKEN' in message and look.health == 0 and again.health == 3 and again.gun == 12 and not again.machines,
+            '%s; message %r; fired: %d health, %d rounds, %d machines' % (
+                told, message, again.health, again.gun, len(again.machines)))
+
+
+class Bot(object):
+    """Aims at the nearest machine, ducks what comes, and goes for its rounds. It
+    turns its back on a walker and fires, then sees to the others for a lap."""
+
+    def __init__(self, game):
+        self.game = game
+        self.last = None
+        self.sent = {}          # when a round was last sent round to each walker
+
+    def ducks(self, look):
+        """Whether a round will be here within half a second."""
+        if self.last is None:
+            return False
+        for i, (place, lying) in look.rounds.items():
+            before = self.last.rounds.get(i)
+            if lying or before is None or before[1]:
+                continue
+            step = add(place, before[0], -1.0)
+            pace = length(step) / max(0.001, look.at - self.last.at)
+            if pace < 5.0 or pace > 90.0:
+                continue
+            to = add(look.eye, place, -1.0)
+            ahead = dot(to, unit(step))
+            aside = length(add(to, unit(step), -ahead))
+            if 0.0 < ahead < pace * 0.5 + 3.0 and aside < 3.0:
+                return True
+        return False
+
+    def step(self):
+        game, look = self.game, self.game.look()
+        keys, aim, fire = [], None, False
+        now = time.time()
+        due = [i for i in look.machines if i not in look.walkers or now - self.sent.get(i, 0.0) > LAP + 0.5]
+        near = min(due, key=lambda i: walk(unit(look.machines[i]), look.up)) if due else None
+        lying = [p for p, down in look.rounds.values() if down]
+        fetch = min(lying, key=lambda p: walk(unit(p), look.up)) if lying and look.gun < 12 else None
+        if near and look.gun:
+            place = add(look.machines[near], unit(look.machines[near]), 1.0)
+            far = length(add(place, look.eye, -1.0))
+            if self.last and near in self.last.machines:
+                moved = add(look.machines[near], self.last.machines[near], -1.0)
+                lead = (far / (2 * math.pi * RADIUS / LAP) + 2 * game.frame) / max(0.01, look.at - self.last.at)
+                place = add(place, moved, min(6.0, lead))
+            aim, fire = place, far < 22.0
+            keys = ['W'] if far > 18.0 else []
+            if near in look.walkers and fire:
+                aim = add(look.eye, bearing(look.up, unit(look.machines[near])), -10.0)
+                keys = []
+                self.sent[near] = now
+        elif fetch:
+            aim = add(fetch, unit(fetch), 0.4)
+            keys = ['W']
+        if any(now - at < LAP and i in look.machines for i, at in self.sent.items()) and 'W' in keys and look.gun:
+            keys = []               # stays on the line its round is coming back along
+        if self.ducks(look):
+            keys = ['LeftCtrl']
+        self.last = look
+        steps = [{'down': k} for k in keys]
+        if aim:
+            right, down = look.pixels_to(aim)
+            steps += [{'move': list(CENTRE)}, {'move': [int(CENTRE[0] + max(-900, min(900, right))), int(CENTRE[1] + max(-500, min(500, down)))]}]
+            if near in self.sent and self.sent[near] == now and abs(right) >= 900:
+                self.sent[near] = 0.0       # not round yet
+            if fire and abs(right) < 900:
+                steps += [{'down': 'MouseLeft'}, {'up': 'MouseLeft'}]
+        steps += [{'wait': game.frames(0.35 if 'LeftCtrl' in keys else 0.12)}] + [{'up': k} for k in keys]
+        game.send(*steps)
+
+
+def play_waves(game, seconds=100.0, wanted=2):
+    bot, end, runs = Bot(game), time.time() + seconds, 0
+    while time.time() < end:
+        bot.step()
+        said = game.said()
+        if any(l.startswith('wave %d: gone' % wanted) for l in said):
+            broken = [l for l in said if l.startswith('broken')]
+            return True, '%d machines broken, %d of them by machines, hurt %d times, %d runs lost first' % (
+                len(broken), sum('player' not in l for l in broken), sum(l.startswith('hurt') for l in said), runs)
+        lost = sum(l.startswith('run: lost') for l in said)
+        if lost > runs:
+            runs = lost
+            time.sleep(1.2)
+            game.press('MouseLeft')
+            bot.last = None
+    return False, 'wave %d was not over in %d s: %s' % (wanted, seconds, said[-12:])
+
+
+# What a copy with other numbers in it says of itself.
+CHANGED = re.compile(r'Package: \d+ of \d+ files differ from its manifest')
+
+
+def log_verdict(game, code, session):
+    seen = sorted(game.frames_seen) or [0.0]
+    if session is None:
+        return False, 'the game did not close'
+    findings = session.errors + session.validation_warnings
+    warnings = [e for e in session.entries if e[1] == 'warning' and 'Automation is ON' not in e[2]
+                and not session_log.is_environment(e[2]) and not CHANGED.match(e[2])]
+    return (code == 0 and not findings and session.summary_clean() and session.shutdown_complete,
+            'left with %s; %d errors, %d validation warnings, %d other warnings%s; frames of %.1f ms' % (
+                code, len(session.errors), len(session.validation_warnings), len(warnings),
+                '; first: ' + (findings or warnings)[0][2].splitlines()[0][:150] if findings or warnings else '',
+                seen[len(seen) // 2] * 1e3))
+
+
+# ---------------------------------------------------------------------------
+def orbcook(build):
+    return os.path.join(build, 'bin', 'orbcook' + EXE)
+
+
+def told_of(done, what):
+    lines = (done.stdout + done.stderr).splitlines()
+    told = [l for l in lines if '[failed]' in l] or [l for l in lines if l.startswith('orbcook: %s ' % what)]
+    return done.returncode == 0, '; '.join(told) or 'orbcook exited %d' % done.returncode
+
+
+def export(build, out):
+    return told_of(subprocess.run(
+        [orbcook(build), '--export', '--build', build, '--content', os.path.join(PROJECT, 'assets'), '--scene', SCENE,
+         '--title', TITLE, '--width', '1280', '--height', '720', '--out', out], cwd=PROJECT, capture_output=True, text=True),
+        'export')
+
+
+def smoke(args):
+    return [('smoke',) + told_of(subprocess.run([orbcook(args.build), '--smoke-test', args.package, '--frames', '300'],
+                                                capture_output=True, text=True), 'smoke-test')]
+
+
+# The longest first, so the short ones fill in beside them.
+PARTS = {
+    'waves': alone('waves', play_waves, seed=7),
+    'lost': alone('lost', play_lost, seed=7, firstPause=0.5),
+    'own': alone('own', play_own, {'MACHINE_RUN': 0.0, 'SAFE_SECONDS': 1000.0}, quiet='true', target=14.0, wakes='true'),
+    'orbit': alone('orbit', play_orbit, quiet='true'),
+    'stood': alone('stood', play_stood, quiet='true'),
+    'jumped': alone('jumped', play_jumped, quiet='true'),
+    'caught': alone('caught', play_caught, quiet='true'),
+    'target': alone('target', play_target, quiet='true', target=10.0),
+    'walker': alone('walker', play_walker, quiet='true', target=14.0, walks='true'),
+    'falls': alone('falls', play_falls, quiet='true'),
+    'smoke': smoke,
+}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--build', default=os.path.join(HOME, 'build-windows' if os.name == 'nt' else 'build-linux'))
+    parser.add_argument('--package', default=os.path.join(PROJECT, 'packages', NAME))
+    parser.add_argument('--no-export', action='store_true')
+    parser.add_argument('--only', choices=list(PARTS), action='append')
+    parser.add_argument('--pictures', metavar='DIR', help='a picture of the end of each part, there')
+    parser.add_argument('--jobs', type=int, default=5, help='how many games to play at once')
+    args = parser.parse_args(argv)
+    started, results = time.time(), []
+
+    def tell(name, ok, evidence):
+        results.append((name, ok))
+        print('%s %s: %s' % ('PASS' if ok else 'FAIL', name, evidence), flush=True)
+    if not args.no_export:
+        tell('export', *export(args.build, args.package))
+        if not results[0][1]:
+            return 1
+    with ThreadPoolExecutor(args.jobs) as pool:
+        for run in as_completed([pool.submit(PARTS[p], args) for p in args.only or PARTS]):
+            for told in run.result():
+                tell(*told)
+    failed = [r[0] for r in results if not r[1]]
+    print('%d of %d passed in %.0f s%s' % (len(results) - len(failed), len(results), time.time() - started,
+                                           '; failed: ' + ', '.join(failed) if failed else ''))
+    return 1 if failed else 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

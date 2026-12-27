@@ -1,0 +1,264 @@
+{
+    "entities": [
+        {
+            "childIndices": [
+                1,
+                2,
+                3
+            ],
+            "components": {
+                "PrefabLinkComponent": {
+                    "id": "854768db-ea50-4355-a8ee-fac751449720"
+                },
+                "TagComponent": {
+                    "tag": "Round"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "name": "Round"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.09600000083446503,
+                        0.09600000083446503,
+                        0.47999998927116394
+                    ],
+                    "min": [
+                        -0.09600000083446503,
+                        -0.09600000083446503,
+                        -0.47999998927116394
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "a9f6550b-6211-4d87-af86-b9dd672bd460",
+                        "path": "assets/materials/round_mine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere b4bcb502",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "ea4e1ad9-2b67-490f-be60-6b56539f0d3b"
+                },
+                "TagComponent": {
+                    "tag": "Round Core"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.09600000083446503,
+                        0.09600000083446503,
+                        0.47999998927116394
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Round Core"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "PrefabLinkComponent": {
+                    "id": "33a28a31-d3a6-4278-a68f-9ca5d9c683bc"
+                },
+                "SpriteComponent": {
+                    "billboard": "camera",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        1.5,
+                        1.5
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/glow.png",
+                        "params": {
+                            "data": {
+                                "asset": "3bf3a34c-703b-4be0-b567-a7db10472990",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/glow.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        1.5,
+                        0.800000011920929,
+                        0.23999999463558197,
+                        0.75
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Round Glow"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Round Glow"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        9.999999747378752e-05,
+                        9.999999747378752e-05,
+                        9.999999747378752e-05
+                    ],
+                    "min": [
+                        -9.999999747378752e-05,
+                        -9.999999747378752e-05,
+                        -9.999999747378752e-05
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "a03210d6-3901-4aa9-a097-4f5d377e5a80",
+                        "path": "assets/materials/beam.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere 70192685",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "e8eb61f7-3c90-4854-a9e6-7b40c8164502"
+                },
+                "TagComponent": {
+                    "tag": "Round Beam"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        9.999999747378752e-05,
+                        9.999999747378752e-05,
+                        9.999999747378752e-05
+                    ],
+                    "translation": [
+                        0.0,
+                        3.5,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Round Beam"
+        }
+    ],
+    "format": "ORBITUS_SUBTREE_JSON",
+    "rootIndex": 0,
+    "version": "15.0"
+}

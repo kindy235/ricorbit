@@ -1,0 +1,92 @@
+{
+    "format": "ORBITUS_MATERIAL",
+    "maps": {
+        "albedo": {
+            "name": "assets/textures/dust_albedo.png",
+            "params": {
+                "data": {
+                    "asset": "5a538637-87e3-4ddd-bd71-af0749f18803",
+                    "config": {
+                        "addressMode": "REPEAT",
+                        "format": "BC7_SRGB_BLOCK",
+                        "generateMipmaps": true,
+                        "magFilter": "LINEAR",
+                        "minFilter": "LINEAR"
+                    },
+                    "path": "assets/textures/dust_albedo.png"
+                },
+                "type": "file"
+            }
+        },
+        "normal": {
+            "name": "assets/textures/dust_normal.png",
+            "params": {
+                "data": {
+                    "asset": "f527b3e6-1be6-44de-9f1b-baf4949625be",
+                    "config": {
+                        "addressMode": "REPEAT",
+                        "format": "BC5_UNORM_BLOCK",
+                        "generateMipmaps": true,
+                        "magFilter": "LINEAR",
+                        "minFilter": "LINEAR"
+                    },
+                    "path": "assets/textures/dust_normal.png"
+                },
+                "type": "file"
+            }
+        }
+    },
+    "properties": {
+        "albedo": [
+            0.5199999809265137,
+            0.5,
+            0.47999998927116394,
+            1.0
+        ],
+        "albedoTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "alphaCutoff": 0.5,
+        "alphaMode": "ALPHA_OPAQUE",
+        "aoTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "emissiveColor": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "emissiveTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "metallicRoughnessAoEmission": [
+            0.0,
+            0.9200000166893005,
+            1.0,
+            0.0
+        ],
+        "metallicRoughnessTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "normalScale": 0.3499999940395355,
+        "normalTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ]
+    },
+    "version": 3
+}

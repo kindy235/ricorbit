@@ -1,0 +1,10 @@
+# The editor cooks the project's content here; it is made again from assets/.
+cooked/
+
+# Exported games, and what a playthrough writes.
+packages/
+logs/
+__pycache__/
+
+# What the engine gives a script, for VS Code; the editor writes it on opening.
+assets/as.predefined

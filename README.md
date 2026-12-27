@@ -1,0 +1,65 @@
+# What Goes Around
+
+A first-person shooter on a moon so small that your bullets orbit it. Fire
+straight ahead, and six seconds later the shot arrives behind you.
+
+You have twelve rounds and there are no others. A miss is still out there, going
+round, or lies where it fell under a beam of light. Made in the
+[Orbitus](https://github.com/kindy235/orbitus) editor, with its rules in
+AngelScript and no C++ of its own.
+
+[docs/DESIGN.md](docs/DESIGN.md) is the design, and what exists so far: the
+first playable version, waves of two kinds of machine on one moon.
+
+## Playing
+
+| Input | What it does |
+|---|---|
+| W A S D | Walk, at any time all the way round |
+| Mouse | Look |
+| Left button | Fire |
+| Right button, or E | Catch a round that is about to hit you, facing it: it is yours |
+| Space | Jump. A round in orbit passes under |
+| Ctrl, or C | Crouch. A round in orbit passes over |
+| R | Begin again |
+| Escape | Leave |
+
+A gamepad works too: sticks, right trigger to fire, left trigger to catch, A to
+jump, B to crouch.
+
+- An arrowhead round the crosshair is a round about to arrive: at the top it
+  comes from ahead, at the bottom from behind. Gold is yours, red is theirs.
+- Walk over a round on the ground to have it back.
+- Machines whine before they fire. Their rounds go round too, and hit anyone.
+- A walker's shield stops what comes at its face. Turn your back on it, and fire.
+
+## Building
+
+It needs an Orbitus source tree built in Release, next to this folder or named
+by `ORBITUS_HOME`, and Python 3 with nothing installed.
+
+```bash
+python tools/play.py                                # export the game, then test and play it by itself, ~1 min
+packages/WhatGoesAround/WhatGoesAround.exe          # what that left: a folder that runs on its own
+```
+
+To change it, open `what-goes-around.orbproj` in the editor. A script saved
+while the game is playing there starts its module again with empty globals, so
+stop and press Play after an edit.
+
+| Tool | What it does |
+|---|---|
+| [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, losing, and a bot that has to see the second wave gone |
+| [tools/check_layers.py](tools/check_layers.py) | Fails when the rules name something of the screen, the speakers or the keys |
+| [tools/make_assets.py](tools/make_assets.py) | Writes the models, textures, sky and sounds again, byte for byte |
+| [tools/make_scene.py](tools/make_scene.py) | Builds the materials, prefabs and the moon again, through a running editor's automation API |
+
+`make_scene.py` replaces the scene, so an edit made to it by hand in the editor
+is lost if the script is run again.
+
+## Licences
+
+The interface's font is Inter, under the SIL Open Font License
+([assets/fonts/OFL.txt](assets/fonts/OFL.txt)). The models, textures, sky and
+sounds are made by `tools/make_assets.py`. No licence has been chosen for the
+game itself yet.

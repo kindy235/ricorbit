@@ -1,0 +1,490 @@
+{
+    "entities": [
+        {
+            "childIndices": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "components": {
+                "PrefabLinkComponent": {
+                    "id": "65cba9b2-bd93-4e5c-b5a1-6c238e80ca43"
+                },
+                "TagComponent": {
+                    "tag": "Machine"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "name": "Machine"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.6027370095252991,
+                        0.0,
+                        0.6700000166893005
+                    ],
+                    "min": [
+                        -0.6027370095252991,
+                        -1.7999999523162842,
+                        -0.4804173707962036
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "3efda99e-84be-4f80-8dc9-64643eb09d8c",
+                        "path": "assets/materials/machine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/machine.glb",
+                        "params": {
+                            "data": {
+                                "asset": "8232c78b-a434-4973-8252-d15c4b7dc88b",
+                                "path": "assets/models/machine.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "fdce4a3f-4978-4efe-9c09-1558388ac849"
+                },
+                "TagComponent": {
+                    "tag": "Machine Look"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Look"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.17000000178813934,
+                        -1.25,
+                        -0.1900000125169754
+                    ],
+                    "min": [
+                        -0.17000000178813934,
+                        -1.5899999141693115,
+                        -0.5300000309944153
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "6b1a7727-36e0-473d-84cf-039974921c6c",
+                        "path": "assets/materials/eye.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere c32f099b",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "12465a1f-65fe-41e9-aafb-036999737c61"
+                },
+                "TagComponent": {
+                    "tag": "Machine Lens"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.17000000178813934,
+                        0.17000000178813934,
+                        0.17000000178813934
+                    ],
+                    "translation": [
+                        0.0,
+                        -1.4199999570846558,
+                        -0.36000001430511475
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Lens"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "PrefabLinkComponent": {
+                    "id": "12cf0c1b-32f4-4ba8-b1bf-37820b6c642e"
+                },
+                "SpriteComponent": {
+                    "billboard": "camera",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        0.8999999761581421,
+                        0.8999999761581421
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/glow.png",
+                        "params": {
+                            "data": {
+                                "asset": "3bf3a34c-703b-4be0-b567-a7db10472990",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/glow.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        1.600000023841858,
+                        0.3499999940395355,
+                        0.11999999731779099,
+                        0.75
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Machine Eye"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        -1.4199999570846558,
+                        -0.5600000023841858
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Eye"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.6957545876502991,
+                        -0.2800000011920929,
+                        -0.4202282130718231
+                    ],
+                    "min": [
+                        -0.6957545876502991,
+                        -2.0199999809265137,
+                        -0.8100000023841858
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "a60c69c8-e2de-4d53-ba8e-cc0d075ee5a6",
+                        "path": "assets/materials/shield.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/shield.glb",
+                        "params": {
+                            "data": {
+                                "asset": "d2b4974f-0391-46f7-b3bf-7b2697db4f4d",
+                                "path": "assets/models/shield.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "cbf1672f-485b-4e31-8dfe-39a6a7588911"
+                },
+                "TagComponent": {
+                    "tag": "Walker Shield"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Walker Shield"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.1599999964237213,
+                        -1.1399999856948853,
+                        0.6000000238418579
+                    ],
+                    "min": [
+                        -0.1599999964237213,
+                        -1.459999918937683,
+                        0.2800000011920929
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "e9b1c935-efbf-48b1-aaee-9e4abe84f025",
+                        "path": "assets/materials/core.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere 31e51fee",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "c9e1fbba-dd96-4bb6-9337-bf92b3f0b233"
+                },
+                "TagComponent": {
+                    "tag": "Walker Core"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.1599999964237213,
+                        0.1599999964237213,
+                        0.1599999964237213
+                    ],
+                    "translation": [
+                        0.0,
+                        -1.2999999523162842,
+                        0.4399999976158142
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Walker Core"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "PrefabLinkComponent": {
+                    "id": "0f805ce2-7e1e-46f1-ac2b-e7416e2c38bc"
+                },
+                "SpriteComponent": {
+                    "billboard": "camera",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        1.600000023841858,
+                        1.600000023841858
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/glow.png",
+                        "params": {
+                            "data": {
+                                "asset": "3bf3a34c-703b-4be0-b567-a7db10472990",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/glow.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        0.15000000596046448,
+                        0.699999988079071,
+                        1.399999976158142,
+                        0.699999988079071
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Walker Glow"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        -1.2999999523162842,
+                        0.6200000047683716
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Walker Glow"
+        }
+    ],
+    "format": "ORBITUS_SUBTREE_JSON",
+    "rootIndex": 0,
+    "version": "15.0"
+}

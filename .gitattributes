@@ -1,0 +1,8 @@
+# The same bytes on every machine. Git takes a Radiance sky for text, since it
+# opens with a line of it, and would rewrite its pixels on checkout.
+* text=auto eol=lf
+*.hdr binary
+*.glb binary
+*.png binary
+*.wav binary
+*.ttf binary

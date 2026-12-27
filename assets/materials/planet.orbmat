@@ -1,0 +1,75 @@
+{
+    "format": "ORBITUS_MATERIAL",
+    "maps": {
+        "albedo": {
+            "name": "assets/textures/planet_albedo.png",
+            "params": {
+                "data": {
+                    "asset": "3f3b3fda-d14e-47d1-8c73-ad0f48a18c83",
+                    "config": {
+                        "addressMode": "REPEAT",
+                        "format": "BC7_SRGB_BLOCK",
+                        "generateMipmaps": true,
+                        "magFilter": "LINEAR",
+                        "minFilter": "LINEAR"
+                    },
+                    "path": "assets/textures/planet_albedo.png"
+                },
+                "type": "file"
+            }
+        }
+    },
+    "properties": {
+        "albedo": [
+            0.8999999761581421,
+            0.8999999761581421,
+            0.8999999761581421,
+            1.0
+        ],
+        "albedoTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "alphaCutoff": 0.5,
+        "alphaMode": "ALPHA_OPAQUE",
+        "aoTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "emissiveColor": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "emissiveTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "metallicRoughnessAoEmission": [
+            0.0,
+            1.0,
+            1.0,
+            0.0
+        ],
+        "metallicRoughnessTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ],
+        "normalScale": 1.0,
+        "normalTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+        ]
+    },
+    "version": 3
+}

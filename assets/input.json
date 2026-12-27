@@ -1,0 +1,36 @@
+{
+    "format": "ORBITUS_INPUT",
+    "version": 1,
+    "contexts": [
+        {
+            "name": "play",
+            "actions": [
+                {
+                    "name": "move",
+                    "kind": "vector",
+                    "bindings": [
+                        { "input": "W", "to": "up" },
+                        { "input": "S", "to": "down" },
+                        { "input": "A", "to": "left" },
+                        { "input": "D", "to": "right" },
+                        { "input": "GamepadLeftStick" }
+                    ]
+                },
+                {
+                    "name": "look",
+                    "kind": "vector",
+                    "delta": true,
+                    "bindings": [
+                        { "input": "MouseMove" },
+                        { "input": "GamepadRightStick", "scale": 1300, "curve": 2 }
+                    ]
+                },
+                { "name": "jump", "bindings": [{ "input": "Space" }, { "input": "GamepadSouth" }] },
+                { "name": "crouch", "bindings": [{ "input": "Ctrl" }, { "input": "C" }, { "input": "GamepadEast" }] },
+                { "name": "fire", "bindings": [{ "input": "MouseLeft" }, { "input": "GamepadRightTrigger" }] },
+                { "name": "catch", "bindings": [{ "input": "MouseRight" }, { "input": "E" }, { "input": "GamepadLeftTrigger" }] },
+                { "name": "again", "bindings": [{ "input": "R", "byLabel": true }, { "input": "GamepadBack" }] }
+            ]
+        }
+    ]
+}
