@@ -37,8 +37,9 @@ class Game : Behaviour
         Command c;
         person.decide(c);
         c.fire = c.fire && !begins;     // the press that begins a run is not its first shot
-        match.step(c, math::min(dt, 0.1f));
-        view.show(match, dt);
+        float slow = view.slowed(math::min(dt, 0.1f));
+        match.step(c, slow);
+        view.show(match, dt, slow);
         match.events.clear();
     }
 

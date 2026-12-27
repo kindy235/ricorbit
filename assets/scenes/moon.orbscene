@@ -60,14 +60,14 @@
                     ]
                 }
             },
-            "id": 129,
+            "id": 143,
             "name": "Game"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "TagComponent": {
                     "tag": "Wave Text"
@@ -142,14 +142,14 @@
                     ]
                 }
             },
-            "id": 128,
+            "id": 142,
             "name": "Wave Text"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -232,14 +232,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 127,
+            "id": 141,
             "name": "Chamber 12"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -322,14 +322,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 126,
+            "id": 140,
             "name": "Chamber 11"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -412,14 +412,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 125,
+            "id": 139,
             "name": "Chamber 10"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -502,14 +502,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 124,
+            "id": 138,
             "name": "Chamber 9"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -592,14 +592,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 123,
+            "id": 137,
             "name": "Chamber 8"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -682,14 +682,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 122,
+            "id": 136,
             "name": "Chamber 7"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -772,14 +772,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 121,
+            "id": 135,
             "name": "Chamber 6"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -862,14 +862,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 120,
+            "id": 134,
             "name": "Chamber 5"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -952,14 +952,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 119,
+            "id": 133,
             "name": "Chamber 4"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1042,14 +1042,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 118,
+            "id": 132,
             "name": "Chamber 3"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1132,14 +1132,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 117,
+            "id": 131,
             "name": "Chamber 2"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1222,14 +1222,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 116,
+            "id": 130,
             "name": "Chamber 1"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1312,14 +1312,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 115,
+            "id": 129,
             "name": "Heart 3"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1402,14 +1402,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 114,
+            "id": 128,
             "name": "Heart 2"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 112
+                    "parent": 126
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1492,29 +1492,29 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 113,
+            "id": 127,
             "name": "Heart 1"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [
-                        113,
-                        114,
-                        115,
-                        116,
-                        117,
-                        118,
-                        119,
-                        120,
-                        121,
-                        122,
-                        123,
-                        124,
-                        125,
-                        126,
                         127,
-                        128
+                        128,
+                        129,
+                        130,
+                        131,
+                        132,
+                        133,
+                        134,
+                        135,
+                        136,
+                        137,
+                        138,
+                        139,
+                        140,
+                        141,
+                        142
                     ],
                     "parent": 4294967295
                 },
@@ -1540,14 +1540,14 @@
                     ]
                 }
             },
-            "id": 112,
+            "id": 126,
             "name": "Screen"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 0
+                    "parent": 115
                 },
                 "TagComponent": {
                     "tag": "Message"
@@ -1622,14 +1622,14 @@
                     ]
                 }
             },
-            "id": 111,
+            "id": 125,
             "name": "Message"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 0
+                    "parent": 115
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -1712,14 +1712,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 110,
+            "id": 124,
             "name": "Mark"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 0
+                    "parent": 115
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -1802,14 +1802,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 109,
+            "id": 123,
             "name": "Mark"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 0
+                    "parent": 115
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -1892,14 +1892,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 108,
+            "id": 122,
             "name": "Mark"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 0
+                    "parent": 115
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -1982,14 +1982,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 107,
+            "id": 121,
             "name": "Mark"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 0
+                    "parent": 115
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2072,14 +2072,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 106,
+            "id": 120,
             "name": "Mark"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 0
+                    "parent": 115
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2162,14 +2162,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 105,
+            "id": 119,
             "name": "Mark"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 0
+                    "parent": 115
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2235,14 +2235,104 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 104,
+            "id": 118,
             "name": "Hurt"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 0
+                    "parent": 115
+                },
+                "SpriteComponent": {
+                    "billboard": "none",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        0.05999999865889549,
+                        0.05999999865889549
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/hit.png",
+                        "params": {
+                            "data": {
+                                "asset": "5b5029f3-1c5a-4d44-9454-449e846a6264",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/hit.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Hit"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "id": 117,
+            "name": "Hit"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 115
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2325,8 +2415,50 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 103,
+            "id": 116,
             "name": "Crosshair"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [
+                        116,
+                        117,
+                        118,
+                        119,
+                        120,
+                        121,
+                        122,
+                        123,
+                        124,
+                        125
+                    ],
+                    "parent": 0
+                },
+                "TagComponent": {
+                    "tag": "Glass"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 115,
+            "name": "Glass"
         },
         {
             "components": {
@@ -2367,8 +2499,76 @@
                     ]
                 }
             },
-            "id": 102,
+            "id": 114,
             "name": "Lantern"
+        },
+        {
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.3085000216960907,
+                        -51.37529373168945,
+                        0.5766241550445557
+                    ],
+                    "min": [
+                        0.2915000021457672,
+                        -51.39463424682617,
+                        0.5572904348373413
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "a9f6550b-6211-4d87-af86-b9dd672bd460",
+                        "path": "assets/materials/round_mine.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere 4c06581a",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 100
+                },
+                "TagComponent": {
+                    "tag": "Loaded 12"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.008500000461935997,
+                        0.008500000461935997,
+                        0.008500000461935997
+                    ],
+                    "translation": [
+                        -1.2736326538966807e-17,
+                        0.052000001072883606,
+                        0.019999999552965164
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "id": 113,
+            "name": "Loaded 12"
         },
         {
             "components": {
@@ -2393,7 +2593,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere e8091883",
+                        "name": "Sphere f9154c63",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2405,10 +2605,10 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 89
+                    "parent": 100
                 },
                 "TagComponent": {
-                    "tag": "Loaded 12"
+                    "tag": "Loaded 11"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -2435,8 +2635,8 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 101,
-            "name": "Loaded 12"
+            "id": 112,
+            "name": "Loaded 11"
         },
         {
             "components": {
@@ -2461,7 +2661,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere f2fad366",
+                        "name": "Sphere db613201",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2473,10 +2673,10 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 89
+                    "parent": 100
                 },
                 "TagComponent": {
-                    "tag": "Loaded 11"
+                    "tag": "Loaded 10"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -2503,8 +2703,8 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 100,
-            "name": "Loaded 11"
+            "id": 111,
+            "name": "Loaded 10"
         },
         {
             "components": {
@@ -2529,7 +2729,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere e46f6a5f",
+                        "name": "Sphere 078ab00d",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2541,10 +2741,10 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 89
+                    "parent": 100
                 },
                 "TagComponent": {
-                    "tag": "Loaded 10"
+                    "tag": "Loaded 9"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -2571,8 +2771,8 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 99,
-            "name": "Loaded 10"
+            "id": 110,
+            "name": "Loaded 9"
         },
         {
             "components": {
@@ -2597,7 +2797,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 10f5edc6",
+                        "name": "Sphere edb1ba57",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2609,10 +2809,10 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 89
+                    "parent": 100
                 },
                 "TagComponent": {
-                    "tag": "Loaded 9"
+                    "tag": "Loaded 8"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -2639,8 +2839,8 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 98,
-            "name": "Loaded 9"
+            "id": 109,
+            "name": "Loaded 8"
         },
         {
             "components": {
@@ -2665,7 +2865,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 42133a95",
+                        "name": "Sphere 2d8e7165",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2677,10 +2877,10 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 89
+                    "parent": 100
                 },
                 "TagComponent": {
-                    "tag": "Loaded 8"
+                    "tag": "Loaded 7"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -2707,8 +2907,8 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 97,
-            "name": "Loaded 8"
+            "id": 108,
+            "name": "Loaded 7"
         },
         {
             "components": {
@@ -2733,7 +2933,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 1b268529",
+                        "name": "Sphere d322f500",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2745,10 +2945,10 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 89
+                    "parent": 100
                 },
                 "TagComponent": {
-                    "tag": "Loaded 7"
+                    "tag": "Loaded 6"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -2775,8 +2975,8 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 96,
-            "name": "Loaded 7"
+            "id": 107,
+            "name": "Loaded 6"
         },
         {
             "components": {
@@ -2801,7 +3001,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere d5f5e349",
+                        "name": "Sphere 32282073",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2813,10 +3013,10 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 89
+                    "parent": 100
                 },
                 "TagComponent": {
-                    "tag": "Loaded 6"
+                    "tag": "Loaded 5"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -2843,8 +3043,8 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 95,
-            "name": "Loaded 6"
+            "id": 106,
+            "name": "Loaded 5"
         },
         {
             "components": {
@@ -2869,7 +3069,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere b73aec2c",
+                        "name": "Sphere 86c45051",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2881,10 +3081,10 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 89
+                    "parent": 100
                 },
                 "TagComponent": {
-                    "tag": "Loaded 5"
+                    "tag": "Loaded 4"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -2911,8 +3111,8 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 94,
-            "name": "Loaded 5"
+            "id": 105,
+            "name": "Loaded 4"
         },
         {
             "components": {
@@ -2937,7 +3137,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 692cea49",
+                        "name": "Sphere 35590066",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2949,10 +3149,10 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 89
+                    "parent": 100
                 },
                 "TagComponent": {
-                    "tag": "Loaded 4"
+                    "tag": "Loaded 3"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -2979,8 +3179,8 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 93,
-            "name": "Loaded 4"
+            "id": 104,
+            "name": "Loaded 3"
         },
         {
             "components": {
@@ -3005,7 +3205,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 6f7e2d25",
+                        "name": "Sphere f3552ac3",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3017,10 +3217,10 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 89
+                    "parent": 100
                 },
                 "TagComponent": {
-                    "tag": "Loaded 3"
+                    "tag": "Loaded 2"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -3047,8 +3247,8 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 92,
-            "name": "Loaded 3"
+            "id": 103,
+            "name": "Loaded 2"
         },
         {
             "components": {
@@ -3073,7 +3273,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere c3f49971",
+                        "name": "Sphere 073b14b2",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3085,10 +3285,10 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 89
+                    "parent": 100
                 },
                 "TagComponent": {
-                    "tag": "Loaded 2"
+                    "tag": "Loaded 1"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -3115,48 +3315,70 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 91,
-            "name": "Loaded 2"
+            "id": 102,
+            "name": "Loaded 1"
         },
         {
             "components": {
-                "BoundingBoxComponent": {
-                    "autoCompute": true,
-                    "max": [
-                        0.3085000216960907,
-                        -51.37529373168945,
-                        0.5766241550445557
-                    ],
-                    "min": [
-                        0.2915000021457672,
-                        -51.39463424682617,
-                        0.5572904348373413
-                    ]
-                },
-                "MaterialComponent": {
-                    "file": {
-                        "asset": "a9f6550b-6211-4d87-af86-b9dd672bd460",
-                        "path": "assets/materials/round_mine.orbmat"
-                    }
-                },
-                "ModelComponent": {
-                    "options": {
-                        "name": "Sphere 0cf48170",
-                        "params": {
-                            "data": {
-                                "radius": 1.0,
-                                "segments": 32
-                            },
-                            "type": "sphere"
-                        }
-                    }
-                },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 89
+                    "parent": 99
+                },
+                "SpriteComponent": {
+                    "billboard": "none",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/flash.png",
+                        "params": {
+                            "data": {
+                                "asset": "d4b1cc26-2988-4e20-a1e1-fdb4278cccee",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/flash.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        5.0,
+                        3.0,
+                        1.2999999523162842,
+                        1.0
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
                 },
                 "TagComponent": {
-                    "tag": "Loaded 1"
+                    "tag": "Muzzle Flame"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -3166,14 +3388,14 @@
                         1.0
                     ],
                     "scale": [
-                        0.008500000461935997,
-                        0.008500000461935997,
-                        0.008500000461935997
+                        1.0,
+                        1.0,
+                        1.0
                     ],
                     "translation": [
                         0.0,
-                        0.052000001072883606,
-                        0.019999999552965164
+                        0.0,
+                        -0.41999998688697815
                     ]
                 },
                 "VisibilityComponent": {
@@ -3183,22 +3405,103 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 90,
-            "name": "Loaded 1"
+            "id": 101,
+            "name": "Muzzle Flame"
         },
         {
             "components": {
                 "BoundingBoxComponent": {
                     "autoCompute": true,
                     "max": [
-                        0.3880000114440918,
-                        -51.204978942871094,
-                        0.8491998314857483
+                        0.3850708305835724,
+                        -51.24021530151367,
+                        0.6331771016120911
                     ],
                     "min": [
-                        0.2120000123977661,
-                        -51.47100067138672,
-                        0.2099512219429016
+                        0.21492919325828552,
+                        -51.41767120361328,
+                        0.5466241836547852
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "e76d0172-d491-462e-b18d-e85fe17f19ed",
+                        "path": "assets/materials/gun.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/drum.glb",
+                        "params": {
+                            "data": {
+                                "asset": "375a7d28-cd5c-40ec-aa6c-f4968b82d8a1",
+                                "path": "assets/models/drum.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "NodeComponent": {
+                    "children": [
+                        102,
+                        103,
+                        104,
+                        105,
+                        106,
+                        107,
+                        108,
+                        109,
+                        110,
+                        111,
+                        112,
+                        113
+                    ],
+                    "parent": 99
+                },
+                "TagComponent": {
+                    "tag": "Drum"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "id": 100,
+            "name": "Drum"
+        },
+        {
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.3240208923816681,
+                        -51.24976348876953,
+                        0.9391509890556335
+                    ],
+                    "min": [
+                        0.2759791314601898,
+                        -51.38764953613281,
+                        0.37712356448173523
                     ]
                 },
                 "MaterialComponent": {
@@ -3221,16 +3524,6 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        90,
-                        91,
-                        92,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
                         100,
                         101
                     ],
@@ -3264,8 +3557,320 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 89,
+            "id": 99,
             "name": "Gun"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "PointLightComponent": {
+                    "castShadows": false,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "iconSize": 0.0,
+                    "lightIntensity": 0.0,
+                    "radius": 20.0
+                },
+                "TagComponent": {
+                    "tag": "Round Light"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 98,
+            "name": "Round Light"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "PointLightComponent": {
+                    "castShadows": false,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "iconSize": 0.0,
+                    "lightIntensity": 0.0,
+                    "radius": 20.0
+                },
+                "TagComponent": {
+                    "tag": "Round Light"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 97,
+            "name": "Round Light"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "PointLightComponent": {
+                    "castShadows": false,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "iconSize": 0.0,
+                    "lightIntensity": 0.0,
+                    "radius": 20.0
+                },
+                "TagComponent": {
+                    "tag": "Round Light"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 96,
+            "name": "Round Light"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "PointLightComponent": {
+                    "castShadows": false,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "iconSize": 0.0,
+                    "lightIntensity": 0.0,
+                    "radius": 20.0
+                },
+                "TagComponent": {
+                    "tag": "Flash Light"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 95,
+            "name": "Flash Light"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "PointLightComponent": {
+                    "castShadows": false,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "iconSize": 0.0,
+                    "lightIntensity": 0.0,
+                    "radius": 20.0
+                },
+                "TagComponent": {
+                    "tag": "Flash Light"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 94,
+            "name": "Flash Light"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "PointLightComponent": {
+                    "castShadows": false,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "iconSize": 0.0,
+                    "lightIntensity": 0.0,
+                    "radius": 20.0
+                },
+                "TagComponent": {
+                    "tag": "Flash Light"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 93,
+            "name": "Flash Light"
+        },
+        {
+            "components": {
+                "AudioSourceComponent": {
+                    "attenuationModel": "INVERSE",
+                    "clip": {
+                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
+                        "filepath": "assets/audio/hum_behind.wav",
+                        "residency": "in_memory"
+                    },
+                    "coneDirection": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    "coneInnerAngle": 6.2831854820251465,
+                    "coneOuterAngle": 6.2831854820251465,
+                    "coneOuterGain": 1.0,
+                    "desiredState": "STOPPED",
+                    "dopplerFactor": 1.399999976158142,
+                    "group": "Music",
+                    "looping": true,
+                    "maxDistance": 110.0,
+                    "minDistance": 1.600000023841858,
+                    "pan": 0.0,
+                    "pitch": 1.0,
+                    "playOnStart": true,
+                    "rolloffFactor": 1.0,
+                    "spatial": true,
+                    "type": "SFX",
+                    "volume": 0.0
+                },
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "TagComponent": {
+                    "tag": "Hum Behind"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 92,
+            "name": "Hum Behind"
         },
         {
             "components": {
@@ -3288,15 +3893,15 @@
                     "dopplerFactor": 1.399999976158142,
                     "group": "Music",
                     "looping": true,
-                    "maxDistance": 45.0,
+                    "maxDistance": 110.0,
                     "minDistance": 1.600000023841858,
                     "pan": 0.0,
                     "pitch": 1.0,
                     "playOnStart": true,
-                    "rolloffFactor": 1.2000000476837158,
+                    "rolloffFactor": 1.0,
                     "spatial": true,
                     "type": "SFX",
-                    "volume": 0.75
+                    "volume": 0.0
                 },
                 "NodeComponent": {
                     "children": [],
@@ -3324,8 +3929,68 @@
                     ]
                 }
             },
-            "id": 88,
+            "id": 91,
             "name": "Hum"
+        },
+        {
+            "components": {
+                "AudioSourceComponent": {
+                    "attenuationModel": "INVERSE",
+                    "clip": {
+                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
+                        "filepath": "assets/audio/hum_behind.wav",
+                        "residency": "in_memory"
+                    },
+                    "coneDirection": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    "coneInnerAngle": 6.2831854820251465,
+                    "coneOuterAngle": 6.2831854820251465,
+                    "coneOuterGain": 1.0,
+                    "desiredState": "STOPPED",
+                    "dopplerFactor": 1.399999976158142,
+                    "group": "Music",
+                    "looping": true,
+                    "maxDistance": 110.0,
+                    "minDistance": 1.600000023841858,
+                    "pan": 0.0,
+                    "pitch": 1.0,
+                    "playOnStart": true,
+                    "rolloffFactor": 1.0,
+                    "spatial": true,
+                    "type": "SFX",
+                    "volume": 0.0
+                },
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "TagComponent": {
+                    "tag": "Hum Behind"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 90,
+            "name": "Hum Behind"
         },
         {
             "components": {
@@ -3348,15 +4013,135 @@
                     "dopplerFactor": 1.399999976158142,
                     "group": "Music",
                     "looping": true,
-                    "maxDistance": 45.0,
+                    "maxDistance": 110.0,
                     "minDistance": 1.600000023841858,
                     "pan": 0.0,
                     "pitch": 1.0,
                     "playOnStart": true,
-                    "rolloffFactor": 1.2000000476837158,
+                    "rolloffFactor": 1.0,
                     "spatial": true,
                     "type": "SFX",
-                    "volume": 0.75
+                    "volume": 0.0
+                },
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "TagComponent": {
+                    "tag": "Hum"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 89,
+            "name": "Hum"
+        },
+        {
+            "components": {
+                "AudioSourceComponent": {
+                    "attenuationModel": "INVERSE",
+                    "clip": {
+                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
+                        "filepath": "assets/audio/hum_behind.wav",
+                        "residency": "in_memory"
+                    },
+                    "coneDirection": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    "coneInnerAngle": 6.2831854820251465,
+                    "coneOuterAngle": 6.2831854820251465,
+                    "coneOuterGain": 1.0,
+                    "desiredState": "STOPPED",
+                    "dopplerFactor": 1.399999976158142,
+                    "group": "Music",
+                    "looping": true,
+                    "maxDistance": 110.0,
+                    "minDistance": 1.600000023841858,
+                    "pan": 0.0,
+                    "pitch": 1.0,
+                    "playOnStart": true,
+                    "rolloffFactor": 1.0,
+                    "spatial": true,
+                    "type": "SFX",
+                    "volume": 0.0
+                },
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "TagComponent": {
+                    "tag": "Hum Behind"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 88,
+            "name": "Hum Behind"
+        },
+        {
+            "components": {
+                "AudioSourceComponent": {
+                    "attenuationModel": "INVERSE",
+                    "clip": {
+                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
+                        "filepath": "assets/audio/hum.wav",
+                        "residency": "in_memory"
+                    },
+                    "coneDirection": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    "coneInnerAngle": 6.2831854820251465,
+                    "coneOuterAngle": 6.2831854820251465,
+                    "coneOuterGain": 1.0,
+                    "desiredState": "STOPPED",
+                    "dopplerFactor": 1.399999976158142,
+                    "group": "Music",
+                    "looping": true,
+                    "maxDistance": 110.0,
+                    "minDistance": 1.600000023841858,
+                    "pan": 0.0,
+                    "pitch": 1.0,
+                    "playOnStart": true,
+                    "rolloffFactor": 1.0,
+                    "spatial": true,
+                    "type": "SFX",
+                    "volume": 0.0
                 },
                 "NodeComponent": {
                     "children": [],
@@ -3392,8 +4177,8 @@
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
-                        "filepath": "assets/audio/hum.wav",
+                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
+                        "filepath": "assets/audio/hum_behind.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -3408,22 +4193,22 @@
                     "dopplerFactor": 1.399999976158142,
                     "group": "Music",
                     "looping": true,
-                    "maxDistance": 45.0,
+                    "maxDistance": 110.0,
                     "minDistance": 1.600000023841858,
                     "pan": 0.0,
                     "pitch": 1.0,
                     "playOnStart": true,
-                    "rolloffFactor": 1.2000000476837158,
+                    "rolloffFactor": 1.0,
                     "spatial": true,
                     "type": "SFX",
-                    "volume": 0.75
+                    "volume": 0.0
                 },
                 "NodeComponent": {
                     "children": [],
                     "parent": 45
                 },
                 "TagComponent": {
-                    "tag": "Hum"
+                    "tag": "Hum Behind"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -3445,7 +4230,7 @@
                 }
             },
             "id": 86,
-            "name": "Hum"
+            "name": "Hum Behind"
         },
         {
             "components": {
@@ -3468,15 +4253,15 @@
                     "dopplerFactor": 1.399999976158142,
                     "group": "Music",
                     "looping": true,
-                    "maxDistance": 45.0,
+                    "maxDistance": 110.0,
                     "minDistance": 1.600000023841858,
                     "pan": 0.0,
                     "pitch": 1.0,
                     "playOnStart": true,
-                    "rolloffFactor": 1.2000000476837158,
+                    "rolloffFactor": 1.0,
                     "spatial": true,
                     "type": "SFX",
-                    "volume": 0.75
+                    "volume": 0.0
                 },
                 "NodeComponent": {
                     "children": [],
@@ -3512,8 +4297,8 @@
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
-                        "filepath": "assets/audio/hum.wav",
+                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
+                        "filepath": "assets/audio/hum_behind.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -3528,22 +4313,22 @@
                     "dopplerFactor": 1.399999976158142,
                     "group": "Music",
                     "looping": true,
-                    "maxDistance": 45.0,
+                    "maxDistance": 110.0,
                     "minDistance": 1.600000023841858,
                     "pan": 0.0,
                     "pitch": 1.0,
                     "playOnStart": true,
-                    "rolloffFactor": 1.2000000476837158,
+                    "rolloffFactor": 1.0,
                     "spatial": true,
                     "type": "SFX",
-                    "volume": 0.75
+                    "volume": 0.0
                 },
                 "NodeComponent": {
                     "children": [],
                     "parent": 45
                 },
                 "TagComponent": {
-                    "tag": "Hum"
+                    "tag": "Hum Behind"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -3565,7 +4350,7 @@
                 }
             },
             "id": 84,
-            "name": "Hum"
+            "name": "Hum Behind"
         },
         {
             "components": {
@@ -3588,15 +4373,15 @@
                     "dopplerFactor": 1.399999976158142,
                     "group": "Music",
                     "looping": true,
-                    "maxDistance": 45.0,
+                    "maxDistance": 110.0,
                     "minDistance": 1.600000023841858,
                     "pan": 0.0,
                     "pitch": 1.0,
                     "playOnStart": true,
-                    "rolloffFactor": 1.2000000476837158,
+                    "rolloffFactor": 1.0,
                     "spatial": true,
                     "type": "SFX",
-                    "volume": 0.75
+                    "volume": 0.0
                 },
                 "NodeComponent": {
                     "children": [],
@@ -3632,8 +4417,8 @@
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
-                        "filepath": "assets/audio/hum.wav",
+                        "asset": "4e02b612-2273-4bd4-9aba-a1911bf5b05e",
+                        "filepath": "assets/audio/step.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -3645,25 +4430,25 @@
                     "coneOuterAngle": 6.2831854820251465,
                     "coneOuterGain": 1.0,
                     "desiredState": "STOPPED",
-                    "dopplerFactor": 1.399999976158142,
+                    "dopplerFactor": 0.0,
                     "group": "Music",
-                    "looping": true,
-                    "maxDistance": 45.0,
-                    "minDistance": 1.600000023841858,
+                    "looping": false,
+                    "maxDistance": 60.0,
+                    "minDistance": 3.0,
                     "pan": 0.0,
                     "pitch": 1.0,
-                    "playOnStart": true,
-                    "rolloffFactor": 1.2000000476837158,
-                    "spatial": true,
+                    "playOnStart": false,
+                    "rolloffFactor": 1.0,
+                    "spatial": false,
                     "type": "SFX",
-                    "volume": 0.75
+                    "volume": 0.30000001192092896
                 },
                 "NodeComponent": {
                     "children": [],
                     "parent": 45
                 },
                 "TagComponent": {
-                    "tag": "Hum"
+                    "tag": "Step Sound"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -3685,15 +4470,15 @@
                 }
             },
             "id": 82,
-            "name": "Hum"
+            "name": "Step Sound"
         },
         {
             "components": {
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
-                        "filepath": "assets/audio/hum.wav",
+                        "asset": "661944ff-7e1e-4c86-a6be-f1a1561871cc",
+                        "filepath": "assets/audio/fall.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -3705,25 +4490,25 @@
                     "coneOuterAngle": 6.2831854820251465,
                     "coneOuterGain": 1.0,
                     "desiredState": "STOPPED",
-                    "dopplerFactor": 1.399999976158142,
+                    "dopplerFactor": 0.0,
                     "group": "Music",
-                    "looping": true,
-                    "maxDistance": 45.0,
-                    "minDistance": 1.600000023841858,
+                    "looping": false,
+                    "maxDistance": 60.0,
+                    "minDistance": 2.0,
                     "pan": 0.0,
                     "pitch": 1.0,
-                    "playOnStart": true,
-                    "rolloffFactor": 1.2000000476837158,
+                    "playOnStart": false,
+                    "rolloffFactor": 1.0,
                     "spatial": true,
                     "type": "SFX",
-                    "volume": 0.75
+                    "volume": 0.800000011920929
                 },
                 "NodeComponent": {
                     "children": [],
                     "parent": 45
                 },
                 "TagComponent": {
-                    "tag": "Hum"
+                    "tag": "Fall Sound"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -3745,7 +4530,67 @@
                 }
             },
             "id": 81,
-            "name": "Hum"
+            "name": "Fall Sound"
+        },
+        {
+            "components": {
+                "AudioSourceComponent": {
+                    "attenuationModel": "INVERSE",
+                    "clip": {
+                        "asset": "661944ff-7e1e-4c86-a6be-f1a1561871cc",
+                        "filepath": "assets/audio/fall.wav",
+                        "residency": "in_memory"
+                    },
+                    "coneDirection": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    "coneInnerAngle": 6.2831854820251465,
+                    "coneOuterAngle": 6.2831854820251465,
+                    "coneOuterGain": 1.0,
+                    "desiredState": "STOPPED",
+                    "dopplerFactor": 0.0,
+                    "group": "Music",
+                    "looping": false,
+                    "maxDistance": 60.0,
+                    "minDistance": 2.0,
+                    "pan": 0.0,
+                    "pitch": 1.0,
+                    "playOnStart": false,
+                    "rolloffFactor": 1.0,
+                    "spatial": true,
+                    "type": "SFX",
+                    "volume": 0.800000011920929
+                },
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "TagComponent": {
+                    "tag": "Fall Sound"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 80,
+            "name": "Fall Sound"
         },
         {
             "components": {
@@ -3804,7 +4649,7 @@
                     ]
                 }
             },
-            "id": 80,
+            "id": 79,
             "name": "Lost Sound"
         },
         {
@@ -3864,7 +4709,7 @@
                     ]
                 }
             },
-            "id": 79,
+            "id": 78,
             "name": "Still Sound"
         },
         {
@@ -3924,68 +4769,8 @@
                     ]
                 }
             },
-            "id": 78,
-            "name": "Wave Sound"
-        },
-        {
-            "components": {
-                "AudioSourceComponent": {
-                    "attenuationModel": "INVERSE",
-                    "clip": {
-                        "asset": "fac54b48-8861-4050-94ad-0a8e8e6f4518",
-                        "filepath": "assets/audio/charging.wav",
-                        "residency": "in_memory"
-                    },
-                    "coneDirection": [
-                        0.0,
-                        0.0,
-                        -1.0
-                    ],
-                    "coneInnerAngle": 6.2831854820251465,
-                    "coneOuterAngle": 6.2831854820251465,
-                    "coneOuterGain": 1.0,
-                    "desiredState": "STOPPED",
-                    "dopplerFactor": 0.0,
-                    "group": "Music",
-                    "looping": false,
-                    "maxDistance": 60.0,
-                    "minDistance": 3.0,
-                    "pan": 0.0,
-                    "pitch": 1.0,
-                    "playOnStart": false,
-                    "rolloffFactor": 1.0,
-                    "spatial": true,
-                    "type": "SFX",
-                    "volume": 0.550000011920929
-                },
-                "NodeComponent": {
-                    "children": [],
-                    "parent": 45
-                },
-                "TagComponent": {
-                    "tag": "Charging Sound"
-                },
-                "TransformComponent": {
-                    "rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "scale": [
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "translation": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ]
-                }
-            },
             "id": 77,
-            "name": "Charging Sound"
+            "name": "Wave Sound"
         },
         {
             "components": {
@@ -4052,8 +4837,8 @@
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "5c44961c-9a74-4171-8434-f729647f67bd",
-                        "filepath": "assets/audio/broke.wav",
+                        "asset": "fac54b48-8861-4050-94ad-0a8e8e6f4518",
+                        "filepath": "assets/audio/charging.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -4069,21 +4854,21 @@
                     "group": "Music",
                     "looping": false,
                     "maxDistance": 60.0,
-                    "minDistance": 6.0,
+                    "minDistance": 3.0,
                     "pan": 0.0,
                     "pitch": 1.0,
                     "playOnStart": false,
                     "rolloffFactor": 1.0,
                     "spatial": true,
                     "type": "SFX",
-                    "volume": 1.0
+                    "volume": 0.550000011920929
                 },
                 "NodeComponent": {
                     "children": [],
                     "parent": 45
                 },
                 "TagComponent": {
-                    "tag": "Broke Sound"
+                    "tag": "Charging Sound"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -4105,7 +4890,7 @@
                 }
             },
             "id": 75,
-            "name": "Broke Sound"
+            "name": "Charging Sound"
         },
         {
             "components": {
@@ -4172,6 +4957,66 @@
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
+                        "asset": "5c44961c-9a74-4171-8434-f729647f67bd",
+                        "filepath": "assets/audio/broke.wav",
+                        "residency": "in_memory"
+                    },
+                    "coneDirection": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    "coneInnerAngle": 6.2831854820251465,
+                    "coneOuterAngle": 6.2831854820251465,
+                    "coneOuterGain": 1.0,
+                    "desiredState": "STOPPED",
+                    "dopplerFactor": 0.0,
+                    "group": "Music",
+                    "looping": false,
+                    "maxDistance": 60.0,
+                    "minDistance": 6.0,
+                    "pan": 0.0,
+                    "pitch": 1.0,
+                    "playOnStart": false,
+                    "rolloffFactor": 1.0,
+                    "spatial": true,
+                    "type": "SFX",
+                    "volume": 1.0
+                },
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 45
+                },
+                "TagComponent": {
+                    "tag": "Broke Sound"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 73,
+            "name": "Broke Sound"
+        },
+        {
+            "components": {
+                "AudioSourceComponent": {
+                    "attenuationModel": "INVERSE",
+                    "clip": {
                         "asset": "cb03e743-1f04-4cf6-aa45-509cc0632c91",
                         "filepath": "assets/audio/struck.wav",
                         "residency": "in_memory"
@@ -4224,7 +5069,7 @@
                     ]
                 }
             },
-            "id": 73,
+            "id": 72,
             "name": "Struck Sound"
         },
         {
@@ -4284,68 +5129,8 @@
                     ]
                 }
             },
-            "id": 72,
-            "name": "Empty Sound"
-        },
-        {
-            "components": {
-                "AudioSourceComponent": {
-                    "attenuationModel": "INVERSE",
-                    "clip": {
-                        "asset": "e36b1fde-2915-4076-9d28-04bdcbc8aed0",
-                        "filepath": "assets/audio/fetched.wav",
-                        "residency": "in_memory"
-                    },
-                    "coneDirection": [
-                        0.0,
-                        0.0,
-                        -1.0
-                    ],
-                    "coneInnerAngle": 6.2831854820251465,
-                    "coneOuterAngle": 6.2831854820251465,
-                    "coneOuterGain": 1.0,
-                    "desiredState": "STOPPED",
-                    "dopplerFactor": 0.0,
-                    "group": "Music",
-                    "looping": false,
-                    "maxDistance": 60.0,
-                    "minDistance": 3.0,
-                    "pan": 0.0,
-                    "pitch": 1.0,
-                    "playOnStart": false,
-                    "rolloffFactor": 1.0,
-                    "spatial": false,
-                    "type": "SFX",
-                    "volume": 0.5
-                },
-                "NodeComponent": {
-                    "children": [],
-                    "parent": 45
-                },
-                "TagComponent": {
-                    "tag": "Fetched Sound"
-                },
-                "TransformComponent": {
-                    "rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "scale": [
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "translation": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ]
-                }
-            },
             "id": 71,
-            "name": "Fetched Sound"
+            "name": "Empty Sound"
         },
         {
             "components": {
@@ -6012,7 +6797,17 @@
                         85,
                         86,
                         87,
-                        88
+                        88,
+                        89,
+                        90,
+                        91,
+                        92,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98
                     ],
                     "parent": 4294967295
                 },
@@ -7636,7 +8431,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere a059a08f",
+                        "name": "Sphere d14bee70",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -7794,7 +8589,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere e07fd718",
+                        "name": "Sphere fe0fd4fb",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -7997,7 +8792,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 8816b785",
+                        "name": "Sphere d0f9b8fe",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -8226,7 +9021,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 1880a2a8",
+                        "name": "Sphere 3dcde0cc",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -8455,7 +9250,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere bb43edbb",
+                        "name": "Sphere 6460e3bd",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -8684,7 +9479,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 1a31e5e5",
+                        "name": "Sphere 75c7bfe5",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -8913,7 +9708,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 397eec56",
+                        "name": "Sphere e1214e2c",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -9142,7 +9937,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 5a19656d",
+                        "name": "Sphere 8d70c7cb",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -9371,7 +10166,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 0b3d7ef4",
+                        "name": "Sphere cd6535ba",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -9600,7 +10395,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere c19d5a07",
+                        "name": "Sphere a81325a7",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -9829,7 +10624,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere b69c75dc",
+                        "name": "Sphere 557a32b3",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -9949,7 +10744,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 10
+                    "parent": 2097159
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -10058,7 +10853,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere f19ba749",
+                        "name": "Sphere 00805ed4",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -10070,7 +10865,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 10
+                    "parent": 2097159
                 },
                 "TagComponent": {
                     "tag": "Beacon Lamp"
@@ -10171,7 +10966,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 10,
+            "id": 2097159,
             "name": "Beacon"
         },
         {
@@ -10261,7 +11056,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 9,
+            "id": 2097158,
             "name": "Beacon Glow"
         },
         {
@@ -10287,7 +11082,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 6bada178",
+                        "name": "Sphere 909586e1",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -10329,7 +11124,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 8,
+            "id": 2097157,
             "name": "Beacon Lamp"
         },
         {
@@ -10367,8 +11162,8 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        8,
-                        9
+                        2097157,
+                        2097158
                     ],
                     "parent": 5242881
                 },
@@ -10407,7 +11202,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 1048581
+                    "parent": 1048584
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -10516,7 +11311,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 7fb8bb3b",
+                        "name": "Sphere bf6092cc",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -10528,7 +11323,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 1048581
+                    "parent": 1048584
                 },
                 "TagComponent": {
                     "tag": "Beacon Lamp"
@@ -10629,7 +11424,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 1048581,
+            "id": 1048584,
             "name": "Beacon"
         },
         {
@@ -11121,7 +11916,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 1048582,
+            "id": 1048585,
             "name": "Rocks"
         },
         {
@@ -11130,14 +11925,34 @@
                     "autoCompute": true,
                     "max": [
                         49.960697174072266,
-                        49.95713424682617,
+                        50.01313400268555,
                         49.94070053100586
                     ],
                     "min": [
-                        -49.96601486206055,
-                        -49.955718994140625,
+                        -49.9859619140625,
+                        -50.03544235229492,
                         -49.98798751831055
                     ]
+                },
+                "ColliderComponent": {
+                    "convex": false,
+                    "isTrigger": false,
+                    "offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "options": {
+                        "name": "assets/models/moon.glb",
+                        "params": {
+                            "data": {
+                                "asset": "98a52d25-ceb4-4653-9811-2896b771c3eb",
+                                "path": "assets/models/moon.glb"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "shapeType": "mesh"
                 },
                 "MaterialComponent": {
                     "file": {
@@ -11160,6 +11975,36 @@
                 "NodeComponent": {
                     "children": [],
                     "parent": 5242881
+                },
+                "RigidBodyComponent": {
+                    "angularDamping": 0.05000000074505806,
+                    "angularVelocity": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "continuousCollision": false,
+                    "friction": 0.5,
+                    "isKinematic": false,
+                    "linearDamping": 0.009999999776482582,
+                    "linearVelocity": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "lockPosition": [
+                        false,
+                        false,
+                        false
+                    ],
+                    "lockRotation": [
+                        false,
+                        false,
+                        false
+                    ],
+                    "mass": 0.0,
+                    "restitution": 0.0,
+                    "useGravity": false
                 },
                 "TagComponent": {
                     "tag": "Ground"
@@ -11189,18 +12034,18 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 1048583,
+            "id": 1048586,
             "name": "Ground"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [
-                        1048583,
-                        1048582,
-                        1048581,
+                        1048586,
+                        1048585,
+                        1048584,
                         3145730,
-                        10,
+                        2097159,
                         13,
                         16,
                         19,
@@ -11296,17 +12141,9 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        89,
-                        102,
-                        103,
-                        104,
-                        105,
-                        106,
-                        107,
-                        108,
-                        109,
-                        110,
-                        111
+                        99,
+                        114,
+                        115
                     ],
                     "parent": 4294967295
                 },
@@ -11347,10 +12184,10 @@
     "format": "ORBITUS_SCENE_JSON",
     "metadata": {
         "author": "Orbitus Engine",
-        "created": 1798397153704,
+        "created": 1798402438908,
         "description": "Orbitus Engine Scene",
-        "entityCount": 130,
-        "name": "moon (9)"
+        "entityCount": 144,
+        "name": "moon (2)"
     },
     "renderSettings": {
         "bloom": {
@@ -11437,7 +12274,7 @@
         },
         "wireframe": false
     },
-    "serializedAt": 1798397153704,
+    "serializedAt": 1798402438908,
     "spriteSettings": {
         "pixelsPerUnit": 100.0,
         "sortingLayers": [

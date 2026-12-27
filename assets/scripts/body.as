@@ -31,6 +31,7 @@ class Body
     float sinceGrasp = 10.0f;
     float safe = 0.0f;
     Body@ brokenBy;                 // whose round was the last it took
+    vec3 blow;                      // and how it was flying
     float warning = 0.0f;           // 0 to 1, how near a machine is to firing
 
     vec3 right() { return cross(ahead, up); }
@@ -39,6 +40,7 @@ class Body
     vec3 eye() { return at(tall - EYE_BELOW_TOP); }
     vec3 chest() { return at(tall * 0.62f); }
     bool standing() { return height <= 0.0f && rise <= 0.0f; }
+    bool crouching() { return tall < 0.5f * (TALL + CROUCHED); }
     bool grasping() { return sinceGrasp < CATCH_LASTS; }
 
     void step(Command@ c, float dt, Events@ events)
@@ -69,6 +71,8 @@ class Body
         rise -= GRAVITY * dt * 0.5f;
         if (height <= 0.0f)
         {
+            if (rise < -2.0f)
+                events.add(TOUCHED, at(0.0f), this, null, -rise);
             height = 0.0f;
             rise = 0.0f;
         }

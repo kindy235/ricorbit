@@ -8,8 +8,8 @@ round, or lies where it fell under a beam of light. Made in the
 [Orbitus](https://github.com/kindy235/orbitus) editor, with its rules in
 AngelScript and no C++ of its own.
 
-[docs/DESIGN.md](docs/DESIGN.md) is the design, and what exists so far: the
-first playable version, waves of two kinds of machine on one moon.
+[docs/DESIGN.md](docs/DESIGN.md) is the design, and what exists so far: waves of
+two kinds of machine on one moon.
 
 ## Playing
 
@@ -30,6 +30,8 @@ jump, B to crouch.
 - An arrowhead round the crosshair is a round about to arrive: at the top it
   comes from ahead, at the bottom from behind. Gold is yours, red is theirs.
 - Walk over a round on the ground to have it back.
+- With headphones on, a round tells you which side it is on. One behind you
+  sounds dull, one ahead clear, and its voice climbs when it is about to arrive.
 - Machines whine before they fire. Their rounds go round too, and hit anyone.
 - A walker's shield stops what comes at its face. Turn your back on it, and fire.
 
@@ -49,7 +51,7 @@ stop and press Play after an edit.
 
 | Tool | What it does |
 |---|---|
-| [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, losing, and a bot that has to see the second wave gone |
+| [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, losing, a bot that has to see the second wave gone, and, on Windows with `g++`, a recording from which a round has to be placed by ear alone |
 | [tools/check_layers.py](tools/check_layers.py) | Fails when the rules name something of the screen, the speakers or the keys |
 | [tools/make_assets.py](tools/make_assets.py) | Writes the models, textures, sky and sounds again, byte for byte |
 | [tools/make_scene.py](tools/make_scene.py) | Builds the materials, prefabs and the moon again, through a running editor's automation API |

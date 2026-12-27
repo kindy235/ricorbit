@@ -61,6 +61,19 @@ const float WALKER_NEAR = 6.0f;           // it stops here
 const float WALKER_TURNS = 1.1f;
 const float SHIELD_FACING = 0.25f;        // the cosine a round has to come from ahead of it
 
+// -- The feel -----------------------------------------------------------------
+const float HELD_PACE = 0.05f;            // of time, for the moment a hit that matters holds it
+const float KILL_HOLDS = 0.07f;
+const float CATCH_HOLDS = 0.05f;
+const float HURT_HOLDS = 0.11f;
+const float KICK_DEGREES = 2.5f;          // how much wider the view is as the gun goes off
+const float RUN_DEGREES = 3.0f;           // and at a run
+const int WRECKS_KEPT = 14;               // machines, for the run; then the oldest goes
+const float WRECK_GRAVITY = 7.0f;         // half a body's, so parts are seen to fall
+const float HUM_LOUD = 1.0f;
+const float HEARD = 110.0f;               // as far as a round is given a voice: the whole moon
+const float WARNS = 1.5f;                 // before a round is here, when its voice starts to climb
+
 // -- Waves --------------------------------------------------------------------
 const int FIRST_WAVE = 2;
 const int MOST_MACHINES = 9;

@@ -247,21 +247,21 @@ def prism(mesh, sides, rings, turn=0.0, x=0.0, z=0.0):
 
 
 def make_machine():
-    """A lantern on three legs. The eye is not here: it glows, so it is the scene's."""
+    """A lantern on three legs, in the parts it breaks into. The hull is about
+    its own middle, 1.3 above the ground, and a leg about its hip, reaching out
+    along +X. The eye is not here: it glows, so it is the scene's."""
     mesh = Mesh()
-    prism(mesh, 8, [(0.10, 1.80), (0.34, 1.62), (0.46, 1.30), (0.30, 0.98), (0.12, 0.86)], math.pi / 8)
-    prism(mesh, 8, [(0.52, 1.35), (0.52, 1.25)], math.pi / 8)
-    for i in range(3):
-        a = 2 * math.pi * i / 3 + math.pi / 6
-        c, s = math.cos(a), math.sin(a)
-        side = [-s * 0.045, 0.0, c * 0.045]
-        for (r0, y0), (r1, y1), w in (((0.22, 1.05), (0.62, 0.78), 1.3), ((0.62, 0.80), (0.50, 0.0), 1.0)):
-            a0, a1 = [c * r0, y0, s * r0], [c * r1, y1, s * r1]
-            wide, thick = scale(side, w), [0.0, 0.05, 0.0] if y1 else [c * 0.05, 0.0, s * 0.05]
-            quad0 = [add(add(a0, wide), thick), sub(add(a0, wide), thick), sub(sub(a0, wide), thick), add(sub(a0, wide), thick)]
-            quad1 = [add(p, sub(a1, a0)) for p in quad0]
-            mesh.convex([quad0, quad1] + [[quad0[k], quad0[(k + 1) % 4], quad1[(k + 1) % 4], quad1[k]] for k in range(4)])
-    mesh.write('machine', (0.2, 0.2, 0.22), 0.6, 0.4)
+    prism(mesh, 8, [(0.10, 0.50), (0.34, 0.32), (0.46, 0.0), (0.30, -0.32), (0.12, -0.44)], math.pi / 8)
+    prism(mesh, 8, [(0.52, 0.05), (0.52, -0.05)], math.pi / 8)
+    mesh.write('hull', (0.2, 0.2, 0.22), 0.6, 0.4)
+    mesh = Mesh()
+    for (r0, y0), (r1, y1), w, thick in (((0.0, 0.0), (0.40, -0.27), 0.058, [0.0, 0.05, 0.0]),
+                                         ((0.40, -0.25), (0.28, -1.05), 0.045, [0.05, 0.0, 0.0])):
+        a0, a1, wide = [r0, y0, 0.0], [r1, y1, 0.0], [0.0, 0.0, w]
+        quad0 = [add(add(a0, wide), thick), sub(add(a0, wide), thick), sub(sub(a0, wide), thick), add(sub(a0, wide), thick)]
+        quad1 = [add(p, sub(a1, a0)) for p in quad0]
+        mesh.convex([quad0, quad1] + [[quad0[k], quad0[(k + 1) % 4], quad1[(k + 1) % 4], quad1[k]] for k in range(4)])
+    mesh.write('leg', (0.2, 0.2, 0.22), 0.6, 0.4)
 
 
 def make_shield():
@@ -291,8 +291,9 @@ def make_beacon():
 
 
 def make_gun():
-    """A barrel through a drum of twelve, its muzzle to +Z, which import turns to
-    -Z. The rounds in the drum are the scene's, since they glow."""
+    """A barrel, its muzzle to +Z, which import turns to -Z, and the drum of
+    twelve it goes through, which turns. The rounds in the drum are the scene's,
+    since they glow."""
     mesh = Mesh()
 
     def tube(sides, rings, wide=1.0, y=0.0):
@@ -305,9 +306,18 @@ def make_gun():
             mesh.convex([a, b] + [[a[k], a[(k + 1) % sides], b[(k + 1) % sides], b[k]] for k in range(sides)])
     tube(8, [(0.016, 0.02), (0.016, 0.30)])
     tube(8, [(0.024, 0.29), (0.026, 0.31), (0.022, 0.36)])
-    tube(12, [(0.066, -0.020), (0.078, -0.012), (0.078, 0.030), (0.060, 0.042)])
     tube(8, [(0.020, -0.20), (0.030, -0.14), (0.026, -0.02)], 0.7)
     mesh.write('gun', (0.15, 0.15, 0.17), 0.8, 0.35)
+    mesh = Mesh()
+    tube(12, [(0.066, -0.020), (0.078, -0.012), (0.078, 0.030), (0.060, 0.042)])
+    # Teeth between the chambers, or nothing shows that it turns.
+    for i in range(12):
+        a = 2.0 * math.pi * (i + 0.5) / 12.0
+        c, s = math.cos(a), math.sin(a)
+        ends = [[[c * r - s * w, s * r + c * w, z] for r, w in ((0.074, -0.007), (0.087, -0.004), (0.087, 0.004), (0.074, 0.007))]
+                for z in (-0.010, 0.028)]
+        mesh.convex(ends + [[ends[0][k], ends[0][(k + 1) % 4], ends[1][(k + 1) % 4], ends[1][k]] for k in range(4)])
+    mesh.write('drum', (0.15, 0.15, 0.17), 0.8, 0.35)
 
 
 def make_rock():
@@ -368,6 +378,17 @@ def make_textures():
     # An arrowhead pointing up, for a round that is coming.
     make_mask('mark', 64, 64, lambda x, y: smoothstep(0.10, 0.0, abs(x) * 1.1 + y - 0.75) *
               smoothstep(-0.10, 0.0, abs(x) * 1.1 + y - 0.15))
+
+    # Four ticks round the middle, for a shot of yours that landed.
+    make_mask('hit', 64, 64, lambda x, y: smoothstep(0.10, 0.04, abs(abs(x) - abs(y))) *
+              smoothstep(0.34, 0.42, math.hypot(x, y)) * smoothstep(0.98, 0.90, math.hypot(x, y)))
+    # What comes out of the muzzle: a star of uneven points about a hot middle.
+
+    def star(x, y):
+        a, r = math.atan2(y, x), math.hypot(x, y)
+        reach = 0.34 + 0.26 * abs(math.cos(2.5 * a)) ** 3 + 0.36 * abs(math.cos(1.5 * a + 0.7)) ** 7
+        return clamp(1.0 - r / reach) ** 0.8 + 0.6 * clamp(1.0 - r) ** 4.0
+    make_mask('flash', 128, 128, star)
 
     # Dust: a tiling height field, and from it the normal map and the colour.
     size, cells = 512, 6
@@ -502,7 +523,6 @@ def make_audio():
     write_wav('stopped', layered(tone(0.7, ((523.0, 1.0, 0.16), (811.0, 0.8, 0.12), (1391.0, 0.6, 0.09), (2210.0, 0.4, 0.05)), 0.001),
                                  noise_burst(0.7, 7, lambda t: 1500.0, falling(8000.0, 2000.0, 20.0), lambda t: 0.8 * math.exp(-t * 40.0))),
               peak=0.6)
-    write_wav('fetched', tone(0.4, ((784.0, 1.0, 0.10), (1175.0, 0.4, 0.07)), 0.002), peak=0.4)
     write_wav('empty', tone(0.12, ((1900.0, 1.0, 0.012), (640.0, 0.7, 0.02)), 0.001), peak=0.35)
     write_wav('struck', layered(tone(0.8, ((66.0, 1.5, 0.18), (99.0, 0.6, 0.10)), 0.001),
                                 noise_burst(0.8, 5, lambda t: 900.0, falling(6000.0, 700.0, 4.0), lambda t: 0.8 * math.exp(-t * 7.0))),
@@ -521,13 +541,24 @@ def make_audio():
         out.append((0.15 + 0.85 * t / 0.9) * (math.sin(turn) + 0.35 * math.sin(2.0 * turn) + 0.2 * math.sin(3.0 * turn)))
     write_wav('charging', out, peak=0.5, fade=0.02)
 
-    # A round's voice, which goes round and round: whole cycles only, so its ends meet.
-    out = []
-    for i in range(RATE):
-        t = i / RATE
-        out.append(sum(a * math.sin(2.0 * math.pi * f * t + 0.6 * math.sin(2.0 * math.pi * 31 * t))
-                       for f, a in ((196, 1.0), (294, 0.7), (392, 0.45), (590, 0.3), (1180, 0.12))))
-    write_wav('hum', out, peak=0.6, fade=1.0 / RATE)
+    # A round's voice, which goes round and round: whole cycles only, so its ends
+    # meet. Once as it is and once dull, as what is behind your head sounds: a
+    # script says how much of each. The partials they share are in step.
+    def voice(partials):
+        return [sum(a * math.sin(2.0 * math.pi * f * t + 0.6 * math.sin(2.0 * math.pi * 31 * t)) for f, a in partials)
+                for t in (i / RATE for i in range(RATE))]
+    # Both are as loud, by their mean square, or behind would sound nearer.
+    write_wav('hum', voice(((196, 0.70), (294, 0.65), (392, 0.55), (590, 0.55), (1180, 0.50), (1770, 0.38), (2360, 0.28), (3540, 0.15))),
+              peak=0.6, fade=1.0 / RATE)
+    write_wav('hum_behind', voice(((196, 1.0), (294, 0.7), (392, 0.25))), peak=0.37, fade=1.0 / RATE)
+
+    # A part of a machine coming down: plate struck, and the dust under it.
+    write_wav('fall', layered(tone(0.45, ((311.0, 1.0, 0.07), (508.0, 0.7, 0.09), (877.0, 0.5, 0.06), (1493.0, 0.35, 0.04), (104.0, 0.9, 0.05)), 0.001),
+                              noise_burst(0.45, 9, lambda t: 300.0, falling(5000.0, 400.0, 18.0), lambda t: 0.7 * math.exp(-t * 22.0))), peak=0.6)
+    # A foot in dust.
+    write_wav('step', layered(noise_burst(0.16, 10, lambda t: 180.0, falling(2600.0, 500.0, 22.0),
+                                          lambda t: min(1.0, t / 0.006) * math.exp(-t * 30.0)),
+                              tone(0.16, ((82.0, 0.35, 0.03),), 0.002)), peak=0.5)
 
     def chord(seconds, notes, spacing):
         return layered(*[[0.0] * int(RATE * spacing * i) + tone(seconds - spacing * i, ((f, 1.0, 1.1), (f * 2, 0.35, 0.6), (f * 3, 0.12, 0.3)), 0.01)

@@ -15,6 +15,8 @@ Each part plays a copy of the package of its own, and they run at once:
 - **own**: a machine that never moves is broken by its own round.
 - **walker**: its shield stops a round; one fired the other way breaks it.
 - **lost**: a player who does nothing loses, and fires to begin again.
+- **ears**: a round goes round, and which side it is on, how far and whether
+  ahead or behind are told from a recording of the game alone. Windows only.
 - **waves**: a bot plays, and has to see the second wave gone.
 - **smoke**: `orbcook --smoke-test`, 300 frames from a copy of the package.
 
@@ -36,6 +38,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from orbitus import HOME, PROJECT, client
+import listen
 import orbitus_experiment
 import session_log
 
@@ -146,9 +149,9 @@ class Look(object):
                 self.right = turned(q, [1.0, 0.0, 0.0])
                 self.ahead = unit(add(self.way, self.up, -dot(self.way, self.up)))
                 self.pitch = math.asin(max(-1.0, min(1.0, dot(self.way, self.up))))
-            elif name == 'Machine':
+            elif name == 'Machine' and length(place) > 1.0:     # a broken one is at the moon's middle
                 self.machines[i] = place
-            elif name == 'Round' and length(place) > 1.0:
+            elif name == 'Round' and not (c.get('VisibilityComponent') or {}).get('hidden'):
                 self.rounds[i] = (place, c['TransformComponent']['scale'][2] < 0.5)
             elif name.startswith('Heart '):
                 self.health += c['SpriteComponent']['tint'][2] > 1.0
@@ -426,6 +429,56 @@ def play_walker(game):
     return told == 'broken: by the player', '%s; then fired the other way: %s' % (stopped, told)
 
 
+def play_ears(game):
+    """A round fired, and stepped aside from, so that it goes by on the left from
+    behind; then on the right from ahead; then across. `listen.told` hears the
+    recording and nothing else, and is held here against where the round was."""
+    seconds, path = 18.5, os.path.join(game.package, 'heard.f32')
+    game.level()
+    tape = listen.Tape(game.process.pid, seconds, path)
+    time.sleep(0.4)
+    began, seen, turns = level_shot(game), [], [LAP + 2.2, 2 * LAP + 2.0]
+    game.send({'down': 'D'}, {'wait': game.frames(1.0)}, {'up': 'D'})
+    while time.time() < began + 3 * LAP - 0.5:
+        if turns and time.time() > began + turns[0]:
+            game.turn((math.pi if len(turns) == 2 else math.pi / 2) / tuning('RADIANS_PER_PIXEL'), 0.0)
+            turns.pop(0)
+        look = game.look()
+        flying = [p for p, lying in look.rounds.values() if not lying]
+        if flying:
+            to = add(flying[0], look.eye, -1.0)
+            seen.append((look.at, dot(unit(to), look.right), dot(unit(to), look.way), length(to)))
+        time.sleep(0.02)
+    first, left, right = tape.finish()
+    late = listen.onset(left, began - first)
+    if late is None:
+        return False, 'the shot was not heard'
+    side, sides, front, fronts, loud, near = 0, 0, 0, 0, [], []
+    for at, balance, level, bright in listen.told(left, right):
+        # After the shot and the steps have died away. What is heard is as old
+        # as the shot was when it was.
+        when = first + at - late
+        if when < began + 2.0 or not seen or when > seen[-1][0]:
+            continue
+        _, across, ahead, far = min(seen, key=lambda s: abs(s[0] - when))
+        # On the far side of the moon it is faint, and all of it is as faint.
+        if far < 80.0:
+            loud.append(level)
+            near.append(-far)
+        if far < 30.0 and abs(across) > 0.4:
+            sides += 1
+            side += (balance > 0.0) == (across > 0.0)
+        if far < 30.0 and abs(ahead) > 0.5:
+            fronts += 1
+            front += (bright > listen.BRIGHT) == (ahead > 0.0)
+    if not sides or not fronts:
+        return False, 'nothing to judge by: %d moments heard, %d seen' % (len(loud), len(seen))
+    distance = listen.agreement(loud, near)
+    return (side >= 0.95 * sides and distance > 0.9 and front >= 0.9 * fronts and late < 0.2,
+            'by ear alone: the side right %d times of %d, ahead or behind %d of %d, and louder as it is nearer (%.2f of 1); '
+            'a shot is heard after %d ms' % (side, sides, front, fronts, distance, late * 1e3))
+
+
 def play_lost(game):
     told = game.heard(0, 'run: lost', 75.0)
     if not told:
@@ -581,6 +634,7 @@ PARTS = {
     'target': alone('target', play_target, quiet='true', target=10.0),
     'walker': alone('walker', play_walker, quiet='true', target=14.0, walks='true'),
     'falls': alone('falls', play_falls, quiet='true'),
+    'ears': alone('ears', play_ears, quiet='true'),
     'smoke': smoke,
 }
 
@@ -603,10 +657,18 @@ def main(argv=None):
         tell('export', *export(args.build, args.package))
         if not results[0][1]:
             return 1
+    parts = list(args.only or PARTS)
+    if 'ears' in parts and not listen.can():
+        parts.remove('ears')
+        print('SKIP ears: it needs Windows and g++', flush=True)
     with ThreadPoolExecutor(args.jobs) as pool:
-        for run in as_completed([pool.submit(PARTS[p], args) for p in args.only or PARTS]):
+        for run in as_completed([pool.submit(PARTS[p], args) for p in parts if p != 'ears']):
             for told in run.result():
                 tell(*told)
+    # On its own: beside four other games it heard 81 moments of 292.
+    if 'ears' in parts:
+        for told in PARTS['ears'](args):
+            tell(*told)
     failed = [r[0] for r in results if not r[1]]
     print('%d of %d passed in %.0f s%s' % (len(results) - len(failed), len(results), time.time() - started,
                                            '; failed: ' + ', '.join(failed) if failed else ''))

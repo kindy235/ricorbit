@@ -266,8 +266,10 @@ def make_prefabs(ed, m):
         ed.set(ball, 'TransformComponent', scale=[size * 0.8, size * 0.8, size * 4.0])
         ed.sprite('Round Glow', 'glow', [1.5, 1.5], tint, r)
         if field == 'mine':
-            beam = ed.ball('Round Beam', 0.0001, m['beam'], r)
-            ed.place(beam, [0.0, tuning('BEAM_TALL') * 0.5, 0.0], 0.0001)
+            # In the round's own space, which lies squashed to a fifth ahead.
+            beam = ed.ball('Round Beam', 1.0, m['beam'], r)
+            ed.set(beam, 'TransformComponent', translation=[0.0, tuning('BEAM_TALL') * 0.5, 0.0],
+                   scale=[0.045, tuning('BEAM_TALL') * 0.5, 0.225])
         p[field] = ed.prefab(r, 'round_' + field)
 
     for field in ('machine', 'walker'):
@@ -276,8 +278,13 @@ def make_prefabs(ed, m):
 
 
 def make_machine(ed, m, kind):
+    """Its parts, each where the living machine has it: they are what it breaks into."""
     machine = ed.entity('Machine')
-    ed.model('Machine Look', 'machine', m['machine'], machine)
+    ed.place(ed.model('Machine Hull', 'hull', m['machine'], machine), at(0.0, 1.30, 0.0))
+    for i in range(3):
+        a = 2.0 * math.pi * i / 3.0 + math.pi / 6.0
+        ed.place(ed.model('Machine Leg', 'leg', m['machine'], machine), at(0.22 * math.cos(a), 1.05, -0.22 * math.sin(a)),
+                 rotation=[0.0, math.sin(a / 2.0), 0.0, math.cos(a / 2.0)])
     eye = ed.ball('Machine Lens', 0.17, m['eye'], machine)
     ed.place(eye, at(0.0, 1.42, -0.36), 0.17)
     glow = ed.sprite('Machine Eye', 'glow', [0.9, 0.9], [1.6, 0.35, 0.12, 0.75], machine)
@@ -297,7 +304,13 @@ def make_machine(ed, m, kind):
 # ---------------------------------------------------------------------------
 def make_moon(ed, m):
     moon = ed.entity('Moon')
-    ed.model('Ground', 'moon', m['moon'], moon)
+    ground = ed.model('Ground', 'moon', m['moon'], moon)
+    # What the machines' feet and what is left of them come down on. Nothing in
+    # the rules asks it: to them the moon is a ball.
+    ed.add(ground, 'ColliderComponent', shapeType='mesh')
+    ed.set(ground, 'ColliderComponent', convex=False)
+    ed.drop(ground, 'assets/models/moon.glb', component='ColliderComponent')
+    ed.add(ground, 'RigidBodyComponent', mass=0.0, useGravity=False)
 
     rng = random.Random(4)
     rows = []
@@ -373,13 +386,13 @@ def make_effects(ed):
             ed.set(e, 'AudioSourceComponent', **dict(dict(
                 spatial=spatial, volume=volume, pitch=pitch, looping=False, playOnStart=False, minDistance=3.0,
                 maxDistance=60.0, dopplerFactor=0.0), **more))
-    # The mixer has 32 voices and every source holds one from the start.
+    # The mixer has 32 voices and every source holds one from the start. How loud
+    # and how high each plays is view.as's to say, as it plays it.
     sound('Fire Sound', 'fire', 0.7, 3)
     sound('Land Sound', 'land', 0.7, 2)
     sound('Grasp Sound', 'grasp', 0.5, 1, spatial=False)
     sound('Caught Sound', 'caught', 0.8, 1, spatial=False)
     sound('Stopped Sound', 'stopped', 0.9, 1, minDistance=5.0)
-    sound('Fetched Sound', 'fetched', 0.5, 1, spatial=False)
     sound('Empty Sound', 'empty', 0.6, 1, spatial=False)
     sound('Struck Sound', 'struck', 0.9, 1, spatial=False)
     sound('Broke Sound', 'broke', 1.0, 2, minDistance=6.0)
@@ -387,10 +400,23 @@ def make_effects(ed):
     sound('Wave Sound', 'wave', 0.5, 1, spatial=False)
     sound('Still Sound', 'still', 0.5, 1, spatial=False)
     sound('Lost Sound', 'lost', 0.6, 1, spatial=False)
-    # A round's voice: silent beyond the horizon, and its pitch falls as it goes by.
-    for _ in range(8):
-        sound('Hum', 'hum', 0.75, 1, looping=True, playOnStart=True, minDistance=1.6, maxDistance=45.0,
-              dopplerFactor=1.4, rolloffFactor=1.2)
+    sound('Fall Sound', 'fall', 0.8, 2, minDistance=2.0)
+    sound('Step Sound', 'step', 0.3, 1, spatial=False)
+    # The voices of the five nearest rounds, each as it is and as it is behind
+    # you. They are carried from round to round, and start silent. They grow
+    # fainter all the way to the far side of the moon, so nearer is always louder.
+    for _ in range(5):
+        for name, clip in (('Hum', 'hum'), ('Hum Behind', 'hum_behind')):
+            sound(name, clip, 0.0, 1, looping=True, playOnStart=True, minDistance=1.6, maxDistance=110.0,
+                  dopplerFactor=1.4, rolloffFactor=1.0)
+
+    def lamp(name, count):
+        for _ in range(count):
+            e = ed.entity(name, 'light.point', effects)
+            ed.set(e, 'PointLightComponent', color=[1.0, 1.0, 1.0], lightIntensity=0.0, radius=20.0, castShadows=False, iconSize=0.0)
+    # With the lantern, seven of the ten a scene may have.
+    lamp('Flash Light', 3)
+    lamp('Round Light', 3)
 
 
 def make_camera(ed, camera, m):
@@ -401,9 +427,13 @@ def make_camera(ed, camera, m):
 
     gun = ed.model('Gun', 'gun', m['gun'], camera, shadows=False)
     ed.place(gun, [0.30, -0.23, -0.62])
+    drum = ed.model('Drum', 'drum', m['gun'], gun, shadows=False)
+    flame = ed.sprite('Muzzle Flame', 'flash', [0.3, 0.3], [5.0, 3.0, 1.3, 1.0], gun, billboard='none')
+    ed.place(flame, [0.0, 0.0, -0.42])
     for i in range(int(tuning('MAGAZINE'))):
-        turn = 2.0 * math.pi * i / tuning('MAGAZINE')
-        one = ed.ball('Loaded %d' % (i + 1), tuning('LOADED_SIZE'), m['round_mine'], gun)
+        # The last one in is at the top when the drum has turned to it.
+        turn = 2.0 * math.pi * (i + 1) / tuning('MAGAZINE')
+        one = ed.ball('Loaded %d' % (i + 1), tuning('LOADED_SIZE'), m['round_mine'], drum)
         ed.place(one, [0.052 * math.sin(turn), 0.052 * math.cos(turn), 0.020], tuning('LOADED_SIZE'))
 
     # A lantern, for the night side.
@@ -412,17 +442,20 @@ def make_camera(ed, camera, m):
     ed.set(lantern, 'PointLightComponent', color=[1.0, 0.86, 0.66], lightIntensity=16.0, radius=18.0, castShadows=False,
            iconSize=0.0)
 
-    # On the glass: a script may not ask how wide the view is, so what must be
-    # in its middle hangs in front of the camera instead.
-    dot = ed.sprite('Crosshair', 'dot', [0.013, 0.013], [1.0, 0.95, 0.85, 0.9], camera, billboard='none')
+    # On the glass, a metre before the eye: a script may not ask how large the
+    # picture is, so what must be in its middle hangs there instead.
+    glass = ed.entity('Glass', parent=camera)
+    dot = ed.sprite('Crosshair', 'dot', [0.013, 0.013], [1.0, 0.95, 0.85, 0.9], glass, billboard='none')
     ed.place(dot, [0.0, 0.0, -1.0])
+    hit = ed.sprite('Hit', 'hit', [0.06, 0.06], [0.0, 0.0, 0.0, 0.0], glass, billboard='none')
+    ed.place(hit, [0.0, 0.0, -1.0])
     # Red over everything, for the moment after a hit.
-    hurt = ed.sprite('Hurt', None, [6.0, 4.0], [0.0, 0.0, 0.0, 0.0], camera, billboard='none')
+    hurt = ed.sprite('Hurt', None, [6.0, 4.0], [0.0, 0.0, 0.0, 0.0], glass, billboard='none')
     ed.place(hurt, [0.0, 0.0, -1.1])
     for _ in range(6):
-        mark = ed.sprite('Mark', 'mark', [0.05, 0.05], [0.0, 0.0, 0.0, 0.0], camera, billboard='none')
+        mark = ed.sprite('Mark', 'mark', [0.05, 0.05], [0.0, 0.0, 0.0, 0.0], glass, billboard='none')
         ed.place(mark, [0.0, 0.0, -1.0])
-    ed.words('Message', '', 0.055, [1.0, 0.90, 0.74, 0.0], camera, [0.0, 0.32, -1.0])
+    ed.words('Message', '', 0.055, [1.0, 0.90, 0.74, 0.0], glass, [0.0, 0.32, -1.0])
 
 
 def make_screen(ed):

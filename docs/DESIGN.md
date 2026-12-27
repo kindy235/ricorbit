@@ -50,13 +50,40 @@ The walker was not in the first plan. Bots that played the version without it
 broke 35 of 37 machines by shooting straight at them, so the round that goes
 round was scenery. The walker is there to make it the answer.
 
+## What a hit is made of
+
+A shot that lands stops time for 70 ms: the match runs at a twentieth of its
+pace, the round, the machines and what flies off them included, while the light,
+the shake and your own aim go on. With it come a flash that lights the ground,
+four ticks round the crosshair, and the view a little wider as the gun goes off.
+Catching holds for 50 ms and being hit for 110.
+
+**A machine breaks into the parts it was made of**: its hull, its three legs, its
+eye and its shield. They are thrown the way the round was going, though not far,
+since the horizon is 13 m away. They fall under half the gravity a body has,
+bounce, come to lie flat, and stay for the run. The last 14 machines are kept.
+They land on the ground as it is drawn, craters and all, which the rules know
+nothing of: to them the moon is a ball.
+
+## A round, heard
+
+Speakers place a sound to the left or the right, and near or far. They cannot say
+ahead from behind, and behind is where a round comes from. So a round has **two
+voices** that go round together, one as it is and one dull, and how much there is
+of each says which way it is. Its voice climbs for the last second and a half
+before it is here, and falls away as it goes by. Yours are higher than theirs.
+
+The five nearest rounds have voices. `tools/play.py --only ears` records the game
+and nothing else, tells from the sound alone which side a round is on, whether it
+is ahead or behind and how far, and holds that against where it was.
+
 ## How it is built
 
 | Part | Files | What it may do |
 |---|---|---|
 | Who decides | `brains.as` | Fills in a `Command`: a person's from the keys, a machine's from what it sees |
 | The rules | `body.as`, `rounds.as`, `survival.as`, over `globe.as` and `tuning.as` | Take commands and a time step, and write down what happened in `events.as` |
-| What is shown | `view.as` | Reads the match and its events. Never changes it |
+| What is shown | `view.as`, over `gun.as`, `machines.as`, `lights.as`, `voices.as` and `pool.as` | Reads the match and its events. Never changes it, but asks for a slower moment as a hit lands |
 | What joins them | `game.as` | The one script that runs: decide, step, show |
 
 `tools/check_layers.py` holds the rules to it. Three things come of it. A
@@ -68,10 +95,10 @@ machine would have to be told.
 
 Worked round here, and listed for the engine in its roadmap's T4.25:
 
-- Ask how wide the view is. The crosshair, the arrowheads and the messages are
-  sprites and text a metre in front of the camera.
-- Hide an entity. A round not in play is kept in the middle of the moon.
-- Change a light, a material, the field of view, or a sound's volume or pitch.
+- Ask how large the picture is. The crosshair, the arrowheads and the messages
+  are sprites and text a metre in front of the camera, and are brought nearer as
+  the view widens, so they stay the size they are.
+- Change a material. A broken machine's eye goes out by being hidden.
 - Pause, or leave.
 
 ## What comes next

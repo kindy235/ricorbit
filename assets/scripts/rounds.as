@@ -231,6 +231,7 @@ class Rounds
                 b.health -= 1;
                 b.safe = SAFE_SECONDS;
                 @b.brokenBy = r.owner;
+                b.blow = r.way * r.speed;
                 if (b.person)
                     log("hurt: by " + (r.owner is b ? "their own" : "a machine's") + " after " + r.age + " s, health " + b.health);
                 events.add(b.health > 0 ? STRUCK : DIED, nearest, b, r.owner);

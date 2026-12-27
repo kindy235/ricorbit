@@ -1,0 +1,96 @@
+// A light that comes on at once and goes out by itself.
+class Flash
+{
+    Entity lamp;
+    float strength = 0.0f;
+    float seconds = 1.0f;
+    float left = 0.0f;
+}
+
+// The light that what happens throws on the ground. A scene holds ten lights
+// that have a place, so these are few and go to what is nearest.
+class Lights
+{
+    private Flash@[] flashes;
+    private uint next = 0;
+    private Entity[] glows;         // under the nearest rounds in flight
+    private Round@[] glowing;
+    private float[] lit;
+
+    void prepare()
+    {
+        Entity[] found = scene::findAll("Flash Light");
+        for (uint i = 0; i < found.length(); ++i)
+        {
+            Flash f;
+            f.lamp = found[i];
+            flashes.insertLast(f);
+        }
+        glows = scene::findAll("Round Light");
+        glowing.resize(glows.length());
+        lit.resize(glows.length());
+    }
+
+    void flash(const vec3 &in at, const vec3 &in colour, float strength, float seconds)
+    {
+        if (flashes.length() == 0)
+            return;
+        Flash@ f = flashes[next++ % flashes.length()];
+        f.lamp.transform.position = at;
+        f.lamp.light.color = colour;
+        f.strength = strength;
+        f.seconds = seconds;
+        f.left = seconds;
+    }
+
+    void show(Rounds@ rounds, const vec3 &in eye, float dt)
+    {
+        for (uint i = 0; i < flashes.length(); ++i)
+        {
+            Flash@ f = flashes[i];
+            float share = math::max(0.0f, f.left / f.seconds);
+            f.lamp.light.intensity = f.strength * share * share;
+            f.lamp.visible = f.left > 0.0f;
+            f.left -= dt;
+        }
+        for (uint i = 0; i < glows.length(); ++i)
+        {
+            Round@ r = glowing[i];
+            float far = r is null || !r.flying() ? 40.0f : (r.at - eye).length();
+            Round@ nearer = nearestRound(rounds, eye, far * 0.7f, glowing);
+            if (nearer !is null)
+            {
+                @r = nearer;
+                lit[i] = 0.0f;      // a light that jumped would be seen to
+            }
+            bool on = r !is null && r.flying();
+            @glowing[i] = on ? r : null;
+            glows[i].visible = on;
+            if (!on)
+                continue;
+            lit[i] = math::min(1.0f, lit[i] + dt * 5.0f);
+            glows[i].transform.position = r.at;
+            glows[i].light.color = r.owner.person ? vec3(1.0f, 0.62f, 0.22f) : vec3(1.0f, 0.16f, 0.07f);
+            glows[i].light.intensity = 7.0f * lit[i];
+        }
+    }
+}
+
+// The nearest round in flight within `reach` that is not one of `taken`.
+Round@ nearestRound(Rounds@ rounds, const vec3 &in to, float reach, Round@[]@ taken)
+{
+    Round@ found = null;
+    float least = reach;
+    for (uint i = 0; i < rounds.all.length(); ++i)
+    {
+        Round@ r = rounds.all[i];
+        if (!r.flying())
+            continue;
+        float far = (r.at - to).length();
+        if (far >= least || taken.findByRef(r) >= 0)
+            continue;
+        least = far;
+        @found = r;
+    }
+    return found;
+}
