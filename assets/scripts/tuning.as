@@ -59,6 +59,36 @@ const float RADIANS_PER_PIXEL = 0.0021f;
 const int PLAYER_HEALTH = 3;
 const float SAFE_SECONDS = 1.0f;
 
+// -- Deathmatch ---------------------------------------------------------------
+const int FIGHTERS = 6;
+const int ROUNDS_EACH = 8;                // as it begins; a gun holds twelve
+const int KEPT_WHEN_DOWN = 3;             // and not left lying, or there may be none to come back with
+const int POINTS_TO_WIN = 25;
+const float MATCH_LASTS = 300.0f;
+const float BEYOND = 26.0f;               // along the ground: nobody standing sees anybody standing further off
+const int NEAR_POINTS = 1;                // for a hit
+const int FAR_POINTS = 2;                 // for one with a round that came from beyond that
+const float DOWN_FOR = 2.5f;
+const float SAFE_AT_FIRST = 2.0f;         // after coming back
+const float RECALL_APART = 15.0f;         // a round nearer than this to somebody is not taken from under them
+const float LEAD_TALL = 14.0f;            // the light over whoever leads
+const float LEAD_SEEN = 50.0f;            // which is how far off it is seen
+
+// -- Those who play it --------------------------------------------------------
+const float LOOKS_EVERY = 0.15f;
+const float FOE_SEES = 26.0f;
+const float FOE_HEARS = 45.0f;            // a shot
+const float FOE_RECALLS = 4.0f;           // seconds, where somebody was
+const float FOE_STARTS = 0.22f;           // nobody does anything about what is here sooner than this
+const float FOE_BUSY = 0.55f;             // of what comes round while it fights, how much it minds
+const float FOE_WARNED = 1.2f;            // before a round is here, when it makes up its mind about it
+const uint HEEDS_EACH = 6;                // steps from one look at a round to the next at the same one
+// One of each for whoever sits there, the player's seat first.
+const array<float> FOE_STRAYS = {0.040f, 0.030f, 0.045f, 0.055f, 0.040f, 0.035f};   // radians its aim may be off
+const array<float> FOE_REACTS = {0.35f, 0.45f, 0.35f, 0.25f, 0.40f, 0.35f};         // seconds
+const array<float> FOE_CATCHES = {0.5f, 0.3f, 0.8f, 0.4f, 0.5f, 0.6f};              // rather than ducks
+const array<float> FOE_KEEPS = {15.0f, 20.0f, 14.0f, 10.0f, 17.0f, 15.0f};          // metres from whom it fights
+
 // -- Machines -----------------------------------------------------------------
 const float MACHINE_RUN = 4.2f;
 const float MACHINE_NEAR = 10.0f;         // it backs away inside this

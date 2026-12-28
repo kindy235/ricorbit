@@ -277,10 +277,10 @@ def make_moon():
     report(path)
 
 
-def prism(mesh, sides, rings, turn=0.0, x=0.0, z=0.0):
+def prism(mesh, sides, rings, turn=0.0, x=0.0, z=0.0, wide=1.0):
     """Rings of (radius, height) joined into a solid with `sides` sides."""
     def ring(r, y):
-        return [[x + r * math.cos(turn + 2 * math.pi * i / sides), y, z + r * math.sin(turn + 2 * math.pi * i / sides)]
+        return [[x + wide * r * math.cos(turn + 2 * math.pi * i / sides), y, z + r * math.sin(turn + 2 * math.pi * i / sides)]
                 for i in range(sides)]
     for (r0, y0), (r1, y1) in zip(rings, rings[1:]):
         mesh.convex([ring(r0, y0), ring(r1, y1)] + [[ring(r0, y0)[i], ring(r0, y0)[(i + 1) % sides],
@@ -395,6 +395,76 @@ def make_magpie():
     mesh.write('magpie', (0.2, 0.2, 0.22), 0.6, 0.4)
 
 
+def limb(mesh, a, b, ra, rb, sides=7):
+    """One length of an arm or a leg, from @a to @b, thinner or thicker at its end."""
+    along = unit(sub(b, a))
+    side = unit(cross(along, [1.0, 0.0, 0.0] if abs(along[0]) < 0.8 else [0.0, 1.0, 0.0]))
+    other = cross(along, side)
+
+    def ring(p, r):
+        return [add(p, add(scale(side, r * math.cos(2 * math.pi * i / sides)), scale(other, r * math.sin(2 * math.pi * i / sides))))
+                for i in range(sides)]
+    low, high = ring(a, ra), ring(b, rb)
+    mesh.convex([low, high] + [[low[k], low[(k + 1) % sides], high[(k + 1) % sides], high[k]] for k in range(sides)])
+
+
+def box(mesh, low, high, bevel=0.0):
+    """From one corner to the other, its top drawn in by @bevel."""
+    (x0, y0, z0), (x1, y1, z1), e = low, high, bevel
+    a = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]]
+    b = [[x0 + e, y1, z0 + e], [x1 - e, y1, z0 + e], [x1 - e, y1, z1 - e], [x0 + e, y1, z1 - e]]
+    mesh.convex([a, b] + [[a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]] for k in range(4)])
+
+
+def make_figure():
+    """Somebody in a suit, for a deathmatch, in the parts figures.as poses and that
+    come apart: the trunk about the hip, the head about the neck, 0.66 above it,
+    each arm about its shoulder and reaching ahead, and a leg in two lengths of
+    0.43, each hanging from its joint. +Z is ahead and +X is their left."""
+    suit = ((0.6, 0.6, 0.62), 0.0, 0.75)
+    mesh = Mesh()
+    prism(mesh, 8, [(0.12, -0.10), (0.17, -0.02), (0.16, 0.12)], math.pi / 8, wide=1.15)
+    prism(mesh, 8, [(0.15, 0.10), (0.18, 0.28), (0.20, 0.48), (0.12, 0.62)], math.pi / 8, wide=1.35)
+    prism(mesh, 10, [(0.145, 0.60), (0.145, 0.66)])
+    box(mesh, [-0.20, 0.14, -0.36], [0.20, 0.58, -0.12], 0.03)          # what they breathe
+    box(mesh, [-0.10, 0.22, 0.13], [0.10, 0.38, 0.23], 0.02)
+    for side in (-1.0, 1.0):
+        limb(mesh, [side * 0.17, 0.52, 0.0], [side * 0.27, 0.51, 0.0], 0.10, 0.09)
+    mesh.write('suit', *suit)
+    mesh = Mesh()
+    for face in divided(icosahedron()):
+        mesh.triangle(*[add(scale(p, 0.165), [0.0, 0.13, 0.0]) for p in face])
+    mesh.write('helmet', *suit)
+    mesh = Mesh()
+    limb(mesh, [0.0, 0.0, 0.0], [-0.05, -0.17, 0.17], 0.080, 0.062)
+    limb(mesh, [-0.05, -0.17, 0.15], [0.10, -0.10, 0.40], 0.062, 0.050)
+    limb(mesh, [0.09, -0.12, 0.40], [0.12, -0.05, 0.46], 0.055, 0.045)
+    mesh.write('arm_aim', *suit)
+    mesh = Mesh()
+    limb(mesh, [0.0, 0.0, 0.0], [0.03, -0.06, 0.26], 0.080, 0.060)
+    limb(mesh, [0.03, -0.06, 0.24], [0.0, 0.0, 0.48], 0.060, 0.048)
+    limb(mesh, [0.0, -0.045, 0.53], [0.0, 0.045, 0.53], 0.060, 0.060, 6)
+    for i in range(4):                                                  # fingers, wide
+        a = math.radians(-36.0 + 24.0 * i)
+        limb(mesh, [0.045 * math.sin(a), 0.045 * math.cos(a), 0.55], [0.13 * math.sin(a), 0.13 * math.cos(a), 0.62], 0.017, 0.012, 5)
+    limb(mesh, [-0.03, -0.03, 0.54], [-0.11, -0.05, 0.60], 0.018, 0.012, 5)
+    mesh.write('arm_hand', *suit)
+    mesh = Mesh()
+    limb(mesh, [0.12, -0.03, 0.30], [0.12, -0.03, 1.00], 0.030, 0.026, 8)
+    limb(mesh, [0.12, -0.03, 0.95], [0.12, -0.03, 1.03], 0.042, 0.038, 8)
+    limb(mesh, [0.12, -0.03, 0.50], [0.12, -0.03, 0.64], 0.095, 0.095, 12)
+    limb(mesh, [0.12, -0.03, 0.12], [0.12, -0.03, 0.34], 0.034, 0.050, 6)
+    mesh.write('figure_gun', (0.1, 0.1, 0.12), 0.6, 0.4)
+    mesh = Mesh()
+    limb(mesh, [0.0, 0.03, 0.0], [0.0, -0.43, 0.0], 0.105, 0.075)
+    mesh.write('thigh', *suit)
+    mesh = Mesh()
+    limb(mesh, [0.0, 0.05, 0.01], [0.0, -0.05, 0.01], 0.085, 0.080)     # the knee
+    limb(mesh, [0.0, -0.02, 0.0], [0.0, -0.36, 0.0], 0.075, 0.066)
+    box(mesh, [-0.075, -0.43, -0.10], [0.075, -0.31, 0.17], 0.025)
+    mesh.write('shin', *suit)
+
+
 def make_beacon():
     mesh = Mesh()
     prism(mesh, 6, [(1.15, -0.6), (1.0, 0.5), (0.80, 0.7), (0.42, 13.0), (0.62, 13.3), (0.62, 13.8), (0.2, 14.0)])
@@ -487,6 +557,7 @@ def make_models():
     make_tick()
     make_scythe()
     make_magpie()
+    make_figure()
     make_beacon()
     make_monolith()
     make_gun()

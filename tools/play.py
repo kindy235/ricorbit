@@ -24,13 +24,31 @@ have the focus, one after another, and those that only watch run behind them:
   into its wall comes to lie at its bottom.
 - **wall**: nor does a slow frame carry a round through that wall: the rules by
   themselves, stepped at 144 to 20 frames a second.
+- **level**: a level shot flies as high whatever the frame rate, and not over anybody's
+  head. The rules by themselves.
+- **feet**: what hits somebody falls where they stand, whatever the frame rate, and is
+  theirs. The rules by themselves.
 - **stone**: a round fired at a monolith is turned, comes back to its other side a
   lap later, is turned again, and finds whoever fired it after two.
 - **night**: a machine in reach by day sees nobody in the dark, until they fire.
 - **cover**: nor anybody behind a monolith, until they step out.
-- **fast**: 144 frames a second at 1920 x 1080, in as full a wave as there is.
+- **fast**: 144 frames a second at 1920 x 1080, in as full a wave as there is, and in
+  a deathmatch.
 - **ears**: a round goes round, and which side it is on, how far and whether
   ahead or behind are told from a recording of the game alone. Windows only.
+- **beyond**: in a deathmatch, a level shot at a rival over the horizon is worth two,
+  puts the light over whoever fired it, and their own round costs them one. The
+  rival's name is not shown until they can be seen.
+- **down**: three shots at one in sight are a point each, and break them. The first two
+  rounds are theirs by then, since what hits somebody falls at their feet. All they
+  held but three lies there, and they are back, whole, far from anybody, with none
+  taken from where the player stands.
+- **other**: a key goes from the waves to a deathmatch and back.
+- **sight**: a rival fires at somebody in the light, not at one in the dark or behind
+  a monolith, and at one in the dark who has fired. The rules by themselves.
+- **match**: a deathmatch plays to its summary with no player, three at once: what the
+  screen says is what the hits add up to, no round is lost or made, nobody is stuck,
+  everybody hits and catches, and the rounds that went round matter.
 - **waves**: a bot plays, and has to see the third wave gone.
 - **soak**: the game plays itself, several games at once and many times as fast,
   for ten minutes of each: no machine may be stuck, and later waves have to hurt
@@ -180,7 +198,7 @@ class Look(object):
                 self.right = turned(q, [1.0, 0.0, 0.0])
                 self.ahead = unit(add(self.way, self.up, -dot(self.way, self.up)))
                 self.pitch = math.asin(max(-1.0, min(1.0, dot(self.way, self.up))))
-            elif name == 'Machine' and length(place) > 1.0:     # a broken one is at the moon's middle
+            elif name in ('Machine', 'Rival') and length(place) > 1.0:     # a broken one is at the moon's middle
                 self.machines[i] = place
             elif name == 'Machine Eye' and c['SpriteComponent']['size'][0] > 1.4:
                 self.whining.add(parent)
@@ -207,7 +225,7 @@ class Look(object):
 class Game(object):
     """One running copy of the package."""
 
-    WATCHED = re.compile(r'Camera|Machine|Machine Eye|Round|Heart \d+|Chamber \d+|Message|Wave Text')
+    WATCHED = re.compile(r'Camera|Machine|Rival|Machine Eye|Round|Heart \d+|Chamber \d+|Message|Wave Text')
 
     def __init__(self, package, **environment):
         self.package = package
@@ -291,6 +309,20 @@ class Game(object):
                 break
             self.turn(0.0, look.pitch / tuning('RADIANS_PER_PIXEL'))
 
+    def words(self, pattern):
+        return dict(self.texts(pattern))
+
+    def names_shown(self):
+        """Of the rivals, those with their name over them."""
+        return [said for _, said in self.texts('Figure Name') if said]
+
+    def texts(self, pattern):
+        """Each text whose name matches, and what it says, or None where it is hidden."""
+        listed = [e for e in self.eyes.call('scene.entities', {})['entities'] if re.fullmatch(pattern, e['name'])]
+        got = self.eyes.batch([('entity.get', {'entity': e['id']}) for e in listed])
+        return [(e['name'], None if (a['components'].get('VisibilityComponent') or {}).get('hidden') else a['components']['TextComponent']['content'])
+                for e, a in zip(listed, got) if not isinstance(a, Exception)]
+
     def said(self):
         """What the game's scripts have logged, in order."""
         with open(self.log_path, encoding='utf-8', errors='replace') as f:
@@ -339,7 +371,7 @@ def write_png(path, w, h, rgba):
 # windows that open without the focus: here one that has lost it gets 20 frames a
 # second instead of 144, and a check that ducks, chases or aims fails there now and
 # then.
-BEHIND = ('soak', 'wall', 'smoke', 'lost', 'own', 'stood', 'leap', 'stone')
+BEHIND = ('soak', 'match', 'wall', 'level', 'feet', 'sight', 'smoke', 'lost', 'own', 'stood', 'leap', 'stone', 'beyond', 'down', 'other')
 UNSEEN = {'SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN': '1'}
 
 
@@ -599,6 +631,133 @@ def play_ears(game):
             'a shot is heard after %d ms' % (side, sides, front, fronts, distance, late * 1e3))
 
 
+def play_beyond(game):
+    """One still rival, 33 m ahead: 14 m past where the ground hides them."""
+    named = game.names_shown()
+    time.sleep(tuning('SAFE_AT_FIRST'))
+    level_shot(game)
+    first = game.heard(0, 'hit') or ''
+    time.sleep(0.3)
+    row, tally = game.words(r'(Points|Name) 1'), game.words('Tally')
+    lit = [e for e in game.eyes.call('scene.entities', {})['entities'] if e['name'] == 'Lead Light']
+    light = game.eyes.call('entity.get', {'entity': lit[0]['id']})['components']
+    look = game.look()
+    over = walk(unit(light['TransformComponent']['translation']), look.up) if not (light.get('VisibilityComponent') or {}).get('hidden') else None
+    # Then one that nothing stands in the way of, and no ducking.
+    side = cross(look.ahead, look.up)
+    ways = [add(scaled(look.ahead, math.cos(a)), side, math.sin(a)) for a in (i * math.pi / 24 for i in range(6, 43))]
+    clear = next(w for w in ways if not moon_map.route(look.up, w))
+    game.aim(add(look.eye, clear, 10.0), [{'down': 'MouseLeft'}, {'up': 'MouseLeft'}])
+    time.sleep(LAP + 0.7)
+    own = game.heard(0, 'hit: YOU by YOU') or ''
+    after = game.words(r'(Points|Name) 1')
+    return (re.match(r'hit: VESTA by YOU from 3[1-4]\S* m, 2 to make 2, health 2', first) is not None and row == {'Points 1': '2', 'Name 1': 'YOU'}
+            and tally['Tally'].startswith('VESTA, FROM 3') and over is not None and over < 0.5 and not named
+            and re.match(r'hit: YOU by YOU from 3\S* m, -1 to make 1, health 2', own) is not None and after == {'Points 1': '1', 'Name 1': 'YOU'},
+            '%s; the screen says %s, the light %s; names shown over the horizon: %d; then %s, and %s' % (
+                first or game.said(), row, 'over them' if over is not None and over < 0.5 else 'is not', len(named), own or 'nothing', after))
+
+
+def play_down(game):
+    """One still rival, 10 m ahead, who stands 40 m and more from everybody else."""
+    look = game.look()
+    place = unit(add(scaled(look.up, math.cos(10.0 / RADIUS)), look.ahead, math.sin(10.0 / RADIUS)))
+    names = game.names_shown()
+    kept = int(tuning('KEPT_WHEN_DOWN'))
+    time.sleep(tuning('SAFE_AT_FIRST'))
+    for shot in range(3):
+        game.aim(scaled(place, RADIUS + 1.1), [{'down': 'MouseLeft'}, {'up': 'MouseLeft'}])
+        time.sleep(tuning('SAFE_SECONDS') + 0.5)
+    told = game.heard(0, 'down') or ''
+    look = game.look()
+    near = [p for p, lying in look.rounds.values() if lying and walk(unit(p), place) < 5.0]
+    back = game.heard(0, 'back') or ''
+    hits = [l for l in game.said() if l.startswith('hit')]
+    came = re.match(r'back: VESTA with (\d+), (\S+) m from anybody', back)
+    fell = int(tuning('ROUNDS_EACH')) + 2 - kept
+    return (len(hits) == 3 and all(', 1 to make %d, health %d' % (i + 1, 2 - i) in l for i, l in enumerate(hits)) and names == ['VESTA']
+            and told == 'down: VESTA, and %d rounds fell' % fell and len(near) == fell + 1 and bool(came) and int(came.group(1)) == kept and float(came.group(2)) > 26.0,
+            '%d hits, a point each; %s, %d lie there; %s' % (len(hits), told or game.said(), len(near), back or 'not back'))
+
+
+def play_other(game):
+    before = game.words(r'Name 1|Wave Text')
+    game.press('M')
+    time.sleep(0.6)
+    there, message = game.words(r'Name \d'), game.look().message
+    game.press('M')
+    time.sleep(0.6)
+    after, again = game.words(r'Name 1|Wave Text'), game.look()
+    return (before['Name 1'] == after['Name 1'] == '' and len(set(there.values())) == 6 and all(there.values()) and 'HORIZON' in message
+            and 'COME BACK' in again.message and again.gun == 12, 'M: %s; M again: %r, %d rounds' % (', '.join(there.values()), again.message, again.gun))
+
+
+# Whether a rival 22 m from the player, who does nothing, has fired at them within 1.2 s:
+# in the light, in the dark, in the dark once the player has fired, and with a stone
+# between. The rules alone, before the game draws its first frame, and three times each:
+# one call of a script may run a million statements.
+SIGHT = '''
+        array<string> cases = {"light", "dark", "shown", "stone"};
+        for (uint f = 0; f < cases.length(); ++f)
+        {
+            int fired = 0;
+            for (int k = 0; k < 3; ++k)
+            {
+                Deathmatch one;
+                @one.rounds.moon = moon;
+                one.begin(uint(k + 1), false, cases[f] == "light" || cases[f] == "stone" ? 0.0f : 200.0f);
+                for (uint i = 2; i < one.fighters.length(); ++i)
+                {
+                    one.fighters[i].body.health = 0;
+                    one.fighters[i].away = 1000.0f;
+                }
+                Body@ foe = one.fighters[1].body;
+                vec3 way = one.player.ahead;
+                if (cases[f] == "stone")
+                {
+                    one.player.appear(rolled(moon.stones[0].up, moon.stones[0].face, 3.0f / RADIUS) * moon.stones[0].up, anyWay(moon.stones[0].up));
+                    way = bearing(one.player.up, moon.stones[0].up);
+                }
+                foe.appear(rolled(one.player.up, way, 22.0f / RADIUS) * one.player.up, way);
+                foe.ahead = bearing(foe.up, one.player.up);
+                for (float t = 0.0f; t < 1.2f && foe.sinceFired > 2.0f; t += TRIAL_STEP)
+                {
+                    if (cases[f] == "shown")
+                        one.player.sinceFired = 0.5f;
+                    Command none;
+                    one.step(none, TRIAL_STEP);
+                }
+                fired += foe.sinceFired < 2.0f ? 1 : 0;
+            }
+            log("sight: " + cases[f] + " " + fired);
+        }
+'''
+
+
+def rules_only(name, snippet, judge, **fields):
+    """A part that asks the rules alone: @snippet runs once, as the game begins, and
+    @judge has what it logged."""
+    def run(args):
+        copy = copy_of(args.package, quiet='true', **fields)
+        begun = 'run.begin(chosen, firstPause, firstWave, hour);'
+        patch(copy, 'game.as', begun, begun + snippet)
+        game = Game(copy, **UNSEEN)
+        try:
+            game.heard(0, name, 10.0)
+            verdict = judge([l for l in game.said() if l.startswith(name)])
+        finally:
+            told = log_verdict(game, *game.close())
+            shutil.rmtree(os.path.dirname(copy), ignore_errors=True)
+        return [(name,) + verdict, (name + ' log',) + told]
+    return run
+
+
+def judge_sight(lines):
+    seen = {l.split()[1]: int(l.split()[2]) for l in lines}
+    return (len(seen) == 4 and seen['light'] == seen['shown'] == 3 and seen['dark'] == 0 and seen['stone'] == 0,
+            'of three, fired at somebody 22 m off within 1.2 s: ' + ', '.join('%s %d' % s for s in seen.items()))
+
+
 def go_to(game, place, near=0.4, seconds=12.0):
     """On foot, by the shortest way: whether it got there."""
     until = time.time() + seconds
@@ -656,7 +815,7 @@ WALL = '''
                 Rounds up;
                 Events none;
                 Body@[] nobody;
-                up.moon.begin(0.0f);
+                @up.moon = moon;
                 vec3 way = anyWay(CRATER_AT[0]);
                 Body@ by = made(PERSON, (CRATER_AT[0] + way * (0.05f * k / RADIUS)).normalized(), way);
                 up.fire(by, (by.ahead + by.up * (k < 4 ? 0.0f : 0.1f)).normalized(), none);
@@ -669,23 +828,84 @@ WALL = '''
 '''
 
 
-def wall(args):
+def judge_wall(lines):
     """Whether a slow frame carries a round through a crater's wall."""
-    copy = copy_of(args.package, quiet='true')
-    begun = 'match.begin(chosen, firstPause, firstWave, hour);'
-    patch(copy, 'game.as', begun, begun + WALL)
-    game = Game(copy, **UNSEEN)
-    try:
-        game.heard(0, 'wall', 10.0)
-        lay = [[float(v) for v in l.split()[1:]] for l in game.said() if l.startswith('wall')]
-    finally:
-        told = log_verdict(game, *game.close())
-        shutil.rmtree(os.path.dirname(copy), ignore_errors=True)
+    lay = [[float(v) for v in l.split()[1:]] for l in lines]
     through = sum(v < 0.0 for rate in lay for v in rate)
     apart = max([max(shot) - min(shot) for shot in zip(*lay)] or [9.9])
-    return [('wall', len(lay) == 4 and not through and apart < 0.3,
-             '%d of %d rounds went through it, at 144 to 20 frames a second, and each came down within %.2f m of the same place' % (
-                 through, sum(map(len, lay)), apart)), ('wall log',) + told]
+    return (len(lay) == 4 and not through and apart < 0.3,
+            '%d of %d rounds went through it, at 144 to 20 frames a second, and each came down within %.2f m of the same place' % (
+                through, sum(map(len, lay)), apart))
+
+
+# How high a round is 33 m on, fired a little down, level and a little up, at four paces
+# of the game.
+LEVEL = '''
+        array<float> rates = {144.0f, 60.0f, 30.0f, 20.0f};
+        array<float> tilts = {-0.02f, -0.005f, -0.0005f, 0.0f, 0.005f};
+        for (uint f = 0; f < rates.length(); ++f)
+        {
+            string high;
+            for (uint k = 0; k < tilts.length(); ++k)
+            {
+                Rounds up;
+                Events none;
+                Body@[] nobody;
+                @up.moon = moon;
+                Body@ by = made(PERSON, vec3(0, -1, 0), vec3(0, 0, 1));
+                up.fire(by, (by.ahead + by.up * tilts[k]).normalized(), none);
+                while (up.all[0].flying() && up.all[0].turned < 33.0f / RADIUS)
+                    up.step(1.0f / rates[f], nobody, none);
+                high += " " + up.all[0].height;
+            }
+            log("level:" + high);
+        }
+'''
+
+
+def judge_level(lines):
+    high = [[float(v) for v in l.split()[1:]] for l in lines]
+    apart = max([max(shot) - min(shot) for shot in zip(*high)] or [9.9])
+    most = max([v for rate in high for v in rate] or [9.9])
+    return (len(high) == 4 and apart < 0.1 and most < tuning('TALL'),
+            '33 m on, shots aimed within a degree of level were %.2f m up at the most, and within %.2f m of the same at 144 to 20 frames a second' % (
+                most, apart))
+
+
+# A round fired at somebody 8 to 11 m off, at four paces of the game: where it comes down
+# from them, and whether they have it a moment later.
+FEET = '''
+        array<float> rates = {144.0f, 60.0f, 30.0f, 20.0f};
+        for (uint f = 0; f < rates.length(); ++f)
+        {
+            string lay;
+            for (int k = 0; k < 8; ++k)
+            {
+                Rounds up;
+                Events none;
+                @up.moon = moon;
+                Body@ by = made(PERSON, vec3(0, -1, 0), vec3(0, 0, 1));
+                Body@ hit = made(PERSON, rolled(by.up, by.ahead, (8.0f + 0.4f * k) / RADIUS) * by.up, by.ahead);
+                hit.gun = hit.holds;
+                Body@[] both = {by, hit};
+                up.fire(by, (hit.chest() - by.muzzle()).normalized(), none);
+                for (float t = 0.0f; t < 1.0f && up.all[0].flying(); t += 1.0f / rates[f])
+                    up.step(1.0f / rates[f], both, none);
+                float off = hit.health < PLAYER_HEALTH && up.all[0].flight == LYING ? walk(up.all[0].at.normalized(), hit.up) : 99.0f;
+                hit.gun -= 1;
+                up.step(1.0f / rates[f], both, none);
+                lay += " " + off + (hit.gun == hit.holds ? "+" : "-");
+            }
+            log("feet:" + lay);
+        }
+'''
+
+
+def judge_feet(lines):
+    lay = [v for l in lines for v in l.split()[1:]]
+    return (len(lay) == 32 and all(v.endswith('+') for v in lay) and max(float(v[:-1]) for v in lay) < 1.0,
+            '%d of %d rounds that hit somebody were theirs at once, at 144 to 20 frames a second, and lay up to %.2f m from their feet' % (
+                sum(v.endswith('+') for v in lay), len(lay), max([float(v[:-1]) for v in lay] or [99.0])))
 
 
 def play_stone(game):
@@ -744,12 +964,20 @@ FRAME = 1000.0 / 144.0
 
 
 def fast(args):
-    """The game plays itself at its own pace, with validation and vsync off, and by
-    itself: another program on the machine would be measured with it. Another machine
-    comes for each that breaks, or half the wave is gone before it is measured."""
-    copy = copy_of(args.package, seed=3, trial=1.0, firstWave=22, firstPause=0.5)
+    """In a full wave, where another machine comes for each that breaks, or half of it
+    is gone before it is measured. And in a deathmatch, which nobody wins meanwhile."""
     gone = 'bodies.removeAt(uint(bodies.findByRef(gone)));'
-    patch(copy, 'survival.as', gone, gone + ' place(gone.kind, -gone.up);')
+    return (timed(args, 'fast', int(tuning('MOST_MACHINES')) - 1, 'machines', None, [('survival.as', gone, gone + ' place(gone.kind, -gone.up);')],
+                  seed=3, trial=1.0, firstWave=22, firstPause=0.5) +
+            timed(args, 'fast match', int(tuning('FIGHTERS')) - 2, 'rivals', {'POINTS_TO_WIN': 1000}, [], seed=3, trial=1.0, deathmatch='true'))
+
+
+def timed(args, part, least, whom, tuned, patches, **fields):
+    """The game plays itself at its own pace, with validation and vsync off, and by
+    itself: another program on the machine would be measured with it."""
+    copy = copy_of(args.package, tuned, **fields)
+    for each in patches:
+        patch(copy, *each)
     path = os.path.join(copy, 'game.json')
     with open(path, encoding='utf-8') as f:
         settings = json.load(f)
@@ -776,10 +1004,10 @@ def fast(args):
     slow, there = max(middle('cpuWorkP99Ms'), middle('gpuBusyP99Ms')), sorted(counts)[len(counts) // 2]
     # With vsync off the display still sets the pace, here at 144 a second: the
     # frame's length says it was kept up with, and the work how much room is left.
-    return [('fast', slow < FRAME and middle('frameMedianMs') < 1.02 * FRAME and size == (1920, 1080) and there >= tuning('MOST_MACHINES') - 1,
-             'at %s with %d machines and %d at the least, a frame each %.2f ms: CPU %.2f ms and GPU %.2f ms at the median, %.2f and %.2f at the 99th of 100, of %.2f' % (
-                 '%d x %d' % size, there, min(counts), middle('frameMedianMs'), middle('cpuWorkMedianMs'), middle('gpuBusyMedianMs'), middle('cpuWorkP99Ms'),
-                 middle('gpuBusyP99Ms'), FRAME)), ('fast log',) + told]
+    return [(part, slow < FRAME and middle('frameMedianMs') < 1.02 * FRAME and size == (1920, 1080) and there >= least,
+             'at %s with %d %s and %d at the least, a frame each %.2f ms: CPU %.2f ms and GPU %.2f ms at the median, %.2f and %.2f at the 99th of 100, of %.2f' % (
+                 '%d x %d' % size, there, whom, min(counts), middle('frameMedianMs'), middle('cpuWorkMedianMs'), middle('gpuBusyMedianMs'), middle('cpuWorkP99Ms'),
+                 middle('gpuBusyP99Ms'), FRAME)), (part + ' log',) + told]
 
 
 def play_lost(game):
@@ -935,6 +1163,58 @@ def soak(args):
     return results
 
 
+STOOD = re.compile(r'stood: (\w+) (-?\d+) points, (\d+) hits, (\d+) far, (\d+) own, (\d+) caught, (\d+) down, farthest (\S+)')
+
+
+def match(args):
+    """Three deathmatches with nobody at the keys, many times as fast, and what they add up to."""
+    every, points = [], {'near': 0, 'far': 0}
+    wins, lasts = int(tuning('POINTS_TO_WIN')), tuning('MATCH_LASTS')
+    # The last is one that nobody wins before its time is up.
+    games = {1: {}, 2: {}, 3: {'POINTS_TO_WIN': 1000, 'MATCH_LASTS': 100.0}}
+
+    def play_match(game, timed_out):
+        until = time.time() + 60.0
+        while time.time() < until and len([l for l in game.said() if l.startswith('stood')]) < 6:
+            time.sleep(0.5)
+        time.sleep(0.3)
+        said, columns = game.said(), game.words(r'Column \d')
+        message = game.look().message
+        stood = [STOOD.match(l).groups() for l in said if l.startswith('stood')]
+        ended = re.search(r'match: over after (\S+) s, won by (\w+) with (\d+)', '\n'.join(said))
+        if not ended or len(stood) != 6:
+            return False, 'no summary: %s' % said[-4:]
+        # The table on the screen, line by line, against the hits as they were told.
+        table = list(zip(*[(columns['Column %d' % (i + 1)] or '').split('\n')[1:] for i in range(7)]))
+        added = {s[0]: 0 for s in stood}
+        for by, won in re.findall(r'^hit: \w+ by (\w+) from \S+ m, (-?\d+) to', '\n'.join(said), re.M):
+            added[by] += int(won)
+            if int(won) > 0:
+                points['near' if int(won) == 1 else 'far'] += int(won)
+        every.append(stood)
+        wrong = [l for l in said if l.startswith(('rounds', 'stuck'))]
+        order = [int(s[1]) for s in stood]
+        high, after = max(order), float(ended.group(1))
+        return (table == [s[:7] for s in stood] and all(added[s[0]] == int(s[1]) for s in stood) and ended.group(2) + (
+                    ' WIN' if ended.group(2) == 'YOU' else ' WINS') in message and int(ended.group(3)) == high and not wrong
+                and order == sorted(order, reverse=True) and (abs(after - games[3]['MATCH_LASTS']) < 0.1 if timed_out else high >= wins or abs(after - lasts) < 0.1),
+                '%s after %s s, %s; the table is what the hits add up to%s' % (
+                    message.split('\n')[0], ended.group(1), ', '.join('%s %s' % s[:2] for s in stood), '; ' + '; '.join(wrong[:3]) if wrong else ''))
+    results = []
+    with ThreadPoolExecutor(3) as pool:
+        for told in pool.map(lambda n: alone('match %d' % n, lambda game: play_match(game, bool(games[n])), games[n], seed=n, trial=TRIAL_PACE,
+                                             deathmatch='true')(args), games):
+            results += told
+    who = {}
+    for name, *counts in (s for stood in every for s in stood):
+        who[name] = [a + int(float(b)) for a, b in zip(who.get(name, [0] * 7), counts)]
+    share = points['far'] / max(1, sum(points.values()))
+    results.append(('round the moon', len(who) == 6 and all(w[1] > 0 and w[4] > 0 for w in who.values()) and 0.2 < share < 0.6,
+                    '%.0f %% of the points came from beyond the horizon; hits and catches of each: %s' % (
+                        100.0 * share, ', '.join('%s %d and %d' % (n, w[1], w[4]) for n, w in sorted(who.items())))))
+    return results
+
+
 # What a copy with other numbers in it says of itself.
 CHANGED = re.compile(r'Package: \d+ of \d+ files differ from its manifest')
 
@@ -978,6 +1258,7 @@ def smoke(args):
 
 PARTS = {
     'soak': soak,
+    'match': match,
     'lost': alone('lost', play_lost, seed=7, firstPause=0.5),
     'own': alone('own', play_own, {'MACHINE_RUN': 0.0, 'SAFE_SECONDS': 1000.0}, quiet='true', target=14.0, wakes='true'),
     'orbit': alone('orbit', play_orbit, quiet='true'),
@@ -992,7 +1273,13 @@ PARTS = {
     'magpie': alone('magpie', play_magpie, quiet='true', target=16.0, targetKind=5, wakes='true'),
     'falls': alone('falls', play_falls, quiet='true'),
     'hole': alone('hole', play_hole, quiet='true'),
-    'wall': wall,
+    'wall': rules_only('wall', WALL, judge_wall),
+    'level': rules_only('level', LEVEL, judge_level),
+    'feet': rules_only('feet', FEET, judge_feet),
+    'sight': rules_only('sight', SIGHT, judge_sight),
+    'beyond': alone('beyond', play_beyond, seed=5, deathmatch='true', quiet='true', target=33.0),
+    'down': alone('down', play_down, seed=5, deathmatch='true', quiet='true', target=10.0),
+    'other': alone('other', play_other, quiet='true'),
     'stone': alone('stone', play_stone, quiet='true'),
     'night': alone('night', play_night, {'MACHINE_RUN': 0.0, 'SAFE_SECONDS': 1000.0}, quiet='true', target=18.0, wakes='true', hour=200.0),
     # What it fires as you walk there comes back to it, and it has to outlive that.

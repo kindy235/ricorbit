@@ -64,8 +64,9 @@ class Lights
         }
     }
 
-    void show(Rounds@ rounds, const vec3 &in eye, float dt)
+    void show(Rounds@ rounds, Body@ me, float dt)
     {
+        vec3 eye = me.eye();
         for (uint i = 0; i < flashes.length(); ++i)
         {
             Flash@ f = flashes[i];
@@ -91,16 +92,16 @@ class Lights
                 continue;
             lit[i] = math::min(1.0f, lit[i] + dt * 5.0f);
             glows[i].transform.position = r.at;
-            glows[i].light.color = colourOf(r);
+            glows[i].light.color = colourOf(r, me);
             glows[i].light.intensity = 7.0f * lit[i];
         }
     }
 }
 
-// Gold for the player's, red for the machines', and violet for one to jump.
-vec3 colourOf(Round@ r)
+// Gold for the player's, red for anybody else's, and violet for one to jump.
+vec3 colourOf(Round@ r, Body@ me)
 {
-    return r.owner.person ? vec3(1.0f, 0.62f, 0.22f) : r.low ? vec3(0.75f, 0.16f, 1.0f) : vec3(1.0f, 0.16f, 0.07f);
+    return r.owner is me ? vec3(1.0f, 0.62f, 0.22f) : r.low ? vec3(0.75f, 0.16f, 1.0f) : vec3(1.0f, 0.16f, 0.07f);
 }
 
 // The nearest round in flight within `reach` that is not one of `taken`.

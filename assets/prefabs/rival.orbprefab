@@ -1,0 +1,981 @@
+{
+    "entities": [
+        {
+            "childIndices": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+            ],
+            "components": {
+                "PrefabLinkComponent": {
+                    "id": "051624b6-566d-49b8-a1a0-abb9a30d2174"
+                },
+                "TagComponent": {
+                    "tag": "Rival"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "name": "Rival"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.2787308096885681,
+                        0.10000000149011612,
+                        0.36000001430511475
+                    ],
+                    "min": [
+                        -0.2787308096885681,
+                        -0.6600000262260437,
+                        -0.23000000417232513
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "ae706ffe-2b2e-478c-bdd0-36133ffb1f69",
+                        "path": "assets/materials/suit.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/suit.glb",
+                        "params": {
+                            "data": {
+                                "asset": "77cd990c-7f1d-4fe5-9d7d-fcc29a9ed716",
+                                "path": "assets/models/suit.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "fa667301-6a0e-480c-b8be-fa6ca22ddfe1"
+                },
+                "TagComponent": {
+                    "tag": "Machine Hull"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Hull"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.16500000655651093,
+                        0.03500000014901161,
+                        0.16500000655651093
+                    ],
+                    "min": [
+                        -0.16500000655651093,
+                        -0.29499998688697815,
+                        -0.16500000655651093
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "ae706ffe-2b2e-478c-bdd0-36133ffb1f69",
+                        "path": "assets/materials/suit.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/helmet.glb",
+                        "params": {
+                            "data": {
+                                "asset": "a40c3c30-6361-4ade-9221-24c3d2edbaaf",
+                                "path": "assets/models/helmet.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "a029754f-f3c2-403f-856b-eb1fc1c77f0d"
+                },
+                "TagComponent": {
+                    "tag": "Figure Head"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Figure Head"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.13500000536441803,
+                        0.11999999731779099,
+                        0.13500000536441803
+                    ],
+                    "min": [
+                        -0.13500000536441803,
+                        -0.11999999731779099,
+                        -0.13500000536441803
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "7ef66740-d9c5-455f-a955-7e17f4659f33",
+                        "path": "assets/materials/visor.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere 210ff7bd",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "e2da7b2c-3b42-459d-a481-2328ea4135b7"
+                },
+                "TagComponent": {
+                    "tag": "Machine Lens"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        0.13500000536441803,
+                        0.11999999731779099,
+                        0.13500000536441803
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Lens"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "PrefabLinkComponent": {
+                    "id": "690977ab-6120-4e64-8761-e3c05ebea569"
+                },
+                "SpriteComponent": {
+                    "billboard": "camera",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        0.550000011920929,
+                        0.550000011920929
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/glow.png",
+                        "params": {
+                            "data": {
+                                "asset": "3bf3a34c-703b-4be0-b567-a7db10472990",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/glow.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.800000011920929
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Machine Eye"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Machine Eye"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "PrefabLinkComponent": {
+                    "id": "e27dc130-4dc2-4a59-b99c-233c074b1da5"
+                },
+                "SpriteComponent": {
+                    "billboard": "camera",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        0.44999998807907104,
+                        0.44999998807907104
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/glow.png",
+                        "params": {
+                            "data": {
+                                "asset": "3bf3a34c-703b-4be0-b567-a7db10472990",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/glow.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.800000011920929
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Figure Lamp"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Figure Lamp"
+        },
+        {
+            "childIndices": [
+                7
+            ],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.1617186814546585,
+                        0.2274198830127716,
+                        0.05596407502889633
+                    ],
+                    "min": [
+                        -0.10917925089597702,
+                        -0.05656854063272476,
+                        -0.49471473693847656
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "ae706ffe-2b2e-478c-bdd0-36133ffb1f69",
+                        "path": "assets/materials/suit.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/arm_aim.glb",
+                        "params": {
+                            "data": {
+                                "asset": "ad4abdf2-7072-473a-88ae-b1a20cfe9178",
+                                "path": "assets/models/arm_aim.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "17adfa88-c75e-4dff-a9a5-e3fc9688b951"
+                },
+                "TagComponent": {
+                    "tag": "Figure Aim"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Figure Aim"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.2150000035762787,
+                        0.125,
+                        -0.11999999731779099
+                    ],
+                    "min": [
+                        0.02500000037252903,
+                        -0.06499999761581421,
+                        -1.0299999713897705
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "e76d0172-d491-462e-b18d-e85fe17f19ed",
+                        "path": "assets/materials/gun.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/figure_gun.glb",
+                        "params": {
+                            "data": {
+                                "asset": "d56d9f3c-3f33-4b24-9ab4-99e5bd54428c",
+                                "path": "assets/models/figure_gun.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "948e8b9e-754b-4f12-8b8f-4299cd8ae980"
+                },
+                "TagComponent": {
+                    "tag": "Figure Gun"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Figure Gun"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.0881294384598732,
+                        0.11332778632640839,
+                        0.01998608186841011
+                    ],
+                    "min": [
+                        -0.11707784235477448,
+                        -0.13488785922527313,
+                        -0.629086434841156
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "ae706ffe-2b2e-478c-bdd0-36133ffb1f69",
+                        "path": "assets/materials/suit.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/arm_hand.glb",
+                        "params": {
+                            "data": {
+                                "asset": "654aaff1-d359-4490-94da-3cf234d63f39",
+                                "path": "assets/models/arm_hand.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "872f8c4d-07b0-442b-9619-bb5069eeb5dc"
+                },
+                "TagComponent": {
+                    "tag": "Figure Hand"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Figure Hand"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.10236743092536926,
+                        0.4300000071525574,
+                        0.09460172802209854
+                    ],
+                    "min": [
+                        -0.10236743092536926,
+                        -0.029999999329447746,
+                        -0.10499999672174454
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "ae706ffe-2b2e-478c-bdd0-36133ffb1f69",
+                        "path": "assets/materials/suit.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/thigh.glb",
+                        "params": {
+                            "data": {
+                                "asset": "c2f0fb08-e1da-4671-ae74-3b1c612d8f7e",
+                                "path": "assets/models/thigh.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "3b6a936b-49d3-4956-97f7-407d46c3d6ce"
+                },
+                "TagComponent": {
+                    "tag": "Figure Thigh"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Figure Thigh"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.08286887407302856,
+                        0.4300000071525574,
+                        0.10000000149011612
+                    ],
+                    "min": [
+                        -0.08286887407302856,
+                        -0.05000000074505806,
+                        -0.17000000178813934
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "ae706ffe-2b2e-478c-bdd0-36133ffb1f69",
+                        "path": "assets/materials/suit.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/shin.glb",
+                        "params": {
+                            "data": {
+                                "asset": "096ad8e7-48fc-42ca-a34f-c72e1249258d",
+                                "path": "assets/models/shin.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "b14a637d-ad1e-4d81-bc81-3f557220cdff"
+                },
+                "TagComponent": {
+                    "tag": "Figure Shin"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Figure Shin"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.10236743092536926,
+                        0.4300000071525574,
+                        0.09460172802209854
+                    ],
+                    "min": [
+                        -0.10236743092536926,
+                        -0.029999999329447746,
+                        -0.10499999672174454
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "ae706ffe-2b2e-478c-bdd0-36133ffb1f69",
+                        "path": "assets/materials/suit.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/thigh.glb",
+                        "params": {
+                            "data": {
+                                "asset": "c2f0fb08-e1da-4671-ae74-3b1c612d8f7e",
+                                "path": "assets/models/thigh.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "540f1bf9-1a5c-416e-9cd3-b4f56074e3aa"
+                },
+                "TagComponent": {
+                    "tag": "Figure Thigh"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Figure Thigh"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.08286887407302856,
+                        0.4300000071525574,
+                        0.10000000149011612
+                    ],
+                    "min": [
+                        -0.08286887407302856,
+                        -0.05000000074505806,
+                        -0.17000000178813934
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "ae706ffe-2b2e-478c-bdd0-36133ffb1f69",
+                        "path": "assets/materials/suit.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "assets/models/shin.glb",
+                        "params": {
+                            "data": {
+                                "asset": "096ad8e7-48fc-42ca-a34f-c72e1249258d",
+                                "path": "assets/models/shin.glb"
+                            },
+                            "type": "file"
+                        }
+                    }
+                },
+                "PrefabLinkComponent": {
+                    "id": "828d649e-19cb-48e8-b506-ee5fb9a56a3b"
+                },
+                "TagComponent": {
+                    "tag": "Figure Shin"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": true,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "name": "Figure Shin"
+        },
+        {
+            "childIndices": [],
+            "components": {
+                "PrefabLinkComponent": {
+                    "id": "dd520616-5c85-4490-a842-a3690c19a25f"
+                },
+                "TagComponent": {
+                    "tag": "Figure Name"
+                },
+                "TextComponent": {
+                    "alignment": "CENTER",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.8999999761581421
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 1.0,
+                    "screenPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "space": "world",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 0.25999999046325684
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        -2.140000104904175,
+                        0.0
+                    ]
+                }
+            },
+            "name": "Figure Name"
+        }
+    ],
+    "format": "ORBITUS_SUBTREE_JSON",
+    "rootIndex": 0,
+    "version": "16.0"
+}

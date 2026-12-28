@@ -7,7 +7,7 @@
             ],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "58f99063-3cb0-4727-915e-fd2076565049"
+                    "id": "b9db0b94-6e35-4b54-9533-db7b442fd3c7"
                 },
                 "TagComponent": {
                     "tag": "Round"
@@ -57,7 +57,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere be0fcfb7",
+                        "name": "Sphere c1a084aa",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -68,7 +68,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "08911ada-1b02-4b31-93f2-1bcd1a951392"
+                    "id": "e112ef39-45d9-4069-b24c-e7d5f1af79c9"
                 },
                 "TagComponent": {
                     "tag": "Round Core"
@@ -104,7 +104,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "fc9125d4-e24d-4080-934e-55ff052a4e17"
+                    "id": "f8ca8c97-e40e-4ae7-8be7-bf8303001817"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",

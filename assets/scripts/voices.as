@@ -78,7 +78,7 @@ class Voices
             // as one sound, and half of each would be louder than all of either.
             a.volume = loud * front;
             b.volume = loud * (1.0f - front);
-            float pitch = (r.owner.person ? 1.0f : r.low ? 0.60f : 0.80f) * (1.0f + 0.30f * warning[v] * warning[v]);
+            float pitch = (r.owner is ear ? 1.0f : r.low ? 0.60f : 0.80f) * (1.0f + 0.30f * warning[v] * warning[v]);
             a.pitch = pitch;
             b.pitch = pitch;
         }

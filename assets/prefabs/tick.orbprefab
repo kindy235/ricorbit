@@ -14,7 +14,7 @@
             ],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "ee0fd05d-6255-464d-a944-f4c227cae91d"
+                    "id": "66eb473f-f2ae-4472-871a-a1f282c8cd21"
                 },
                 "TagComponent": {
                     "tag": "Machine"
@@ -75,7 +75,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "9b51d6d0-d999-430a-bd4c-5af58269c68e"
+                    "id": "22ebd4e6-fa15-465b-b61f-c35b2b064cac"
                 },
                 "TagComponent": {
                     "tag": "Machine Hull"
@@ -142,7 +142,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "03c6681f-6df6-4da7-bc0b-22685acfe4db"
+                    "id": "af564c76-b594-4d90-95a0-f4e3348068d4"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -209,7 +209,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "f5821c2a-df62-4da0-86d4-1c9909336dbe"
+                    "id": "be5dfdea-5a44-4228-b2d2-a8785fe2e4b4"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -276,7 +276,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "6c543ab2-0cad-4c1f-9745-3467ac0dbfc6"
+                    "id": "f8959441-b9a0-421b-812c-84414d208c29"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -343,7 +343,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "4b7ab462-6122-488f-9718-496a7f91a1a5"
+                    "id": "dc209d91-708c-47f9-ad86-45c386ad2034"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -410,7 +410,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "c05af96e-3d88-4506-8ec8-161a75cb447e"
+                    "id": "b5516f68-0ca8-4e30-bb96-c92b7274e758"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -477,7 +477,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "7a1042d4-9969-487d-a2f5-a08e8abe7b87"
+                    "id": "094f9bd2-2b24-4591-a8d1-71cc6d3db175"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -533,7 +533,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 2f534114",
+                        "name": "Sphere e2846c89",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -544,7 +544,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "90dd6ab7-307b-4243-a455-3a77c6d906f9"
+                    "id": "7f09ff6c-f811-4180-815d-3aa7d9a6c329"
                 },
                 "TagComponent": {
                     "tag": "Machine Lens"
@@ -580,7 +580,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "19fd61d3-854f-4490-8719-7b89836dfbe7"
+                    "id": "a06f4199-d93a-4ab3-9b7b-e68f628c75d8"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",

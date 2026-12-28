@@ -15,7 +15,8 @@ class Command
 class Body
 {
     Kind kind = PERSON;             // kinds.as fills in the rest from it
-    bool person = false;
+    bool person = false;            // its gun runs out, and its rounds stay on the moon
+    int seat = 0;                   // which of those in a deathmatch it is
     vec3 up = vec3(0, -1, 0);       // where it is on the ground
     vec3 ahead = vec3(0, 0, 1);     // where it faces, along the ground
     float pitch = 0.0f;
@@ -112,6 +113,25 @@ class Body
             height = floor;
             rise = 0.0f;
         }
+    }
+
+    // Whole again, and somewhere else.
+    void appear(const vec3 &in at, const vec3 &in facing)
+    {
+        up = at;
+        ahead = facing;
+        floor = ground(up);
+        height = floor;
+        pitch = 0.0f;
+        rise = 0.0f;
+        warning = 0.0f;
+        velocity = vec3(0);
+        tall = stands;
+        health = PLAYER_HEALTH;
+        safe = SAFE_AT_FIRST;
+        sinceFired = 10.0f;
+        sinceGrasp = 10.0f;
+        sinceLeapt = 10.0f;
     }
 
     // Elsewhere on the ground, by a little: what it stood in is there.

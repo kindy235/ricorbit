@@ -65,6 +65,8 @@ first and 11 % end at a beacon. Before there were monoliths, 12 beacons ended 22
 - One that has fallen lies under a beam of light 7 m tall, so it can be seen from
   beyond the horizon.
 - What it hits, it hits: a machine, another machine's back, or you.
+- It falls where it hit, and flies the same at 20 frames a second as at 144. `play.py`'s
+  `level`, `feet` and `wall` step it at both, since a slow frame is 2.6 m of its way.
 
 ## Living through one
 
@@ -120,6 +122,54 @@ steps of a fixed length, so a seed gives the same game every time. It fails when
 machine goes 15 s without moving a metre or firing, or when waves 11 to 15 do not
 hurt more than 6 to 10, and those more than 1 to 5.
 
+## Deathmatch
+
+Six on the same moon: you and five others, with the same body, the same gun and the same
+hands. `M` goes from the waves to it and back.
+
+- **There are 48 rounds, and nobody can add to them.** Each begins with eight, and a gun
+  holds twelve. Whoever fetches or catches a round has it, so what you miss with is what
+  you are shot with.
+- **A hit is one point, and two if the round flew more than 26 m**, which is further than
+  anybody standing can see anybody else standing. Your own round costs you one.
+- **Whoever leads stands under a light 14 m tall**, seen from 50 m off. So there is always
+  somebody to send a round to over the horizon, and leading is dangerous.
+- **Three hits and you are down.** All you held but three falls there. You are back after
+  2.5 s, in the most out of the way of a dozen places, with up to eight: the rest are
+  those that have lain longest with nobody near.
+- **It ends at 25 points or after five minutes**, in a table of how everybody stood.
+
+A round that hits somebody falls at their feet, and is usually theirs a moment later.
+
+### Those who play it
+
+`duellist.as` fills in a `Command`, as a person's keys do, and is held to what a person has:
+
+- It sees what is before it, in the light or near, with nothing between: 26 m, and half
+  that in the dark until somebody fires. It notices after 0.25 to 0.45 s.
+- Of what is over the horizon it knows the lights, and where it heard a shot.
+- It turns no faster than a hand and its aim is off by a little. It can do nothing about a
+  round that is less than 0.22 s away when it sees it, and in a fight more than half of
+  those that come round go unnoticed.
+
+The five differ in how straight they shoot, how near they like to be, and whether they
+catch or duck. Pallas catches most, Juno comes closest, Vesta stays furthest off and aims best.
+
+**The first ones made the orbit scenery.** They fought at 12 m and one hit in twenty came
+from over the horizon. Three things changed that: they fight from further off, they send
+rounds at the light and at shots they hear, and what comes round is not always noticed in a
+fight. About a third of the points come from there now, and `play.py` fails under a fifth.
+
+**And they ran out.** With six rounds each, somebody came back with one on average, the rest
+lying about or in other guns. With eight each, and three kept by whoever goes down, it is
+five or six.
+
+**Nobody is best.** Over six matches they had 98 to 110 points each, and five of the six won
+one. A match lasts about three minutes, and each of them is hit every 13 s in it.
+
+A name is over a rival only while you could see them. Text here is drawn over whatever
+stands before it, and would give everybody away through the moon.
+
 ## What a hit is made of
 
 A shot that lands stops time for 70 ms: the match runs at a twentieth of its
@@ -151,13 +201,14 @@ is ahead or behind and how far, and holds that against where it was.
 
 | Part | Files | What it may do |
 |---|---|---|
-| Who decides | `brains.as`, and `rival.as` for the trials | Fills in a `Command`: a person's from the keys, a machine's from what it sees |
-| The rules | `moon.as`, `body.as`, `kinds.as`, `rounds.as`, `survival.as`, over `globe.as`, `tuning.as` and `map.as` | Take commands and a time step, and write down what happened in `events.as` |
-| What is shown | `view.as`, over `gun.as`, `machines.as`, `lights.as`, `voices.as` and `pool.as` | Reads the match and its events. Never changes it, but asks for a slower moment as a hit lands |
+| Who decides | `brains.as`, `duellist.as` in a deathmatch, and `rival.as` for the trials | Fills in a `Command`: a person's from the keys, a machine's from what it sees |
+| The rules | `survival.as` and `deathmatch.as`, each a `match.as`, over `moon.as`, `body.as`, `kinds.as`, `rounds.as`, `globe.as`, `tuning.as` and `map.as` | Take commands and a time step, and write down what happened in `events.as` |
+| What is shown | `view.as`, over `gun.as`, `machines.as`, `figures.as`, `standings.as`, `lights.as`, `voices.as` and `pool.as` | Reads the match and its events. Never changes it, but asks for a slower moment as a hit lands |
 | What joins them | `game.as` | The one script that runs: decide, step, show |
 
 `tools/check_layers.py` holds the rules to it. Three things come of it. A
-machine is told to do nothing a person cannot be told. A second player is a second `Command`.
+machine is told to do nothing a person cannot be told. A second player is a second
+`Command`, and a deathmatch is six of them.
 And a round is only where, when and how it was fired, which is all another
 machine would have to be told.
 
@@ -170,7 +221,8 @@ Worked round here, and listed for the engine in its roadmap's T4.25:
   the view widens, so they stay the size they are.
 - Change a material. A broken machine's eye goes out by being hidden.
 - Pause, or leave.
+- Put text in the world behind what stands before it, or line up a column of it on one side.
 
 ## What comes next
 
-A match against bots, for which `rival.as` is a beginning, and a menu and settings.
+Menus and settings, and then an icon, credits and Linux.

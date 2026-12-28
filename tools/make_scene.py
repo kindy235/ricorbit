@@ -126,7 +126,8 @@ class Editor:
         return e
 
     def words(self, name, content, height, colour, parent, position):
-        """Text in the world, its letters `height` units tall, facing the camera."""
+        """Text in the world, its letters `height` units tall, facing the camera, and
+        each line of it centred on its place, which is all the engine does with it."""
         e = self.entity(name, 'text.world', parent)
         self.place(e, position)
         world = self.call('entity.get', entity=e)['components']['TextComponent']['world']
@@ -233,6 +234,9 @@ def make_materials(ed):
                         'metallicRoughnessAoEmission': [0.3, 0.35, 1.0, 0.16]})
     glow('core', (0.15, 0.65, 1.0), 8.0)
     glow('beam', (1.0, 0.62, 0.20), 2.5)
+    glow('lead', (0.80, 0.90, 1.0), 3.0)
+    surface('suit', (0.58, 0.58, 0.60), 0.0, 0.70)
+    surface('visor', (0.03, 0.03, 0.04), 1.0, 0.10)
     material('blade', {'albedo': [0.10, 0.05, 0.16, 1.0], 'emissiveColor': [0.62, 0.16, 1.0],
                        'metallicRoughnessAoEmission': [0.5, 0.30, 1.0, 0.9]})
     for kind, colour in (('eye', (1.0, 0.18, 0.06)), ('eye_tick', (0.60, 1.0, 0.06)), ('eye_scythe', (0.72, 0.14, 1.0)),
@@ -266,7 +270,29 @@ def make_prefabs(ed, m):
 
     for kind in ('lantern', 'walker', 'tick', 'scythe', 'magpie'):
         p[kind] = make_machine(ed, m, kind)
+    p['rival'] = make_figure(ed, m)
     return p
+
+
+def make_figure(ed, m):
+    """Somebody else in a deathmatch, in a heap: figures.as poses it, and gives it a
+    name and a colour, which are of its seat. Its trunk, visor and glow go by the
+    names a machine's have."""
+    rival = ed.entity('Rival')
+    ed.model('Machine Hull', 'suit', m['suit'], rival)
+    ed.model('Figure Head', 'helmet', m['suit'], rival)
+    lens = ed.ball('Machine Lens', 0.135, m['visor'], rival)
+    ed.set(lens, 'TransformComponent', scale=[0.135, 0.120, 0.135])
+    ed.sprite('Machine Eye', 'glow', [0.55, 0.55], [1.0, 1.0, 1.0, 0.8], rival)
+    ed.sprite('Figure Lamp', 'glow', [0.45, 0.45], [1.0, 1.0, 1.0, 0.8], rival)
+    arm = ed.model('Figure Aim', 'arm_aim', m['suit'], rival)
+    ed.model('Figure Gun', 'figure_gun', m['gun'], arm)
+    ed.model('Figure Hand', 'arm_hand', m['suit'], rival)
+    for _ in range(2):
+        ed.model('Figure Thigh', 'thigh', m['suit'], rival)
+        ed.model('Figure Shin', 'shin', m['suit'], rival)
+    ed.words('Figure Name', '', 0.26, [1.0, 1.0, 1.0, 0.9], rival, at(0.0, 2.14, 0.0))
+    return ed.prefab(rival, 'rival')
 
 
 def make_machine(ed, m, kind):
@@ -403,8 +429,12 @@ def make_moon(ed, m):
     ed.call('renderSettings.set', fields={k: settings[k] for k in ('bloom', 'tonemap', 'vignette')})
 
 
-def make_effects(ed):
+def make_effects(ed, m):
     effects = ed.entity('Effects')
+
+    # Over whoever leads a deathmatch, about its own middle.
+    light = ed.ball('Lead Light', 1.0, m['lead'], effects)
+    ed.set(light, 'TransformComponent', scale=[0.07, tuning('LEAD_TALL') * 0.5, 0.07])
 
     def sparks(name, count, start, end, speed, life, size, **more):
         for _ in range(count):
@@ -499,6 +529,13 @@ def make_camera(ed, camera, m):
             mark = ed.sprite(name, image, [size, size], [0.0, 0.0, 0.0, 0.0], glass, billboard='none')
             ed.place(mark, [0.0, 0.0, -1.0])
     ed.words('Message', '', 0.055, [1.0, 0.90, 0.74, 0.0], glass, [0.0, 0.32, -1.0])
+    ed.words('Tally', '', 0.036, [1.0, 0.86, 0.50, 0.0], glass, [0.0, -0.13, -1.0])
+    # How everybody stood, at the end of a deathmatch: a column of text for each thing
+    # that is counted, on a dark ground.
+    board = ed.sprite('Board', None, [2.06, 0.37], [0.01, 0.01, 0.02, 0.86], glass, billboard='none')
+    ed.place(board, [0.0, 0.120, -1.04])
+    for i, x in enumerate((-0.82, -0.46, -0.24, -0.06, 0.12, 0.35, 0.57, 0.83)):
+        ed.words('Column %d' % (i + 1), '', 0.036, [0.95, 0.93, 0.88, 1.0], glass, [x, 0.10, -1.0])
 
 
 def make_screen(ed):
@@ -513,7 +550,17 @@ def make_screen(ed):
     for i in range(int(tuning('MAGAZINE'))):
         pip('Chamber %d' % (i + 1), 32.0 + i * 20.0, 64.0, 16.0, [2.4, 1.5, 0.5, 1.0])
     wave = ed.entity('Wave Text', 'text.screen', screen)
-    ed.set(wave, 'TextComponent', content='', scale=0.9, screenPosition=[32.0, 94.0], color=[0.86, 0.80, 0.70, 1.0])
+    ed.set(wave, 'TextComponent', content='', scale=0.9, screenPosition=[32.0, 97.0], color=[0.86, 0.80, 0.70, 1.0])
+
+    # A deathmatch's: a row for each who plays it, and under them the last hits.
+    def line(name, x, y, scale, alignment='LEFT'):
+        e = ed.entity(name, 'text.screen', screen)
+        ed.set(e, 'TextComponent', content='', scale=scale, screenPosition=[x, y], alignment=alignment, color=[1.0, 1.0, 1.0, 1.0])
+    for i in range(int(tuning('FIGHTERS'))):
+        line('Points %d' % (i + 1), 62.0, 126.0 + 22.0 * i, 0.9, 'RIGHT')
+        line('Name %d' % (i + 1), 74.0, 126.0 + 22.0 * i, 0.9)
+    for i in range(4):
+        line('Told %d' % (i + 1), 32.0, 272.0 + 20.0 * i, 0.75)
 
 
 def main(argv=None):
@@ -536,7 +583,7 @@ def main(argv=None):
     m = make_materials(ed)
     prefabs = make_prefabs(ed, m)
     make_moon(ed, m)
-    make_effects(ed)
+    make_effects(ed, m)
     make_camera(ed, camera, m)
     make_screen(ed)
     game = ed.entity('Game')

@@ -10,6 +10,8 @@ class Game : Behaviour
     Prefab tick;
     Prefab scythe;
     Prefab magpie;
+    Prefab rival;               // whom a deathmatch is against
+    bool deathmatch = false;    // rather than against waves of machines
     int seed = 0;               // 0 for one that differs every run
     float firstPause = 3.0f;
     int firstWave = 1;
@@ -21,26 +23,28 @@ class Game : Behaviour
     bool wakes = false;         // and does what its kind does
     float trial = 0.0f;         // the game plays itself, this many times as fast
 
-    private Survival match;
+    private Match@ match;
+    private Moon moon;
     private Person person;
-    private Rival rival;
+    private Rival bot;
     private Watch watch;
     private float owed = 0.0f;
     private View view;
     private InputAction again = input::action("again");
+    private InputAction other = input::action("other");
     private InputAction fire = input::action("fire");
 
     void onCreate()
     {
         input::cursorMode = CursorMode::Locked;
-        Prefab[] machines = {Prefab(), lantern, walker, tick, scythe, magpie};
+        Prefab[] machines = {rival, lantern, walker, tick, scythe, magpie};
         view.prepare(mine, theirs, low, machines);
         Entity[] beacons = scene::findAll("Beacon");
         for (uint i = 0; i < beacons.length(); ++i)
-            match.rounds.moon.standPost(beacons[i].transform.worldPosition);
+            moon.standPost(beacons[i].transform.worldPosition);
         Entity[] stones = scene::findAll("Monolith");
         for (uint i = 0; i < stones.length(); ++i)
-            match.rounds.moon.standStone(stones[i].transform.worldPosition, stones[i].transform.rotation * vec3(0, 0, 1));
+            moon.standStone(stones[i].transform.worldPosition, stones[i].transform.rotation * vec3(0, 0, 1));
         begin();
     }
 
@@ -51,7 +55,9 @@ class Game : Behaviour
             play(dt);
             return;
         }
-        bool begins = again.wasPressed() || (match.over && match.overFor > 1.0f && fire.wasPressed());
+        bool begins = again.wasPressed() || other.wasPressed() || (match.over && match.overFor > (deathmatch ? 2.5f : 1.0f) && fire.wasPressed());
+        if (other.wasPressed())
+            deathmatch = !deathmatch;
         if (begins)
             begin();
         Command c;
@@ -73,7 +79,8 @@ class Game : Behaviour
         for (; owed >= TRIAL_STEP; owed -= TRIAL_STEP)
         {
             Command c;
-            rival.decide(c, match, TRIAL_STEP);
+            if (!deathmatch)
+                bot.decide(c, cast<Survival>(match), TRIAL_STEP);
             match.step(c, TRIAL_STEP);
             watch.look(match, TRIAL_STEP);
         }
@@ -83,12 +90,34 @@ class Game : Behaviour
 
     private void begin()
     {
-        match.quiet = quiet;
-        match.spared = trial > 0.0f;
         uint chosen = seed != 0 ? uint(seed) : uint(random::range(1, 1000000000));
-        rival = Rival(chosen);
-        match.begin(chosen, firstPause, firstWave, hour);
+        if (deathmatch)
+            @match = duel(chosen);
+        else
+            @match = waves(chosen);
+    }
+
+    private Match@ waves(uint chosen)
+    {
+        Survival run;
+        @run.rounds.moon = moon;
+        run.quiet = quiet;
+        run.spared = trial > 0.0f;
+        bot = Rival(chosen);
+        run.begin(chosen, firstPause, firstWave, hour);
         if (target > 0.0f)
-            match.place(Kind(targetKind), rolled(match.player.up, match.player.ahead, target / RADIUS) * match.player.up, !wakes);
+            run.place(Kind(targetKind), rolled(run.player.up, run.player.ahead, target / RADIUS) * run.player.up, !wakes);
+        return run;
+    }
+
+    private Match@ duel(uint chosen)
+    {
+        Deathmatch run;
+        @run.rounds.moon = moon;
+        run.still = quiet;
+        run.begin(chosen, trial > 0.0f, hour);
+        if (target > 0.0f)
+            run.bodies[1].appear(rolled(run.player.up, run.player.ahead, target / RADIUS) * run.player.up, -run.player.ahead);
+        return run;
     }
 }

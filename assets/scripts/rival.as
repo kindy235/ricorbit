@@ -3,9 +3,12 @@
 // comes. How often it is hurt says how hard a wave is.
 class Rival
 {
-    private Random dice;
-    private float[] judged;         // the pass of each round it has made up its mind about
-    private bool[] heeds;
+    protected Random dice;
+    protected float[] judged;       // the pass of each round it has made up its mind about
+    protected bool[] heeds;
+    protected float straysAside = 0.015f;   // radians its aim may be off
+    protected float straysUp = 0.010f;
+    protected float rests = 0.45f;  // from one shot to the next
     private Body@[] whining;        // the machines about to fire that it has made up its mind about
     private bool[] steps;           // and whether it will step aside
     private Body@ sentAt;           // the walker a round is on its way round to
@@ -75,14 +78,14 @@ class Rival
         return mark;
     }
 
-    private void face(Command@ c, Body@ me, const vec3 &in way, float pitch, float dt)
+    protected void face(Command@ c, Body@ me, const vec3 &in way, float pitch, float dt)
     {
         const float most = 7.0f * dt;
         c.turn = math::clamp(math::atan2(dot(way, me.right()), dot(way, me.ahead)), -most, most);
         c.tilt = math::clamp(pitch - me.pitch, -most, most);
     }
 
-    private void engage(Command@ c, Body@ me, Body@ mark, float far, Moon@ moon, float dt)
+    protected void engage(Command@ c, Body@ me, Body@ mark, float far, Moon@ moon, float dt)
     {
         bool round = mark.kind == WALKER;       // the long way
         vec3 at = mark.mark() + mark.velocity * (far / me.roundSpeed);
@@ -95,15 +98,15 @@ class Rival
         if (mark.frail && (mark.chest() - me.chest()).length() < CATCH_REACH && (mark.kind == MAGPIE || !mark.standing()))
             c.grasp = dice.chance(0.5f);
         float off = math::abs(math::atan2(dot(way, me.right()), dot(way, me.ahead)));
-        if (me.gun <= 0 || me.sinceFired < 0.45f || off > 0.02f || math::abs(pitch - me.pitch) > 0.02f || far > (round ? 20.0f : 24.0f))
+        if (me.gun <= 0 || me.sinceFired < rests || off > 0.02f || math::abs(pitch - me.pitch) > 0.02f || far > (round ? 20.0f : 24.0f))
             return;
         // Not into a stone, a rim, or the wall of a hole it is in.
         bool level = round || far > 14.0f;
         if ((level && (me.height < IN_A_HOLE || mark.height < IN_A_HOLE)) ||
             !moon.clear(me.muzzle(), level ? me.muzzle() + me.look() * 8.0f : mark.mark()))
             return;
-        c.turn += dice.range(-0.015f, 0.015f);
-        c.tilt += dice.range(-0.010f, 0.010f);
+        c.turn += dice.range(-straysAside, straysAside);
+        c.tilt += dice.range(-straysUp, straysUp);
         c.fire = true;
         if (round)
         {
@@ -172,7 +175,7 @@ class Rival
 
     // Made up its mind once for each time a round comes: more often about one it
     // could see.
-    private bool heed(uint i, Round@ r, Body@ me)
+    protected bool heed(uint i, Round@ r, Body@ me)
     {
         float pass = r.firedAt + 1000.0f * r.laps + 1.0f;
         if (judged[i] != pass)
@@ -185,7 +188,7 @@ class Rival
 }
 
 // Watches a trial, and logs what tools/play.py asks of it: how long each wave
-// took, how often the player was hurt in it, and any machine that got nowhere.
+// took, how often the player was hurt in it, and anybody that got nowhere.
 class Watch
 {
     private Body@[] whom;
@@ -196,20 +199,14 @@ class Watch
     private int hurts = 0;
     float clock = 0.0f;
 
-    void look(Survival@ match, float dt)
+    void look(Match@ match, float dt)
     {
         clock += dt;
-        if (match.wave != wave)
-        {
-            wave = match.wave;
-            lasted = 0.0f;
-            hurts = match.player.hurts;
-        }
-        bool fighting = match.machines.length() > 0;
-        if (!fighting && whom.length() > 0)
-            log("trial: wave " + wave + " took " + lasted + " s and hurt " + (match.player.hurts - hurts) + ", at " + clock);
-        if (fighting)
-            lasted += dt;
+        Survival@ waves = cast<Survival>(match);
+        if (waves !is null)
+            time(waves, dt);
+        else if (match.over)
+            return;             // everybody stands still, and may
         for (int i = int(whom.length()) - 1; i >= 0; --i)
         {
             if (whom[i].health > 0)
@@ -218,9 +215,11 @@ class Watch
             was.removeAt(uint(i));
             since.removeAt(uint(i));
         }
-        for (uint i = 0; i < match.machines.length(); ++i)
+        for (uint i = 0; i < match.bodies.length(); ++i)
         {
-            Body@ b = match.machines[i].body;
+            Body@ b = match.bodies[i];
+            if (waves !is null && b.person)
+                continue;
             int k = whom.findByRef(b);
             if (k < 0)
             {
@@ -239,7 +238,23 @@ class Watch
             if (since[k] < STUCK_AFTER)
                 continue;
             since[k] = 0.0f;
-            log("stuck: a " + KIND_NAMES[b.kind] + " in wave " + wave + ", " + walk(b.up, match.player.up) + " m away, at " + clock);
+            log("stuck: " + (b.person ? NAMES[b.seat] : "a " + KIND_NAMES[b.kind] + " in wave " + wave) + ", " +
+                walk(b.up, match.player.up) + " m away, at " + clock);
         }
+    }
+
+    private void time(Survival@ match, float dt)
+    {
+        if (match.wave != wave)
+        {
+            wave = match.wave;
+            lasted = 0.0f;
+            hurts = match.player.hurts;
+        }
+        bool fighting = match.machines.length() > 0;
+        if (!fighting && whom.length() > 0)
+            log("trial: wave " + wave + " took " + lasted + " s and hurt " + (match.player.hurts - hurts) + ", at " + clock);
+        if (fighting)
+            lasted += dt;
     }
 }

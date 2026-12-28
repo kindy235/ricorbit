@@ -4,12 +4,14 @@ A first-person shooter on a moon so small that your bullets orbit it. Fire
 straight ahead, and six seconds later the shot arrives behind you.
 
 You have twelve rounds and there are no others. A miss is still out there, going
-round, or lies where it fell under a beam of light. Made in the
+round, or lies where it fell under a beam of light. Play it against waves of machines,
+or in a deathmatch against five rivals. Made in the
 [Orbitus](https://github.com/kindy235/orbitus) editor, with its rules in
 AngelScript and no C++ of its own.
 
 [docs/DESIGN.md](docs/DESIGN.md) is the design, and what exists so far: waves of
-five kinds of machine on one moon, with craters, monoliths, a day and a night.
+five kinds of machine and a deathmatch against bots, on one moon with craters,
+monoliths, a day and a night.
 
 ## Playing
 
@@ -22,10 +24,11 @@ five kinds of machine on one moon, with craters, monoliths, a day and a night.
 | Space | Jump. A round in orbit passes under |
 | Ctrl, or C | Crouch. A round in orbit passes over |
 | R | Begin again |
+| M | From the machines to a deathmatch, and back. It begins at once |
 | Escape | Leave |
 
 A gamepad works too: sticks, right trigger to fire, left trigger to catch, A to
-jump, B to crouch.
+jump, B to crouch, Back to begin again, Start for M.
 
 - An arrowhead round the crosshair is a round about to arrive: at the top it
   comes from ahead, at the bottom from behind. Gold is yours, red is theirs.
@@ -49,13 +52,23 @@ jump, B to crouch.
   far in it, until you fire. The crosshair goes blue while you are hidden. Round a
   beacon it is never dark.
 
+### Deathmatch
+
+Six of you have eight rounds each, and there are no more: whoever picks one up has it.
+
+- A hit is one point. From beyond the horizon it is two. Hit yourself and you lose one.
+- Whoever leads stands under a tall light. Fire level at it.
+- Three hits and you are down, and most of what you held lies there. You are back in a moment,
+  somewhere else.
+- The first to 25 wins, or whoever has most after five minutes.
+
 ## Building
 
 It needs an Orbitus source tree built in Release, next to this folder or named
 by `ORBITUS_HOME`, and Python 3 with nothing installed.
 
 ```bash
-python tools/play.py                                # export the game, then test and play it by itself, about 4 min
+python tools/play.py                                # export the game, then test and play it by itself, about 4 and a half min
 packages/WhatGoesAround/WhatGoesAround.exe          # what that left: a folder that runs on its own
 ```
 
@@ -65,7 +78,7 @@ stop and press Play after an edit.
 
 | Tool | What it does |
 |---|---|
-| [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, what a crater, a monolith and the night do, losing, a bot that has to see the third wave gone, four games that play themselves for ten minutes each to show that no machine gets stuck and that waves get harder, how long a frame takes at 1920 x 1080 in a full wave, and, on Windows with `g++`, a recording from which a round has to be placed by ear alone |
+| [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, what a crater, a monolith and the night do, a deathmatch's rules and three of them played to their end by nobody, losing, a bot that has to see the third wave gone, four games that play themselves for ten minutes each to show that no machine gets stuck and that waves get harder, how long a frame takes at 1920 x 1080 in a full wave and in a deathmatch, and, on Windows with `g++`, a recording from which a round has to be placed by ear alone |
 | [tools/check_layers.py](tools/check_layers.py) | Fails when the rules name something of the screen, the speakers or the keys |
 | [tools/moon_map.py](tools/moon_map.py) | Where everything on the moon is, which the next two and `play.py` read. Run by itself, it says how often a shot comes back |
 | [tools/make_assets.py](tools/make_assets.py) | Writes the models, textures, sky and sounds again, byte for byte, and `assets/scripts/map.as`, which tells the rules where the craters are |

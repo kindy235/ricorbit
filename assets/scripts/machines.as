@@ -104,9 +104,9 @@ class MachineLook
 {
     Body@ body;
     Entity whole;
-    private Entity hull;
-    private Entity lens;
-    private Entity eye;
+    protected Entity hull;
+    protected Entity lens;
+    protected Entity eye;
     private Entity shield;
     private Entity core;
     private Entity coreGlow;
@@ -115,15 +115,16 @@ class MachineLook
     private Entity[] carried;
     private Entity[] legs;
     private quat[] stands;
-    private float eyeSize = 0.9f;
-    private float stride = 0.0f;
-    private float rough = 0.0f;     // from the ground of the rules to the ground as drawn
-    private float kick = 0.0f;
+    protected float eyeSize = 0.9f;
+    protected float stride = 0.0f;
+    protected float rough = 0.0f;   // from the ground of the rules to the ground as drawn
+    protected float kick = 0.0f;
     private float swing = 0.0f;
     private int held = -1;
     private float age = 0.0f;       // since it broke
-    private Piece@[] pieces;
-    private quat facing;
+    protected Piece@[] pieces;
+    protected quat facing;
+    protected vec3 glows;           // the colour its eye is lit in
 
     MachineLook(Body@ of, const Entity &in made)
     {
@@ -144,6 +145,7 @@ class MachineLook
         beam = partOf(made, "Magpie Beam");
         carried = partsOf(made, "Magpie Round");
         rough = drawnAt(of.up) - of.floor;
+        glows = KIND_EYES[of.kind];
     }
 
     void fired() { kick = 1.0f; }
@@ -173,7 +175,7 @@ class MachineLook
             legs[i].transform.rotation = quat(0.34f * effort * math::sin(turn), across) * stands[i] *
                                          quat(-0.30f * effort * math::max(0.0f, math::cos(turn)), vec3(0, 0, 1));
         }
-        vec3 lit = KIND_EYES[b.kind] * (1.0f + 1.9f * w) + vec3(0.0f, 1.0f, 0.7f) * (w * w);
+        vec3 lit = glows * (1.0f + 1.9f * w) + vec3(0.0f, 1.0f, 0.7f) * (w * w);
         eye.sprite.size = vec2(eyeSize * (1.0f + 1.7f * w * w));
         eye.sprite.tint = vec4(lit.x, lit.y, lit.z, 0.75f + 0.25f * w);
 
@@ -199,6 +201,19 @@ class MachineLook
     // It comes apart where it stands, and what it was made of flies.
     void shatter()
     {
+        takeApart();
+        vec3 from = whole.transform.position;
+        whole.transform.position = vec3(0);
+        whole.transform.rotation = quat();
+        for (uint i = 0; i < pieces.length(); ++i)
+        {
+            pieces[i].fling(from, facing, body.blow);
+            pieces[i].place();
+        }
+    }
+
+    protected void takeApart()
+    {
         // The models' own ways: up is -Y, and a leg reaches out along +X.
         vec3 lies = vec3(0.82f, 0.57f, 0);
         float high = 0.33f;
@@ -222,14 +237,6 @@ class MachineLook
         }
         if (blade.valid)
             pieces.insertLast(Piece(blade, vec3(0, 0, -0.70f), vec3(0, 1, 0), 0.05f, 0.8f));
-        vec3 from = whole.transform.position;
-        whole.transform.position = vec3(0);
-        whole.transform.rotation = quat();
-        for (uint i = 0; i < pieces.length(); ++i)
-        {
-            pieces[i].fling(from, facing, body.blow);
-            pieces[i].place();
-        }
     }
 
     // Returns where a part came down hard, and how hard, for the dust and the noise.
@@ -260,7 +267,7 @@ class MachineLook
             vec3 at = lens.transform.position;
             eye.transform.position = at + (from - at).normalized() * 0.3f;
             float left = (1.0f - age / dies) * (random::chance(0.25f) ? 0.3f : 1.0f);
-            vec3 lit = KIND_EYES[body.kind];
+            vec3 lit = glows;
             eye.sprite.size = vec2(eyeSize * (0.55f + 0.55f * left));
             eye.sprite.tint = vec4(lit.x, lit.y, lit.z, 0.8f * left);
         }

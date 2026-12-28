@@ -79,15 +79,21 @@ class Round
     void step(float dt)
     {
         age += dt;
-        vec3 before = at.normalized();
+        vec3 began = at.normalized();
         if (flight == STRAIGHT)
         {
-            at = at + way * (speed * dt);
-            if (dot(way, at.normalized()) >= 0.0f)
+            // To its nearest point and no further, however long the frame is. What it
+            // flew beyond would be a climb: at 20 frames a second a level shot went
+            // over the head of somebody standing 33 m off.
+            float flies = math::clamp(-dot(at, way), 0.0f, speed * dt);
+            at = at + way * flies;
+            if (flies < speed * dt)
                 settle(way);
+            dt -= flies / speed;
         }
-        else if (flight == ORBITING)
+        if (flight == ORBITING)
         {
+            vec3 before = at.normalized();
             rise += (-SETTLE * SETTLE * (height - (low ? KNEE : ORBIT_HEIGHT)) - 2.0f * SETTLE * rise) * dt;
             height += rise * dt;
             run += (speed - run) * ease(1.0f, dt);
@@ -96,16 +102,17 @@ class Round
             way = alongGround(turn * way, up).normalized();
             at = up * (RADIUS + height);
         }
-        turned += math::asin(math::clamp(cross(before, at.normalized()).length(), 0.0f, 1.0f));
+        turned += math::asin(math::clamp(cross(began, at.normalized()).length(), 0.0f, 1.0f));
     }
 }
 
-// Every round there is. The player's are never destroyed: each is in the gun,
-// in the air or on the ground.
+// Every round there is. A person's are never destroyed: each is in a gun, in the
+// air or on the ground.
 class Rounds
 {
     Round@[] all;
-    Moon moon;
+    Moon@ moon;
+    bool closed = false;    // everybody's are a person's: none is made after the first, and none lost
     private float clock = 0.0f;
 
     Rounds()
@@ -123,7 +130,7 @@ class Rounds
     bool fire(Body@ by, const vec3 &in along, Events@ events)
     {
         int from = by.person ? 0 : PLAYER_SLOTS;
-        int to = by.person ? PLAYER_SLOTS : ROUND_SLOTS;
+        int to = by.person && !closed ? PLAYER_SLOTS : ROUND_SLOTS;
         int slot = -1;
         for (int i = from; i < to; ++i)
         {
@@ -153,6 +160,7 @@ class Rounds
             Round@ r = all[i];
             if (r.flight == LYING)
             {
+                r.age += dt;
                 fetch(r, bodies, events);
                 // Craters gather what falls in them.
                 vec3 up = r.at.normalized();
@@ -172,7 +180,7 @@ class Rounds
                     continue;
                 from = r.at;
                 events.add(TURNED, r.at, null, r.owner);
-                if (r.owner.person)
+                if (r.owner.person && !closed)
                     log("turned: by a stone after " + (clock - r.firedAt) + " s");
                 r.glance(off, whole.length() * (1.0f - far));
             }
@@ -190,7 +198,7 @@ class Rounds
             {
                 r.laps += 1;
                 events.add(LAPPED, r.at, null, r.owner, walk(r.at.normalized(), r.firedFrom));
-                if (r.owner.person)
+                if (r.owner.person && !closed)
                     log("lap " + r.laps + ": after " + (clock - r.firedAt) + " s, " +
                         walk(r.at.normalized(), r.firedFrom) + " from where it was fired, at " + r.height);
                 // Or a gun emptied at the sky leaves nothing to do but wait.
@@ -304,6 +312,8 @@ class Rounds
         for (uint i = 0; i < bodies.length(); ++i)
         {
             Body@ b = bodies[i];
+            if (dot(r.at, b.up) < 0.8f * RADIUS)
+                continue;           // 8 m off at the least, and a slow frame's flight is 5
             if (b.health <= 0 || (r.owner is b && r.age < OWN_GRACE))
                 continue;
             vec3 chest = b.chest();
@@ -311,12 +321,16 @@ class Rounds
             vec3 nearest = from + (r.at - from) * t;
             if (b.reachesFor(nearest, from))
             {
-                if (b.gun < b.holds)
+                bool room = b.gun < b.holds;
+                if (room)
                     b.gun += 1;
                 b.sinceGrasp = CATCH_AGAIN;     // a catch that lands may be followed at once
                 events.add(CAUGHT, nearest, b, r.owner);
+                r.at = nearest;
                 r.flight = SPARE;
-                if (b.person)
+                if (closed && !room)
+                    r.land();
+                if (b.person && !closed)
                     log("caught: " + (r.owner is b ? "their own" : "a machine's") + " after " + r.age + " s, gun " + b.gun);
                 return true;
             }
@@ -333,13 +347,16 @@ class Rounds
                     events.add(STOPPED, nearest, b, r.owner);
                     if (r.owner.person)
                         log("stopped: by a shield after " + r.age + " s");
+                    r.at = nearest;
                     spend(r);
                     return true;
                 }
                 b.hurt(r.owner, r.way * r.speed);
-                if (b.person)
+                if (b.person && !closed)
                     log("hurt: by " + (r.owner is b ? "their own" : "a " + KIND_NAMES[r.owner.kind] + "'s") + " after " + r.age + " s, health " + b.health);
-                events.add(b.health > 0 ? STRUCK : DIED, nearest, b, r.owner);
+                events.add(b.health > 0 ? STRUCK : DIED, nearest, b, r.owner, r.turned * RADIUS);
+                // And not where its frame ends, up to 2.6 m on: out of reach of whoever it hit.
+                r.at = nearest;
                 spend(r);
                 return true;
             }
@@ -391,10 +408,65 @@ class Rounds
                 events.add(FETCHED, of.chest(), hand, hand);
                 continue;
             }
-            vec3 way = quat(2.4f * fell, of.up) * first;
-            r.at = rolled(of.up, way, (0.5f + 0.25f * fell) / RADIUS) * of.up;
-            r.land();
-            ++fell;
+            scatter(r, of, first, fell++);
         }
+    }
+
+    private void scatter(Round@ r, Body@ of, const vec3 &in first, int nth)
+    {
+        vec3 way = quat(2.4f * nth, of.up) * first;
+        r.at = rolled(of.up, way, (0.5f + 0.25f * nth) / RADIUS) * of.up;
+        r.land();
+    }
+
+    // What was in its gun but the last few, on the ground round where it fell.
+    int drop(Body@ of, int kept)
+    {
+        int fell = 0;
+        vec3 first = anyWay(of.up);
+        for (uint i = 0; i < all.length() && of.gun > kept; ++i)
+        {
+            if (all[i].flight != SPARE)
+                continue;
+            @all[i].owner = of;
+            of.gun -= 1;
+            scatter(all[i], of, first, fell++);
+        }
+        return fell;
+    }
+
+    // Up to `most` off the ground, those that have lain longest first: how many. None
+    // that somebody is near, or it would go from under the hand that reaches for it.
+    int recall(int most, Body@[]@ bodies)
+    {
+        int had = 0;
+        for (; had < most; ++had)
+        {
+            Round@ oldest = null;
+            for (uint i = 0; i < all.length(); ++i)
+            {
+                Round@ r = all[i];
+                if (r.flight != LYING || (oldest !is null && r.age <= oldest.age))
+                    continue;
+                bool wanted = false;
+                for (uint k = 0; k < bodies.length() && !wanted; ++k)
+                    wanted = walk(bodies[k].up, r.at.normalized()) < RECALL_APART;
+                if (!wanted)
+                    @oldest = r;
+            }
+            if (oldest is null)
+                break;
+            oldest.flight = SPARE;
+        }
+        return had;
+    }
+
+    // How many are in the air or on the ground.
+    int abroad()
+    {
+        int count = 0;
+        for (uint i = 0; i < all.length(); ++i)
+            count += all[i].flight == SPARE ? 0 : 1;
+        return count;
     }
 }

@@ -1,14 +1,8 @@
-// The match: who is on the moon, whose turn it is to come, and when it is over.
-class Survival
+// Alone against waves of machines, until you are lost.
+class Survival : Match
 {
-    Body@ player;
-    Body@[] bodies;
-    Rounds rounds;
-    Events events;
     int wave = 0;
     int broken = 0;
-    bool over = false;
-    float overFor = 0.0f;
     bool quiet = false;     // nobody comes, for the checks
     bool spared = false;    // the player is hurt and never lost, for the trials
     Machine@[] machines;
@@ -37,7 +31,7 @@ class Survival
         log("run: seed " + seed);
     }
 
-    void step(Command@ asked, float dt)
+    void step(Command@ asked, float dt) override
     {
         if (over)
         {
@@ -60,30 +54,6 @@ class Survival
         touch();
         rounds.step(dt, bodies, events);
         judge(dt);
-    }
-
-    private void act(Body@ b, Command@ c, float dt)
-    {
-        b.step(c, dt, events);
-        rounds.moon.keepOut(b);
-        if (c.grasp && b.sinceGrasp >= CATCH_AGAIN)
-        {
-            b.sinceGrasp = 0.0f;
-            events.add(GRASPED, b.chest(), b);
-        }
-        if (!c.fire || b.sinceFired < FIRE_EVERY)
-            return;
-        if (b.person && b.gun <= 0)
-        {
-            events.add(EMPTY, b.eye(), b);
-            return;
-        }
-        if (rounds.fire(b, b.look(), events))
-        {
-            b.sinceFired = 0.0f;
-            if (b.person)
-                b.gun -= 1;
-        }
     }
 
     // What bodies do to each other without a round. One that leaps hurts whom it

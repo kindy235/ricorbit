@@ -31,6 +31,11 @@
                             "path": "assets/prefabs/round_mine.orbprefab"
                         },
                         {
+                            "asset": "7d56266f-1247-41e3-b144-b64aae28cba1",
+                            "name": "rival",
+                            "path": "assets/prefabs/rival.orbprefab"
+                        },
+                        {
                             "asset": "0def3683-23e8-4c85-a604-3ccebaff8027",
                             "name": "scythe",
                             "path": "assets/prefabs/scythe.orbprefab"
@@ -80,14 +85,1326 @@
                     ]
                 }
             },
-            "id": 184,
+            "id": 211,
             "name": "Game"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Told 4"
+                },
+                "TextComponent": {
+                    "alignment": "LEFT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.75,
+                    "screenPosition": [
+                        32.0,
+                        332.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 210,
+            "name": "Told 4"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Told 3"
+                },
+                "TextComponent": {
+                    "alignment": "LEFT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.75,
+                    "screenPosition": [
+                        32.0,
+                        312.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 209,
+            "name": "Told 3"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Told 2"
+                },
+                "TextComponent": {
+                    "alignment": "LEFT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.75,
+                    "screenPosition": [
+                        32.0,
+                        292.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 208,
+            "name": "Told 2"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Told 1"
+                },
+                "TextComponent": {
+                    "alignment": "LEFT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.75,
+                    "screenPosition": [
+                        32.0,
+                        272.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 207,
+            "name": "Told 1"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Name 6"
+                },
+                "TextComponent": {
+                    "alignment": "LEFT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.8999999761581421,
+                    "screenPosition": [
+                        74.0,
+                        236.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 206,
+            "name": "Name 6"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Points 6"
+                },
+                "TextComponent": {
+                    "alignment": "RIGHT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.8999999761581421,
+                    "screenPosition": [
+                        62.0,
+                        236.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 205,
+            "name": "Points 6"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Name 5"
+                },
+                "TextComponent": {
+                    "alignment": "LEFT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.8999999761581421,
+                    "screenPosition": [
+                        74.0,
+                        214.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 204,
+            "name": "Name 5"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Points 5"
+                },
+                "TextComponent": {
+                    "alignment": "RIGHT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.8999999761581421,
+                    "screenPosition": [
+                        62.0,
+                        214.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 203,
+            "name": "Points 5"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Name 4"
+                },
+                "TextComponent": {
+                    "alignment": "LEFT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.8999999761581421,
+                    "screenPosition": [
+                        74.0,
+                        192.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 202,
+            "name": "Name 4"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Points 4"
+                },
+                "TextComponent": {
+                    "alignment": "RIGHT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.8999999761581421,
+                    "screenPosition": [
+                        62.0,
+                        192.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 201,
+            "name": "Points 4"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Name 3"
+                },
+                "TextComponent": {
+                    "alignment": "LEFT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.8999999761581421,
+                    "screenPosition": [
+                        74.0,
+                        170.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 200,
+            "name": "Name 3"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Points 3"
+                },
+                "TextComponent": {
+                    "alignment": "RIGHT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.8999999761581421,
+                    "screenPosition": [
+                        62.0,
+                        170.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 199,
+            "name": "Points 3"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Name 2"
+                },
+                "TextComponent": {
+                    "alignment": "LEFT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.8999999761581421,
+                    "screenPosition": [
+                        74.0,
+                        148.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 198,
+            "name": "Name 2"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Points 2"
+                },
+                "TextComponent": {
+                    "alignment": "RIGHT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.8999999761581421,
+                    "screenPosition": [
+                        62.0,
+                        148.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 197,
+            "name": "Points 2"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Name 1"
+                },
+                "TextComponent": {
+                    "alignment": "LEFT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.8999999761581421,
+                    "screenPosition": [
+                        74.0,
+                        126.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 196,
+            "name": "Name 1"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
+                },
+                "TagComponent": {
+                    "tag": "Points 1"
+                },
+                "TextComponent": {
+                    "alignment": "RIGHT",
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 0.8999999761581421,
+                    "screenPosition": [
+                        62.0,
+                        126.0
+                    ],
+                    "space": "screen",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 1.0
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 195,
+            "name": "Points 1"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 178
                 },
                 "TagComponent": {
                     "tag": "Wave Text"
@@ -133,7 +1450,7 @@
                     "scale": 0.8999999761581421,
                     "screenPosition": [
                         32.0,
-                        94.0
+                        97.0
                     ],
                     "space": "screen",
                     "visible": true,
@@ -162,14 +1479,14 @@
                     ]
                 }
             },
-            "id": 183,
+            "id": 194,
             "name": "Wave Text"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -252,14 +1569,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 182,
+            "id": 193,
             "name": "Chamber 12"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -342,14 +1659,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 181,
+            "id": 192,
             "name": "Chamber 11"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -432,14 +1749,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 180,
+            "id": 191,
             "name": "Chamber 10"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -522,14 +1839,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 179,
+            "id": 190,
             "name": "Chamber 9"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -612,14 +1929,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 178,
+            "id": 189,
             "name": "Chamber 8"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -702,14 +2019,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 177,
+            "id": 188,
             "name": "Chamber 7"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -792,14 +2109,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 176,
+            "id": 187,
             "name": "Chamber 6"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -882,14 +2199,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 175,
+            "id": 186,
             "name": "Chamber 5"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -972,14 +2289,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 174,
+            "id": 185,
             "name": "Chamber 4"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1062,14 +2379,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 173,
+            "id": 184,
             "name": "Chamber 3"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1152,14 +2469,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 172,
+            "id": 183,
             "name": "Chamber 2"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1242,14 +2559,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 171,
+            "id": 182,
             "name": "Chamber 1"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1332,14 +2649,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 170,
+            "id": 181,
             "name": "Heart 3"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1422,14 +2739,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 169,
+            "id": 180,
             "name": "Heart 2"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 167
+                    "parent": 178
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -1512,29 +2829,45 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 168,
+            "id": 179,
             "name": "Heart 1"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [
-                        168,
-                        169,
-                        170,
-                        171,
-                        172,
-                        173,
-                        174,
-                        175,
-                        176,
-                        177,
-                        178,
                         179,
                         180,
                         181,
                         182,
-                        183
+                        183,
+                        184,
+                        185,
+                        186,
+                        187,
+                        188,
+                        189,
+                        190,
+                        191,
+                        192,
+                        193,
+                        194,
+                        195,
+                        196,
+                        197,
+                        198,
+                        199,
+                        200,
+                        201,
+                        202,
+                        203,
+                        204,
+                        205,
+                        206,
+                        207,
+                        208,
+                        209,
+                        210
                     ],
                     "parent": 4294967295
                 },
@@ -1560,14 +2893,825 @@
                     ]
                 }
             },
-            "id": 167,
+            "id": 178,
             "name": "Screen"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 153
+                    "parent": 154
+                },
+                "TagComponent": {
+                    "tag": "Column 8"
+                },
+                "TextComponent": {
+                    "alignment": "CENTER",
+                    "color": [
+                        0.949999988079071,
+                        0.9300000071525574,
+                        0.8799999952316284,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 1.0,
+                    "screenPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "space": "world",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 0.035999998450279236
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.8299999833106995,
+                        0.10000000149011612,
+                        -1.0
+                    ]
+                }
+            },
+            "id": 177,
+            "name": "Column 8"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 154
+                },
+                "TagComponent": {
+                    "tag": "Column 7"
+                },
+                "TextComponent": {
+                    "alignment": "CENTER",
+                    "color": [
+                        0.949999988079071,
+                        0.9300000071525574,
+                        0.8799999952316284,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 1.0,
+                    "screenPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "space": "world",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 0.035999998450279236
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.5699999928474426,
+                        0.10000000149011612,
+                        -1.0
+                    ]
+                }
+            },
+            "id": 176,
+            "name": "Column 7"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 154
+                },
+                "TagComponent": {
+                    "tag": "Column 6"
+                },
+                "TextComponent": {
+                    "alignment": "CENTER",
+                    "color": [
+                        0.949999988079071,
+                        0.9300000071525574,
+                        0.8799999952316284,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 1.0,
+                    "screenPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "space": "world",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 0.035999998450279236
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.3499999940395355,
+                        0.10000000149011612,
+                        -1.0
+                    ]
+                }
+            },
+            "id": 175,
+            "name": "Column 6"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 154
+                },
+                "TagComponent": {
+                    "tag": "Column 5"
+                },
+                "TextComponent": {
+                    "alignment": "CENTER",
+                    "color": [
+                        0.949999988079071,
+                        0.9300000071525574,
+                        0.8799999952316284,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 1.0,
+                    "screenPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "space": "world",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 0.035999998450279236
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.11999999731779099,
+                        0.10000000149011612,
+                        -1.0
+                    ]
+                }
+            },
+            "id": 174,
+            "name": "Column 5"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 154
+                },
+                "TagComponent": {
+                    "tag": "Column 4"
+                },
+                "TextComponent": {
+                    "alignment": "CENTER",
+                    "color": [
+                        0.949999988079071,
+                        0.9300000071525574,
+                        0.8799999952316284,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 1.0,
+                    "screenPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "space": "world",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 0.035999998450279236
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -0.05999999865889549,
+                        0.10000000149011612,
+                        -1.0
+                    ]
+                }
+            },
+            "id": 173,
+            "name": "Column 4"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 154
+                },
+                "TagComponent": {
+                    "tag": "Column 3"
+                },
+                "TextComponent": {
+                    "alignment": "CENTER",
+                    "color": [
+                        0.949999988079071,
+                        0.9300000071525574,
+                        0.8799999952316284,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 1.0,
+                    "screenPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "space": "world",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 0.035999998450279236
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -0.23999999463558197,
+                        0.10000000149011612,
+                        -1.0
+                    ]
+                }
+            },
+            "id": 172,
+            "name": "Column 3"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 154
+                },
+                "TagComponent": {
+                    "tag": "Column 2"
+                },
+                "TextComponent": {
+                    "alignment": "CENTER",
+                    "color": [
+                        0.949999988079071,
+                        0.9300000071525574,
+                        0.8799999952316284,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 1.0,
+                    "screenPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "space": "world",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 0.035999998450279236
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -0.46000000834465027,
+                        0.10000000149011612,
+                        -1.0
+                    ]
+                }
+            },
+            "id": 171,
+            "name": "Column 2"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 154
+                },
+                "TagComponent": {
+                    "tag": "Column 1"
+                },
+                "TextComponent": {
+                    "alignment": "CENTER",
+                    "color": [
+                        0.949999988079071,
+                        0.9300000071525574,
+                        0.8799999952316284,
+                        1.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 1.0,
+                    "screenPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "space": "world",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 0.035999998450279236
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        -0.8199999928474426,
+                        0.10000000149011612,
+                        -1.0
+                    ]
+                }
+            },
+            "id": 170,
+            "name": "Column 1"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 154
+                },
+                "SpriteComponent": {
+                    "billboard": "none",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        2.059999942779541,
+                        0.3700000047683716
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "tint": [
+                        0.009999999776482582,
+                        0.009999999776482582,
+                        0.019999999552965164,
+                        0.8600000143051147
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Board"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.11999999731779099,
+                        -1.0399999618530273
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "id": 169,
+            "name": "Board"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 154
+                },
+                "TagComponent": {
+                    "tag": "Tally"
+                },
+                "TextComponent": {
+                    "alignment": "CENTER",
+                    "color": [
+                        1.0,
+                        0.8600000143051147,
+                        0.5,
+                        0.0
+                    ],
+                    "content": "",
+                    "fadeInTime": 0.0,
+                    "font": {
+                        "asset": "9fa087c5-cbeb-4cae-9cb7-c579e7f21c78",
+                        "filepath": "assets/fonts/Inter-Regular.ttf",
+                        "fontSize": 16,
+                        "quality": "ULTRA"
+                    },
+                    "maxWidth": 0.0,
+                    "renderConfig": {
+                        "enableShadow": false,
+                        "outlineColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "outlineWidth": 0.0,
+                        "shadowColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.699999988079071
+                        ],
+                        "shadowOffset": [
+                            2.0,
+                            -2.0
+                        ],
+                        "smoothing": 0.15000000596046448
+                    },
+                    "scale": 1.0,
+                    "screenPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "space": "world",
+                    "visible": true,
+                    "world": {
+                        "fixedSize": false,
+                        "screenSize": 50.0,
+                        "worldHeight": 0.035999998450279236
+                    }
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        -0.12999999523162842,
+                        -1.0
+                    ]
+                }
+            },
+            "id": 168,
+            "name": "Tally"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 154
                 },
                 "TagComponent": {
                     "tag": "Message"
@@ -1642,14 +3786,104 @@
                     ]
                 }
             },
-            "id": 166,
+            "id": 167,
             "name": "Message"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 153
+                    "parent": 154
+                },
+                "SpriteComponent": {
+                    "billboard": "none",
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "screenOrder": 0,
+                    "screenPosition": [
+                        80.0,
+                        80.0
+                    ],
+                    "screenSize": [
+                        128.0,
+                        128.0
+                    ],
+                    "size": [
+                        0.06599999964237213,
+                        0.06599999964237213
+                    ],
+                    "sizing": "custom",
+                    "sortingLayer": "Default",
+                    "space": "world",
+                    "texture": {
+                        "name": "assets/textures/mark_low.png",
+                        "params": {
+                            "data": {
+                                "asset": "c1dfbe4c-2eca-46ed-b0f4-d4ab927244bf",
+                                "config": {
+                                    "addressMode": "REPEAT",
+                                    "format": "BC7_SRGB_BLOCK",
+                                    "generateMipmaps": true,
+                                    "magFilter": "LINEAR",
+                                    "minFilter": "LINEAR"
+                                },
+                                "path": "assets/textures/mark_low.png"
+                            },
+                            "type": "file"
+                        }
+                    },
+                    "tint": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "uvRect": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "TagComponent": {
+                    "tag": "Low Mark"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
+                }
+            },
+            "id": 166,
+            "name": "Low Mark"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 154
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -1739,7 +3973,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 153
+                    "parent": 154
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -1829,7 +4063,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 153
+                    "parent": 154
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -1848,17 +4082,17 @@
                         128.0
                     ],
                     "size": [
-                        0.06599999964237213,
-                        0.06599999964237213
+                        0.05000000074505806,
+                        0.05000000074505806
                     ],
                     "sizing": "custom",
                     "sortingLayer": "Default",
                     "space": "world",
                     "texture": {
-                        "name": "assets/textures/mark_low.png",
+                        "name": "assets/textures/mark.png",
                         "params": {
                             "data": {
-                                "asset": "c1dfbe4c-2eca-46ed-b0f4-d4ab927244bf",
+                                "asset": "1f16668a-ef81-47c5-a141-2cfaa7d9456b",
                                 "config": {
                                     "addressMode": "REPEAT",
                                     "format": "BC7_SRGB_BLOCK",
@@ -1866,7 +4100,7 @@
                                     "magFilter": "LINEAR",
                                     "minFilter": "LINEAR"
                                 },
-                                "path": "assets/textures/mark_low.png"
+                                "path": "assets/textures/mark.png"
                             },
                             "type": "file"
                         }
@@ -1885,7 +4119,7 @@
                     ]
                 },
                 "TagComponent": {
-                    "tag": "Low Mark"
+                    "tag": "Mark"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -1913,13 +4147,13 @@
                 }
             },
             "id": 163,
-            "name": "Low Mark"
+            "name": "Mark"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 153
+                    "parent": 154
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2009,7 +4243,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 153
+                    "parent": 154
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2099,7 +4333,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 153
+                    "parent": 154
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2189,7 +4423,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 153
+                    "parent": 154
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2279,7 +4513,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 153
+                    "parent": 154
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2369,97 +4603,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 153
-                },
-                "SpriteComponent": {
-                    "billboard": "none",
-                    "orderInLayer": 0,
-                    "pivot": [
-                        0.5,
-                        0.5
-                    ],
-                    "screenOrder": 0,
-                    "screenPosition": [
-                        80.0,
-                        80.0
-                    ],
-                    "screenSize": [
-                        128.0,
-                        128.0
-                    ],
-                    "size": [
-                        0.05000000074505806,
-                        0.05000000074505806
-                    ],
-                    "sizing": "custom",
-                    "sortingLayer": "Default",
-                    "space": "world",
-                    "texture": {
-                        "name": "assets/textures/mark.png",
-                        "params": {
-                            "data": {
-                                "asset": "1f16668a-ef81-47c5-a141-2cfaa7d9456b",
-                                "config": {
-                                    "addressMode": "REPEAT",
-                                    "format": "BC7_SRGB_BLOCK",
-                                    "generateMipmaps": true,
-                                    "magFilter": "LINEAR",
-                                    "minFilter": "LINEAR"
-                                },
-                                "path": "assets/textures/mark.png"
-                            },
-                            "type": "file"
-                        }
-                    },
-                    "tint": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        0.0
-                    ],
-                    "uvRect": [
-                        0.0,
-                        0.0,
-                        1.0,
-                        1.0
-                    ]
-                },
-                "TagComponent": {
-                    "tag": "Mark"
-                },
-                "TransformComponent": {
-                    "rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "scale": [
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "translation": [
-                        0.0,
-                        0.0,
-                        -1.0
-                    ]
-                },
-                "VisibilityComponent": {
-                    "castShadows": false,
-                    "hidden": false,
-                    "receiveShadows": true,
-                    "renderLayerMask": 4294967295
-                }
-            },
-            "id": 157,
-            "name": "Mark"
-        },
-        {
-            "components": {
-                "NodeComponent": {
-                    "children": [],
-                    "parent": 153
+                    "parent": 154
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2525,14 +4669,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 156,
+            "id": 157,
             "name": "Hurt"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 153
+                    "parent": 154
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2615,14 +4759,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 155,
+            "id": 156,
             "name": "Hit"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 153
+                    "parent": 154
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -2705,14 +4849,13 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 154,
+            "id": 155,
             "name": "Crosshair"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [
-                        154,
                         155,
                         156,
                         157,
@@ -2724,7 +4867,18 @@
                         163,
                         164,
                         165,
-                        166
+                        166,
+                        167,
+                        168,
+                        169,
+                        170,
+                        171,
+                        172,
+                        173,
+                        174,
+                        175,
+                        176,
+                        177
                     ],
                     "parent": 0
                 },
@@ -2750,7 +4904,7 @@
                     ]
                 }
             },
-            "id": 153,
+            "id": 154,
             "name": "Glass"
         },
         {
@@ -2792,7 +4946,7 @@
                     ]
                 }
             },
-            "id": 152,
+            "id": 153,
             "name": "Lantern"
         },
         {
@@ -2818,7 +4972,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 9694d3a5",
+                        "name": "Sphere 737dc5e0",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2830,7 +4984,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 138
+                    "parent": 139
                 },
                 "TagComponent": {
                     "tag": "Loaded 12"
@@ -2860,7 +5014,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 151,
+            "id": 152,
             "name": "Loaded 12"
         },
         {
@@ -2886,7 +5040,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 19e3467b",
+                        "name": "Sphere b4ee1062",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2898,7 +5052,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 138
+                    "parent": 139
                 },
                 "TagComponent": {
                     "tag": "Loaded 11"
@@ -2928,7 +5082,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 150,
+            "id": 151,
             "name": "Loaded 11"
         },
         {
@@ -2954,7 +5108,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere ebd4b92a",
+                        "name": "Sphere 8b388141",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2966,7 +5120,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 138
+                    "parent": 139
                 },
                 "TagComponent": {
                     "tag": "Loaded 10"
@@ -2996,7 +5150,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 149,
+            "id": 150,
             "name": "Loaded 10"
         },
         {
@@ -3022,7 +5176,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 1f5a68a6",
+                        "name": "Sphere 3eb7186b",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3034,7 +5188,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 138
+                    "parent": 139
                 },
                 "TagComponent": {
                     "tag": "Loaded 9"
@@ -3064,7 +5218,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 148,
+            "id": 149,
             "name": "Loaded 9"
         },
         {
@@ -3090,7 +5244,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 45c2931b",
+                        "name": "Sphere 61c1b122",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3102,7 +5256,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 138
+                    "parent": 139
                 },
                 "TagComponent": {
                     "tag": "Loaded 8"
@@ -3132,7 +5286,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 147,
+            "id": 148,
             "name": "Loaded 8"
         },
         {
@@ -3158,7 +5312,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 7852d623",
+                        "name": "Sphere f23eb9aa",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3170,7 +5324,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 138
+                    "parent": 139
                 },
                 "TagComponent": {
                     "tag": "Loaded 7"
@@ -3200,7 +5354,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 146,
+            "id": 147,
             "name": "Loaded 7"
         },
         {
@@ -3226,7 +5380,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere d8d0aa32",
+                        "name": "Sphere c87c3db1",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3238,7 +5392,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 138
+                    "parent": 139
                 },
                 "TagComponent": {
                     "tag": "Loaded 6"
@@ -3268,7 +5422,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 145,
+            "id": 146,
             "name": "Loaded 6"
         },
         {
@@ -3294,7 +5448,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 61e99eaf",
+                        "name": "Sphere 025bcf65",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3306,7 +5460,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 138
+                    "parent": 139
                 },
                 "TagComponent": {
                     "tag": "Loaded 5"
@@ -3336,7 +5490,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 144,
+            "id": 145,
             "name": "Loaded 5"
         },
         {
@@ -3362,7 +5516,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 34911313",
+                        "name": "Sphere d4165dfa",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3374,7 +5528,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 138
+                    "parent": 139
                 },
                 "TagComponent": {
                     "tag": "Loaded 4"
@@ -3404,7 +5558,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 143,
+            "id": 144,
             "name": "Loaded 4"
         },
         {
@@ -3430,7 +5584,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 08b6c6ef",
+                        "name": "Sphere e78ddb1a",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3442,7 +5596,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 138
+                    "parent": 139
                 },
                 "TagComponent": {
                     "tag": "Loaded 3"
@@ -3472,7 +5626,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 142,
+            "id": 143,
             "name": "Loaded 3"
         },
         {
@@ -3498,7 +5652,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere a1063f5c",
+                        "name": "Sphere 5603e111",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3510,7 +5664,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 138
+                    "parent": 139
                 },
                 "TagComponent": {
                     "tag": "Loaded 2"
@@ -3540,7 +5694,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 141,
+            "id": 142,
             "name": "Loaded 2"
         },
         {
@@ -3566,7 +5720,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere d6878752",
+                        "name": "Sphere 1ff15fa5",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3578,7 +5732,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 138
+                    "parent": 139
                 },
                 "TagComponent": {
                     "tag": "Loaded 1"
@@ -3608,14 +5762,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 140,
+            "id": 141,
             "name": "Loaded 1"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 137
+                    "parent": 138
                 },
                 "SpriteComponent": {
                     "billboard": "none",
@@ -3698,7 +5852,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 139,
+            "id": 140,
             "name": "Muzzle Flame"
         },
         {
@@ -3736,7 +5890,6 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        140,
                         141,
                         142,
                         143,
@@ -3747,9 +5900,10 @@
                         148,
                         149,
                         150,
-                        151
+                        151,
+                        152
                     ],
-                    "parent": 137
+                    "parent": 138
                 },
                 "TagComponent": {
                     "tag": "Drum"
@@ -3779,7 +5933,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 138,
+            "id": 139,
             "name": "Drum"
         },
         {
@@ -3817,8 +5971,8 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        138,
-                        139
+                        139,
+                        140
                     ],
                     "parent": 0
                 },
@@ -3850,8 +6004,50 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 137,
+            "id": 138,
             "name": "Gun"
+        },
+        {
+            "components": {
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 81
+                },
+                "PointLightComponent": {
+                    "castShadows": false,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "iconSize": 0.0,
+                    "lightIntensity": 0.0,
+                    "radius": 20.0
+                },
+                "TagComponent": {
+                    "tag": "Round Light"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 137,
+            "name": "Round Light"
         },
         {
             "components": {
@@ -3955,7 +6151,7 @@
                     "radius": 20.0
                 },
                 "TagComponent": {
-                    "tag": "Round Light"
+                    "tag": "Flash Light"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -3977,7 +6173,7 @@
                 }
             },
             "id": 134,
-            "name": "Round Light"
+            "name": "Flash Light"
         },
         {
             "components": {
@@ -4065,23 +6261,41 @@
         },
         {
             "components": {
+                "AudioSourceComponent": {
+                    "attenuationModel": "INVERSE",
+                    "clip": {
+                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
+                        "filepath": "assets/audio/hum_behind.wav",
+                        "residency": "in_memory"
+                    },
+                    "coneDirection": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    "coneInnerAngle": 6.2831854820251465,
+                    "coneOuterAngle": 6.2831854820251465,
+                    "coneOuterGain": 1.0,
+                    "desiredState": "STOPPED",
+                    "dopplerFactor": 1.399999976158142,
+                    "group": "Music",
+                    "looping": true,
+                    "maxDistance": 110.0,
+                    "minDistance": 1.600000023841858,
+                    "pan": 0.0,
+                    "pitch": 1.0,
+                    "playOnStart": true,
+                    "rolloffFactor": 1.0,
+                    "spatial": true,
+                    "type": "SFX",
+                    "volume": 0.0
+                },
                 "NodeComponent": {
                     "children": [],
                     "parent": 81
                 },
-                "PointLightComponent": {
-                    "castShadows": false,
-                    "color": [
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "iconSize": 0.0,
-                    "lightIntensity": 0.0,
-                    "radius": 20.0
-                },
                 "TagComponent": {
-                    "tag": "Flash Light"
+                    "tag": "Hum Behind"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -4103,15 +6317,15 @@
                 }
             },
             "id": 131,
-            "name": "Flash Light"
+            "name": "Hum Behind"
         },
         {
             "components": {
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
-                        "filepath": "assets/audio/hum_behind.wav",
+                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
+                        "filepath": "assets/audio/hum.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -4141,7 +6355,7 @@
                     "parent": 81
                 },
                 "TagComponent": {
-                    "tag": "Hum Behind"
+                    "tag": "Hum"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -4163,15 +6377,15 @@
                 }
             },
             "id": 130,
-            "name": "Hum Behind"
+            "name": "Hum"
         },
         {
             "components": {
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
-                        "filepath": "assets/audio/hum.wav",
+                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
+                        "filepath": "assets/audio/hum_behind.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -4201,7 +6415,7 @@
                     "parent": 81
                 },
                 "TagComponent": {
-                    "tag": "Hum"
+                    "tag": "Hum Behind"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -4223,15 +6437,15 @@
                 }
             },
             "id": 129,
-            "name": "Hum"
+            "name": "Hum Behind"
         },
         {
             "components": {
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
-                        "filepath": "assets/audio/hum_behind.wav",
+                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
+                        "filepath": "assets/audio/hum.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -4261,7 +6475,7 @@
                     "parent": 81
                 },
                 "TagComponent": {
-                    "tag": "Hum Behind"
+                    "tag": "Hum"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -4283,15 +6497,15 @@
                 }
             },
             "id": 128,
-            "name": "Hum Behind"
+            "name": "Hum"
         },
         {
             "components": {
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
-                        "filepath": "assets/audio/hum.wav",
+                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
+                        "filepath": "assets/audio/hum_behind.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -4321,7 +6535,7 @@
                     "parent": 81
                 },
                 "TagComponent": {
-                    "tag": "Hum"
+                    "tag": "Hum Behind"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -4343,15 +6557,15 @@
                 }
             },
             "id": 127,
-            "name": "Hum"
+            "name": "Hum Behind"
         },
         {
             "components": {
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
-                        "filepath": "assets/audio/hum_behind.wav",
+                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
+                        "filepath": "assets/audio/hum.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -4381,7 +6595,7 @@
                     "parent": 81
                 },
                 "TagComponent": {
-                    "tag": "Hum Behind"
+                    "tag": "Hum"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -4403,15 +6617,15 @@
                 }
             },
             "id": 126,
-            "name": "Hum Behind"
+            "name": "Hum"
         },
         {
             "components": {
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
-                        "filepath": "assets/audio/hum.wav",
+                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
+                        "filepath": "assets/audio/hum_behind.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -4441,7 +6655,7 @@
                     "parent": 81
                 },
                 "TagComponent": {
-                    "tag": "Hum"
+                    "tag": "Hum Behind"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -4463,15 +6677,15 @@
                 }
             },
             "id": 125,
-            "name": "Hum"
+            "name": "Hum Behind"
         },
         {
             "components": {
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "7d429fd0-d2f4-44c9-be15-da021cf80636",
-                        "filepath": "assets/audio/hum_behind.wav",
+                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
+                        "filepath": "assets/audio/hum.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -4501,7 +6715,7 @@
                     "parent": 81
                 },
                 "TagComponent": {
-                    "tag": "Hum Behind"
+                    "tag": "Hum"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -4523,66 +6737,6 @@
                 }
             },
             "id": 124,
-            "name": "Hum Behind"
-        },
-        {
-            "components": {
-                "AudioSourceComponent": {
-                    "attenuationModel": "INVERSE",
-                    "clip": {
-                        "asset": "8c23a577-20e1-4ea5-922c-890e12abd29e",
-                        "filepath": "assets/audio/hum.wav",
-                        "residency": "in_memory"
-                    },
-                    "coneDirection": [
-                        0.0,
-                        0.0,
-                        -1.0
-                    ],
-                    "coneInnerAngle": 6.2831854820251465,
-                    "coneOuterAngle": 6.2831854820251465,
-                    "coneOuterGain": 1.0,
-                    "desiredState": "STOPPED",
-                    "dopplerFactor": 1.399999976158142,
-                    "group": "Music",
-                    "looping": true,
-                    "maxDistance": 110.0,
-                    "minDistance": 1.600000023841858,
-                    "pan": 0.0,
-                    "pitch": 1.0,
-                    "playOnStart": true,
-                    "rolloffFactor": 1.0,
-                    "spatial": true,
-                    "type": "SFX",
-                    "volume": 0.0
-                },
-                "NodeComponent": {
-                    "children": [],
-                    "parent": 81
-                },
-                "TagComponent": {
-                    "tag": "Hum"
-                },
-                "TransformComponent": {
-                    "rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "scale": [
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "translation": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ]
-                }
-            },
-            "id": 123,
             "name": "Hum"
         },
         {
@@ -4642,7 +6796,7 @@
                     ]
                 }
             },
-            "id": 122,
+            "id": 123,
             "name": "Hum Behind"
         },
         {
@@ -4702,7 +6856,7 @@
                     ]
                 }
             },
-            "id": 121,
+            "id": 122,
             "name": "Hum"
         },
         {
@@ -4762,7 +6916,7 @@
                     ]
                 }
             },
-            "id": 120,
+            "id": 121,
             "name": "Skitter"
         },
         {
@@ -4822,7 +6976,7 @@
                     ]
                 }
             },
-            "id": 119,
+            "id": 120,
             "name": "Taken Sound"
         },
         {
@@ -4882,8 +7036,68 @@
                     ]
                 }
             },
-            "id": 118,
+            "id": 119,
             "name": "Step Sound"
+        },
+        {
+            "components": {
+                "AudioSourceComponent": {
+                    "attenuationModel": "INVERSE",
+                    "clip": {
+                        "asset": "661944ff-7e1e-4c86-a6be-f1a1561871cc",
+                        "filepath": "assets/audio/fall.wav",
+                        "residency": "in_memory"
+                    },
+                    "coneDirection": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    "coneInnerAngle": 6.2831854820251465,
+                    "coneOuterAngle": 6.2831854820251465,
+                    "coneOuterGain": 1.0,
+                    "desiredState": "STOPPED",
+                    "dopplerFactor": 0.0,
+                    "group": "Music",
+                    "looping": false,
+                    "maxDistance": 60.0,
+                    "minDistance": 2.0,
+                    "pan": 0.0,
+                    "pitch": 1.0,
+                    "playOnStart": false,
+                    "rolloffFactor": 1.0,
+                    "spatial": true,
+                    "type": "SFX",
+                    "volume": 0.800000011920929
+                },
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 81
+                },
+                "TagComponent": {
+                    "tag": "Fall Sound"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 118,
+            "name": "Fall Sound"
         },
         {
             "components": {
@@ -4950,66 +7164,6 @@
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "661944ff-7e1e-4c86-a6be-f1a1561871cc",
-                        "filepath": "assets/audio/fall.wav",
-                        "residency": "in_memory"
-                    },
-                    "coneDirection": [
-                        0.0,
-                        0.0,
-                        -1.0
-                    ],
-                    "coneInnerAngle": 6.2831854820251465,
-                    "coneOuterAngle": 6.2831854820251465,
-                    "coneOuterGain": 1.0,
-                    "desiredState": "STOPPED",
-                    "dopplerFactor": 0.0,
-                    "group": "Music",
-                    "looping": false,
-                    "maxDistance": 60.0,
-                    "minDistance": 2.0,
-                    "pan": 0.0,
-                    "pitch": 1.0,
-                    "playOnStart": false,
-                    "rolloffFactor": 1.0,
-                    "spatial": true,
-                    "type": "SFX",
-                    "volume": 0.800000011920929
-                },
-                "NodeComponent": {
-                    "children": [],
-                    "parent": 81
-                },
-                "TagComponent": {
-                    "tag": "Fall Sound"
-                },
-                "TransformComponent": {
-                    "rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "scale": [
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "translation": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ]
-                }
-            },
-            "id": 116,
-            "name": "Fall Sound"
-        },
-        {
-            "components": {
-                "AudioSourceComponent": {
-                    "attenuationModel": "INVERSE",
-                    "clip": {
                         "asset": "f5d8eb58-bd01-4e0f-b60b-6fb84dbda232",
                         "filepath": "assets/audio/lost.wav",
                         "residency": "in_memory"
@@ -5062,7 +7216,7 @@
                     ]
                 }
             },
-            "id": 115,
+            "id": 116,
             "name": "Lost Sound"
         },
         {
@@ -5122,7 +7276,7 @@
                     ]
                 }
             },
-            "id": 114,
+            "id": 115,
             "name": "Still Sound"
         },
         {
@@ -5182,8 +7336,68 @@
                     ]
                 }
             },
-            "id": 113,
+            "id": 114,
             "name": "Wave Sound"
+        },
+        {
+            "components": {
+                "AudioSourceComponent": {
+                    "attenuationModel": "INVERSE",
+                    "clip": {
+                        "asset": "fac54b48-8861-4050-94ad-0a8e8e6f4518",
+                        "filepath": "assets/audio/charging.wav",
+                        "residency": "in_memory"
+                    },
+                    "coneDirection": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    "coneInnerAngle": 6.2831854820251465,
+                    "coneOuterAngle": 6.2831854820251465,
+                    "coneOuterGain": 1.0,
+                    "desiredState": "STOPPED",
+                    "dopplerFactor": 0.0,
+                    "group": "Music",
+                    "looping": false,
+                    "maxDistance": 60.0,
+                    "minDistance": 3.0,
+                    "pan": 0.0,
+                    "pitch": 1.0,
+                    "playOnStart": false,
+                    "rolloffFactor": 1.0,
+                    "spatial": true,
+                    "type": "SFX",
+                    "volume": 0.550000011920929
+                },
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 81
+                },
+                "TagComponent": {
+                    "tag": "Charging Sound"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 113,
+            "name": "Charging Sound"
         },
         {
             "components": {
@@ -5250,8 +7464,8 @@
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "fac54b48-8861-4050-94ad-0a8e8e6f4518",
-                        "filepath": "assets/audio/charging.wav",
+                        "asset": "5c44961c-9a74-4171-8434-f729647f67bd",
+                        "filepath": "assets/audio/broke.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -5267,21 +7481,21 @@
                     "group": "Music",
                     "looping": false,
                     "maxDistance": 60.0,
-                    "minDistance": 3.0,
+                    "minDistance": 6.0,
                     "pan": 0.0,
                     "pitch": 1.0,
                     "playOnStart": false,
                     "rolloffFactor": 1.0,
                     "spatial": true,
                     "type": "SFX",
-                    "volume": 0.550000011920929
+                    "volume": 1.0
                 },
                 "NodeComponent": {
                     "children": [],
                     "parent": 81
                 },
                 "TagComponent": {
-                    "tag": "Charging Sound"
+                    "tag": "Broke Sound"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -5303,7 +7517,7 @@
                 }
             },
             "id": 111,
-            "name": "Charging Sound"
+            "name": "Broke Sound"
         },
         {
             "components": {
@@ -5370,66 +7584,6 @@
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "5c44961c-9a74-4171-8434-f729647f67bd",
-                        "filepath": "assets/audio/broke.wav",
-                        "residency": "in_memory"
-                    },
-                    "coneDirection": [
-                        0.0,
-                        0.0,
-                        -1.0
-                    ],
-                    "coneInnerAngle": 6.2831854820251465,
-                    "coneOuterAngle": 6.2831854820251465,
-                    "coneOuterGain": 1.0,
-                    "desiredState": "STOPPED",
-                    "dopplerFactor": 0.0,
-                    "group": "Music",
-                    "looping": false,
-                    "maxDistance": 60.0,
-                    "minDistance": 6.0,
-                    "pan": 0.0,
-                    "pitch": 1.0,
-                    "playOnStart": false,
-                    "rolloffFactor": 1.0,
-                    "spatial": true,
-                    "type": "SFX",
-                    "volume": 1.0
-                },
-                "NodeComponent": {
-                    "children": [],
-                    "parent": 81
-                },
-                "TagComponent": {
-                    "tag": "Broke Sound"
-                },
-                "TransformComponent": {
-                    "rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "scale": [
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "translation": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ]
-                }
-            },
-            "id": 109,
-            "name": "Broke Sound"
-        },
-        {
-            "components": {
-                "AudioSourceComponent": {
-                    "attenuationModel": "INVERSE",
-                    "clip": {
                         "asset": "cb03e743-1f04-4cf6-aa45-509cc0632c91",
                         "filepath": "assets/audio/struck.wav",
                         "residency": "in_memory"
@@ -5482,7 +7636,7 @@
                     ]
                 }
             },
-            "id": 108,
+            "id": 109,
             "name": "Struck Sound"
         },
         {
@@ -5542,7 +7696,7 @@
                     ]
                 }
             },
-            "id": 107,
+            "id": 108,
             "name": "Empty Sound"
         },
         {
@@ -5602,7 +7756,7 @@
                     ]
                 }
             },
-            "id": 106,
+            "id": 107,
             "name": "Stopped Sound"
         },
         {
@@ -5662,7 +7816,7 @@
                     ]
                 }
             },
-            "id": 105,
+            "id": 106,
             "name": "Caught Sound"
         },
         {
@@ -5722,8 +7876,68 @@
                     ]
                 }
             },
-            "id": 104,
+            "id": 105,
             "name": "Grasp Sound"
+        },
+        {
+            "components": {
+                "AudioSourceComponent": {
+                    "attenuationModel": "INVERSE",
+                    "clip": {
+                        "asset": "22feffb9-41e1-4dc4-bab6-c74fe426f430",
+                        "filepath": "assets/audio/land.wav",
+                        "residency": "in_memory"
+                    },
+                    "coneDirection": [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    "coneInnerAngle": 6.2831854820251465,
+                    "coneOuterAngle": 6.2831854820251465,
+                    "coneOuterGain": 1.0,
+                    "desiredState": "STOPPED",
+                    "dopplerFactor": 0.0,
+                    "group": "Music",
+                    "looping": false,
+                    "maxDistance": 60.0,
+                    "minDistance": 3.0,
+                    "pan": 0.0,
+                    "pitch": 1.0,
+                    "playOnStart": false,
+                    "rolloffFactor": 1.0,
+                    "spatial": true,
+                    "type": "SFX",
+                    "volume": 0.699999988079071
+                },
+                "NodeComponent": {
+                    "children": [],
+                    "parent": 81
+                },
+                "TagComponent": {
+                    "tag": "Land Sound"
+                },
+                "TransformComponent": {
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "id": 104,
+            "name": "Land Sound"
         },
         {
             "components": {
@@ -5790,8 +8004,8 @@
                 "AudioSourceComponent": {
                     "attenuationModel": "INVERSE",
                     "clip": {
-                        "asset": "22feffb9-41e1-4dc4-bab6-c74fe426f430",
-                        "filepath": "assets/audio/land.wav",
+                        "asset": "ec62e14c-5512-4174-b193-57ddbff253b0",
+                        "filepath": "assets/audio/fire.wav",
                         "residency": "in_memory"
                     },
                     "coneDirection": [
@@ -5821,7 +8035,7 @@
                     "parent": 81
                 },
                 "TagComponent": {
-                    "tag": "Land Sound"
+                    "tag": "Fire Sound"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -5843,7 +8057,7 @@
                 }
             },
             "id": 102,
-            "name": "Land Sound"
+            "name": "Fire Sound"
         },
         {
             "components": {
@@ -5967,41 +8181,48 @@
         },
         {
             "components": {
-                "AudioSourceComponent": {
-                    "attenuationModel": "INVERSE",
-                    "clip": {
-                        "asset": "ec62e14c-5512-4174-b193-57ddbff253b0",
-                        "filepath": "assets/audio/fire.wav",
-                        "residency": "in_memory"
-                    },
-                    "coneDirection": [
-                        0.0,
-                        0.0,
-                        -1.0
-                    ],
-                    "coneInnerAngle": 6.2831854820251465,
-                    "coneOuterAngle": 6.2831854820251465,
-                    "coneOuterGain": 1.0,
-                    "desiredState": "STOPPED",
-                    "dopplerFactor": 0.0,
-                    "group": "Music",
-                    "looping": false,
-                    "maxDistance": 60.0,
-                    "minDistance": 3.0,
-                    "pan": 0.0,
-                    "pitch": 1.0,
-                    "playOnStart": false,
-                    "rolloffFactor": 1.0,
-                    "spatial": true,
-                    "type": "SFX",
-                    "volume": 0.699999988079071
-                },
                 "NodeComponent": {
                     "children": [],
                     "parent": 81
                 },
+                "ParticleEmitterComponent": {
+                    "emissionRate": 10.0,
+                    "enabled": false,
+                    "endColor": [
+                        0.4000000059604645,
+                        0.3799999952316284,
+                        0.36000001430511475,
+                        0.0
+                    ],
+                    "endSize": 0.44999998807907104,
+                    "gravity": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "lifetime": 0.8999999761581421,
+                    "maxParticles": 140,
+                    "maxVelocity": [
+                        1.7000000476837158,
+                        1.7000000476837158,
+                        1.7000000476837158
+                    ],
+                    "minVelocity": [
+                        -1.7000000476837158,
+                        -1.7000000476837158,
+                        -1.7000000476837158
+                    ],
+                    "startColor": [
+                        0.6200000047683716,
+                        0.5799999833106995,
+                        0.5400000214576721,
+                        0.800000011920929
+                    ],
+                    "startSize": 0.20000000298023224,
+                    "worldSpace": true
+                },
                 "TagComponent": {
-                    "tag": "Fire Sound"
+                    "tag": "Dust"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -6017,13 +8238,13 @@
                     ],
                     "translation": [
                         0.0,
-                        0.0,
-                        0.0
+                        -51.0,
+                        6.0
                     ]
                 }
             },
             "id": 99,
-            "name": "Fire Sound"
+            "name": "Dust"
         },
         {
             "components": {
@@ -6303,40 +8524,40 @@
                     "emissionRate": 10.0,
                     "enabled": false,
                     "endColor": [
-                        0.4000000059604645,
-                        0.3799999952316284,
-                        0.36000001430511475,
+                        0.05000000074505806,
+                        0.30000001192092896,
+                        0.8999999761581421,
                         0.0
                     ],
-                    "endSize": 0.44999998807907104,
+                    "endSize": 0.009999999776482582,
                     "gravity": [
                         0.0,
                         0.0,
                         0.0
                     ],
-                    "lifetime": 0.8999999761581421,
+                    "lifetime": 0.5,
                     "maxParticles": 140,
                     "maxVelocity": [
-                        1.7000000476837158,
-                        1.7000000476837158,
-                        1.7000000476837158
+                        5.0,
+                        5.0,
+                        5.0
                     ],
                     "minVelocity": [
-                        -1.7000000476837158,
-                        -1.7000000476837158,
-                        -1.7000000476837158
+                        -5.0,
+                        -5.0,
+                        -5.0
                     ],
                     "startColor": [
-                        0.6200000047683716,
-                        0.5799999833106995,
-                        0.5400000214576721,
-                        0.800000011920929
+                        0.44999998807907104,
+                        0.800000011920929,
+                        1.0,
+                        1.0
                     ],
-                    "startSize": 0.20000000298023224,
+                    "startSize": 0.07999999821186066,
                     "worldSpace": true
                 },
                 "TagComponent": {
-                    "tag": "Dust"
+                    "tag": "Blue Sparks"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -6358,7 +8579,7 @@
                 }
             },
             "id": 94,
-            "name": "Dust"
+            "name": "Blue Sparks"
         },
         {
             "components": {
@@ -6504,9 +8725,9 @@
                     "emissionRate": 10.0,
                     "enabled": false,
                     "endColor": [
-                        0.05000000074505806,
-                        0.30000001192092896,
-                        0.8999999761581421,
+                        0.6000000238418579,
+                        0.019999999552965164,
+                        0.009999999776482582,
                         0.0
                     ],
                     "endSize": 0.009999999776482582,
@@ -6515,29 +8736,29 @@
                         0.0,
                         0.0
                     ],
-                    "lifetime": 0.5,
+                    "lifetime": 0.699999988079071,
                     "maxParticles": 140,
                     "maxVelocity": [
-                        5.0,
-                        5.0,
-                        5.0
+                        5.5,
+                        5.5,
+                        5.5
                     ],
                     "minVelocity": [
-                        -5.0,
-                        -5.0,
-                        -5.0
+                        -5.5,
+                        -5.5,
+                        -5.5
                     ],
                     "startColor": [
-                        0.44999998807907104,
-                        0.800000011920929,
                         1.0,
+                        0.30000001192092896,
+                        0.14000000059604645,
                         1.0
                     ],
-                    "startSize": 0.07999999821186066,
+                    "startSize": 0.10999999940395355,
                     "worldSpace": true
                 },
                 "TagComponent": {
-                    "tag": "Blue Sparks"
+                    "tag": "Red Sparks"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -6559,7 +8780,7 @@
                 }
             },
             "id": 91,
-            "name": "Blue Sparks"
+            "name": "Red Sparks"
         },
         {
             "components": {
@@ -6839,9 +9060,9 @@
                     "emissionRate": 10.0,
                     "enabled": false,
                     "endColor": [
-                        0.6000000238418579,
-                        0.019999999552965164,
-                        0.009999999776482582,
+                        1.0,
+                        0.30000001192092896,
+                        0.05000000074505806,
                         0.0
                     ],
                     "endSize": 0.009999999776482582,
@@ -6850,29 +9071,29 @@
                         0.0,
                         0.0
                     ],
-                    "lifetime": 0.699999988079071,
+                    "lifetime": 0.550000011920929,
                     "maxParticles": 140,
                     "maxVelocity": [
-                        5.5,
-                        5.5,
-                        5.5
+                        4.5,
+                        4.5,
+                        4.5
                     ],
                     "minVelocity": [
-                        -5.5,
-                        -5.5,
-                        -5.5
+                        -4.5,
+                        -4.5,
+                        -4.5
                     ],
                     "startColor": [
                         1.0,
+                        0.7200000286102295,
                         0.30000001192092896,
-                        0.14000000059604645,
                         1.0
                     ],
-                    "startSize": 0.10999999940395355,
+                    "startSize": 0.09000000357627869,
                     "worldSpace": true
                 },
                 "TagComponent": {
-                    "tag": "Red Sparks"
+                    "tag": "Gold Sparks"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -6894,7 +9115,7 @@
                 }
             },
             "id": 86,
-            "name": "Red Sparks"
+            "name": "Gold Sparks"
         },
         {
             "components": {
@@ -7099,48 +9320,43 @@
         },
         {
             "components": {
+                "BoundingBoxComponent": {
+                    "autoCompute": true,
+                    "max": [
+                        0.07000000029802322,
+                        7.0,
+                        0.07000000029802322
+                    ],
+                    "min": [
+                        -0.07000000029802322,
+                        -7.0,
+                        -0.07000000029802322
+                    ]
+                },
+                "MaterialComponent": {
+                    "file": {
+                        "asset": "391bf6d6-3b3c-4c43-bbfe-d936b7e45c7c",
+                        "path": "assets/materials/lead.orbmat"
+                    }
+                },
+                "ModelComponent": {
+                    "options": {
+                        "name": "Sphere 26fa7244",
+                        "params": {
+                            "data": {
+                                "radius": 1.0,
+                                "segments": 32
+                            },
+                            "type": "sphere"
+                        }
+                    }
+                },
                 "NodeComponent": {
                     "children": [],
                     "parent": 81
                 },
-                "ParticleEmitterComponent": {
-                    "emissionRate": 10.0,
-                    "enabled": false,
-                    "endColor": [
-                        1.0,
-                        0.30000001192092896,
-                        0.05000000074505806,
-                        0.0
-                    ],
-                    "endSize": 0.009999999776482582,
-                    "gravity": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ],
-                    "lifetime": 0.550000011920929,
-                    "maxParticles": 140,
-                    "maxVelocity": [
-                        4.5,
-                        4.5,
-                        4.5
-                    ],
-                    "minVelocity": [
-                        -4.5,
-                        -4.5,
-                        -4.5
-                    ],
-                    "startColor": [
-                        1.0,
-                        0.7200000286102295,
-                        0.30000001192092896,
-                        1.0
-                    ],
-                    "startSize": 0.09000000357627869,
-                    "worldSpace": true
-                },
                 "TagComponent": {
-                    "tag": "Gold Sparks"
+                    "tag": "Lead Light"
                 },
                 "TransformComponent": {
                     "rotation": [
@@ -7150,19 +9366,25 @@
                         1.0
                     ],
                     "scale": [
-                        1.0,
-                        1.0,
-                        1.0
+                        0.07000000029802322,
+                        7.0,
+                        0.07000000029802322
                     ],
                     "translation": [
                         0.0,
-                        -51.0,
-                        6.0
+                        0.0,
+                        0.0
                     ]
+                },
+                "VisibilityComponent": {
+                    "castShadows": false,
+                    "hidden": false,
+                    "receiveShadows": true,
+                    "renderLayerMask": 4294967295
                 }
             },
             "id": 82,
-            "name": "Gold Sparks"
+            "name": "Lead Light"
         },
         {
             "components": {
@@ -7222,7 +9444,8 @@
                         133,
                         134,
                         135,
-                        136
+                        136,
+                        137
                     ],
                     "parent": 4294967295
                 },
@@ -8790,7 +11013,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Stars"
@@ -8846,7 +11069,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere b345813e",
+                        "name": "Sphere 2ad9b5a0",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -8858,7 +11081,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Planet"
@@ -9004,7 +11227,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 742761a9",
+                        "name": "Sphere e6867db1",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -9070,7 +11293,7 @@
                         77,
                         78
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Sun"
@@ -9384,7 +11607,7 @@
                         74,
                         75
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Monolith"
@@ -9704,7 +11927,7 @@
                         70,
                         71
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Monolith"
@@ -10024,7 +12247,7 @@
                         66,
                         67
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Monolith"
@@ -10344,7 +12567,7 @@
                         62,
                         63
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Monolith"
@@ -10664,7 +12887,7 @@
                         58,
                         59
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Monolith"
@@ -10984,7 +13207,7 @@
                         54,
                         55
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Monolith"
@@ -11304,7 +13527,7 @@
                         50,
                         51
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Monolith"
@@ -11624,7 +13847,7 @@
                         46,
                         47
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Monolith"
@@ -11944,7 +14167,7 @@
                         42,
                         43
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Monolith"
@@ -12264,7 +14487,7 @@
                         38,
                         39
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Monolith"
@@ -12459,7 +14682,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere ae4a62f2",
+                        "name": "Sphere 145b9055",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -12543,7 +14766,7 @@
                         34,
                         35
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -12738,7 +14961,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere ab930d5d",
+                        "name": "Sphere b033fbdd",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -12822,7 +15045,7 @@
                         30,
                         31
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -13017,7 +15240,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 8ed21bf0",
+                        "name": "Sphere 4b6f4dc6",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -13101,7 +15324,7 @@
                         26,
                         27
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -13296,7 +15519,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere a1442539",
+                        "name": "Sphere affeb08e",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -13380,7 +15603,7 @@
                         22,
                         23
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -13575,7 +15798,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 2270aba4",
+                        "name": "Sphere 2e7dcb56",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -13659,7 +15882,7 @@
                         18,
                         19
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -13696,7 +15919,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 8388612
+                    "parent": 2097163
                 },
                 "SpotLightComponent": {
                     "castShadows": false,
@@ -13745,7 +15968,7 @@
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 8388612
+                    "parent": 2097163
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -13828,7 +16051,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 14,
+            "id": 2097165,
             "name": "Beacon Glow"
         },
         {
@@ -13854,7 +16077,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 67bbb88b",
+                        "name": "Sphere 0dd337d2",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -13866,7 +16089,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 8388612
+                    "parent": 2097163
                 },
                 "TagComponent": {
                     "tag": "Beacon Lamp"
@@ -13896,7 +16119,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 4194312,
+            "id": 2097164,
             "name": "Beacon Lamp"
         },
         {
@@ -13934,11 +16157,11 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        4194312,
-                        14,
+                        2097164,
+                        2097165,
                         15
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -13968,14 +16191,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 8388612,
+            "id": 2097163,
             "name": "Beacon"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 5242886
+                    "parent": 6291461
                 },
                 "SpotLightComponent": {
                     "castShadows": false,
@@ -14017,14 +16240,14 @@
                     ]
                 }
             },
-            "id": 8388611,
+            "id": 4194314,
             "name": "Beacon Light"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 5242886
+                    "parent": 6291461
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -14107,7 +16330,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 6291458,
+            "id": 4194313,
             "name": "Beacon Glow"
         },
         {
@@ -14133,7 +16356,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere b428feeb",
+                        "name": "Sphere e1795446",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -14145,7 +16368,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 5242886
+                    "parent": 6291461
                 },
                 "TagComponent": {
                     "tag": "Beacon Lamp"
@@ -14175,7 +16398,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 5242885,
+            "id": 6291463,
             "name": "Beacon Lamp"
         },
         {
@@ -14213,11 +16436,11 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        5242885,
-                        6291458,
-                        8388611
+                        6291463,
+                        4194313,
+                        4194314
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -14247,14 +16470,14 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 5242886,
+            "id": 6291461,
             "name": "Beacon"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 1048587
+                    "parent": 5242888
                 },
                 "SpotLightComponent": {
                     "castShadows": false,
@@ -14296,14 +16519,14 @@
                     ]
                 }
             },
-            "id": 5242887,
+            "id": 7340034,
             "name": "Beacon Light"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [],
-                    "parent": 1048587
+                    "parent": 5242888
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -14386,7 +16609,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 3145737,
+            "id": 9437187,
             "name": "Beacon Glow"
         },
         {
@@ -14412,7 +16635,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 5b1cda63",
+                        "name": "Sphere 1f521cf6",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -14424,7 +16647,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 1048587
+                    "parent": 5242888
                 },
                 "TagComponent": {
                     "tag": "Beacon Lamp"
@@ -14454,7 +16677,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 3145738,
+            "id": 9437188,
             "name": "Beacon Lamp"
         },
         {
@@ -14492,11 +16715,11 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        3145738,
-                        3145737,
-                        5242887
+                        9437188,
+                        9437187,
+                        7340034
                     ],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Beacon"
@@ -14526,7 +16749,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 1048587,
+            "id": 5242888,
             "name": "Beacon"
         },
         {
@@ -15268,7 +17491,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "TagComponent": {
                     "tag": "Rocks"
@@ -15298,7 +17521,7 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 1048588,
+            "id": 1048590,
             "name": "Rocks"
         },
         {
@@ -15356,7 +17579,7 @@
                 },
                 "NodeComponent": {
                     "children": [],
-                    "parent": 9437185
+                    "parent": 10485761
                 },
                 "RigidBodyComponent": {
                     "angularDamping": 0.05000000074505806,
@@ -15416,18 +17639,18 @@
                     "renderLayerMask": 4294967295
                 }
             },
-            "id": 1048589,
+            "id": 6291462,
             "name": "Ground"
         },
         {
             "components": {
                 "NodeComponent": {
                     "children": [
-                        1048589,
-                        1048588,
-                        1048587,
-                        5242886,
-                        8388612,
+                        6291462,
+                        1048590,
+                        5242888,
+                        6291461,
+                        2097163,
                         16,
                         20,
                         24,
@@ -15471,7 +17694,7 @@
                     ]
                 }
             },
-            "id": 9437185,
+            "id": 10485761,
             "name": "Moon"
         },
         {
@@ -15480,7 +17703,7 @@
                     "volume": 1.0
                 },
                 "CameraComponent": {
-                    "aspectRatio": 1.6741572618484497,
+                    "aspectRatio": 1.7077363729476929,
                     "bounds": {
                         "limitPosition": false,
                         "max": [
@@ -15503,9 +17726,9 @@
                     "nearPlane": 0.10000000149011612,
                     "orthoBottom": -1.0,
                     "orthoFarPlane": 1000.0,
-                    "orthoLeft": -1.6741572618484497,
+                    "orthoLeft": -1.7077363729476929,
                     "orthoNearPlane": 0.10000000149011612,
-                    "orthoRight": 1.6741572618484497,
+                    "orthoRight": 1.7077363729476929,
                     "orthoTop": 1.0,
                     "position": [
                         0.0,
@@ -15527,9 +17750,9 @@
                 },
                 "NodeComponent": {
                     "children": [
-                        137,
-                        152,
-                        153
+                        138,
+                        153,
+                        154
                     ],
                     "parent": 4294967295
                 },
@@ -15570,9 +17793,9 @@
     "format": "ORBITUS_SCENE_JSON",
     "metadata": {
         "author": "Orbitus Engine",
-        "created": 1798417267256,
+        "created": 1798419478693,
         "description": "Orbitus Engine Scene",
-        "entityCount": 185,
+        "entityCount": 212,
         "name": "moon (2)"
     },
     "renderSettings": {
@@ -15660,7 +17883,7 @@
         },
         "wireframe": false
     },
-    "serializedAt": 1798417267256,
+    "serializedAt": 1798419478693,
     "spriteSettings": {
         "pixelsPerUnit": 100.0,
         "sortingLayers": [

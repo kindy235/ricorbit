@@ -216,6 +216,14 @@ class Moon
         return true;
     }
 
+    // Whether `to` can see `whom`, who is seen as far as `reach` in the light, and half as
+    // far in the dark until they fire.
+    bool shows(Body@ whom, Body@ to, float reach)
+    {
+        float far = walk(to.up, whom.up);
+        return far < reach * (whom.sinceFired > SHOWN_FOR && dark(whom.up) ? NIGHT_SIGHT : 1.0f) && clear(to.eye(), whom.mark());
+    }
+
     // Out of any stone it is in, by the nearer side.
     void keepOut(Body@ b)
     {
