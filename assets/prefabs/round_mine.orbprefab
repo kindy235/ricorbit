@@ -8,7 +8,7 @@
             ],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "267becb4-6905-4bb9-b402-56f353e3bf23"
+                    "id": "70695824-fb14-45f5-8969-9d1f272319e1"
                 },
                 "TagComponent": {
                     "tag": "Round"
@@ -58,7 +58,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 182112f2",
+                        "name": "Sphere be909c3d",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -69,7 +69,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "30e25445-50a5-4810-abf5-dc1804bbc8e4"
+                    "id": "382b77e3-b514-47bc-bb59-2f743ecad4d3"
                 },
                 "TagComponent": {
                     "tag": "Round Core"
@@ -105,7 +105,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "551a26e8-fcc2-4c07-80ff-b143281b6ed3"
+                    "id": "45db51ba-0099-43d1-9ec5-0ed0b7092bf9"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -214,7 +214,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 132fca87",
+                        "name": "Sphere 5f0f80c5",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -225,7 +225,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "3c724cb1-9922-406a-b7ab-52e4c7d15efd"
+                    "id": "516c8177-cec2-4ab5-b13e-de7559e59ee6"
                 },
                 "TagComponent": {
                     "tag": "Round Beam"
@@ -260,5 +260,5 @@
     ],
     "format": "ORBITUS_SUBTREE_JSON",
     "rootIndex": 0,
-    "version": "15.0"
+    "version": "16.0"
 }

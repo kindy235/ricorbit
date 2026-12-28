@@ -14,7 +14,7 @@
             ],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "06f90785-7e21-485f-b53e-3357f123c64d"
+                    "id": "16b50241-1193-417d-9072-9d01192b5a9b"
                 },
                 "TagComponent": {
                     "tag": "Machine"
@@ -75,7 +75,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "d464025b-eb68-4f82-9a84-1a2b8e661586"
+                    "id": "9317ff87-b07a-44ae-835c-370b91585c68"
                 },
                 "TagComponent": {
                     "tag": "Machine Hull"
@@ -142,7 +142,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "ede66226-f814-4c55-870c-1be7c6af794d"
+                    "id": "8e65519c-0e2a-4648-b362-ec7ba0f19aca"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -209,7 +209,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "9ef0b7dd-6db7-4b05-b85d-4577c973ff92"
+                    "id": "08dea0bb-66d7-4132-9e84-a8a8c693c08f"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -276,7 +276,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "c8548f07-ecb4-4a47-a69b-ecf89c95eecc"
+                    "id": "82b42a0e-ba02-4dea-ae3d-75de9fbdee5a"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -332,7 +332,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere db467b38",
+                        "name": "Sphere aab274e5",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -343,7 +343,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "bcc4a38c-c3ee-44c0-b59f-5162dad6bd17"
+                    "id": "7b9386dc-f319-4b8d-86f2-76ea253d14bf"
                 },
                 "TagComponent": {
                     "tag": "Machine Lens"
@@ -379,7 +379,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "7a776614-5ac9-4ef7-a2a8-2f45e4ecc2bc"
+                    "id": "6a438e5b-6367-4ca2-b09c-bde8ea4859ca"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -499,7 +499,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "cd585389-d0e8-4e7f-8316-976101dda788"
+                    "id": "bdbc8ba4-459c-4ae1-a381-328552969aa1"
                 },
                 "TagComponent": {
                     "tag": "Walker Shield"
@@ -555,7 +555,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 2446b3d4",
+                        "name": "Sphere 302a1bab",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -566,7 +566,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "fae91ec0-a672-4bfc-9b9d-8c51a048a208"
+                    "id": "3840cc53-a6b8-4453-af30-234724837abc"
                 },
                 "TagComponent": {
                     "tag": "Walker Core"
@@ -602,7 +602,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "0ab3f33e-37af-4cba-bcbf-c12c4624f341"
+                    "id": "cd321e7a-05dd-48ab-abcc-1d62739b5a2e"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -690,5 +690,5 @@
     ],
     "format": "ORBITUS_SUBTREE_JSON",
     "rootIndex": 0,
-    "version": "15.0"
+    "version": "16.0"
 }

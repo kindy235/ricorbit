@@ -357,13 +357,13 @@ def make_moon(ed, m):
         glow = ed.sprite('Beacon Glow', 'glow', [6.0, 6.0], [0.25, 0.9, 1.3, 0.5] if half == 'a' else [0.7, 0.42, 1.4, 0.5], beacon)
         ed.place(glow, at(0.0, 14.3, 0.0))
         # What it lights at night, when nothing in it is hidden. A little wider than
-        # the rules' circle, since its edge is dim. A spot light's direction is the
-        # world's: it does not turn with what it hangs from.
+        # the rules' circle, since its edge is dim. It shines down its beacon, as a new
+        # spot light does: its direction turns with what it hangs from.
         pool = ed.entity('Beacon Light', 'light.spot', beacon)
         ed.place(pool, at(0.0, 13.0, 0.0))
         wide = math.atan(tuning('POST_LIGHTS') * 1.15 / 13.0)
         ed.set(pool, 'SpotLightComponent', color=[0.45, 0.80, 1.0] if half == 'a' else [0.72, 0.52, 1.0], intensity=1800.0,
-               direction=scale3(up, -1.0), innerCutoff=wide * 0.55, outerCutoff=wide, range=40.0, castShadows=False, iconSize=0.0)
+               innerCutoff=wide * 0.55, outerCutoff=wide, range=40.0, castShadows=False, iconSize=0.0)
 
     for up, face in moon_map.stones:
         stone = ed.model('Monolith', 'monolith', m['monolith'], moon)

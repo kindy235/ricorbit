@@ -2818,7 +2818,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 705ca648",
+                        "name": "Sphere 9694d3a5",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2886,7 +2886,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 006a2fac",
+                        "name": "Sphere 19e3467b",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -2954,7 +2954,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 5c852cfc",
+                        "name": "Sphere ebd4b92a",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3022,7 +3022,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 0ea093f9",
+                        "name": "Sphere 1f5a68a6",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3090,7 +3090,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 76d74a4d",
+                        "name": "Sphere 45c2931b",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3158,7 +3158,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere fd971c82",
+                        "name": "Sphere 7852d623",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3226,7 +3226,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere f1b95b50",
+                        "name": "Sphere d8d0aa32",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3294,7 +3294,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere c6d917c6",
+                        "name": "Sphere 61e99eaf",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3362,7 +3362,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere cb002cbb",
+                        "name": "Sphere 34911313",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3430,7 +3430,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere e991297b",
+                        "name": "Sphere 08b6c6ef",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3498,7 +3498,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 515ce143",
+                        "name": "Sphere a1063f5c",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -3566,7 +3566,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere c2528153",
+                        "name": "Sphere d6878752",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -8846,7 +8846,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere d4f5d5ad",
+                        "name": "Sphere b345813e",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -9004,7 +9004,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere cdf8ca75",
+                        "name": "Sphere 742761a9",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -12311,9 +12311,9 @@
                         1.0
                     ],
                     "direction": [
-                        0.2453099936246872,
-                        0.8680834770202637,
-                        0.4315716326236725
+                        0.0,
+                        1.0,
+                        0.0
                     ],
                     "iconSize": 0.0,
                     "innerCutoff": 0.33872848749160767,
@@ -12459,7 +12459,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 13df57fd",
+                        "name": "Sphere ae4a62f2",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -12590,9 +12590,9 @@
                         1.0
                     ],
                     "direction": [
-                        -0.4072047472000122,
-                        0.8778467178344727,
-                        -0.25212982296943665
+                        0.0,
+                        1.0,
+                        0.0
                     ],
                     "iconSize": 0.0,
                     "innerCutoff": 0.33872848749160767,
@@ -12738,7 +12738,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 2d21806c",
+                        "name": "Sphere ab930d5d",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -12869,9 +12869,9 @@
                         1.0
                     ],
                     "direction": [
-                        0.8367262482643127,
-                        0.4181942641735077,
-                        -0.353557288646698
+                        0.0,
+                        1.0,
+                        0.0
                     ],
                     "iconSize": 0.0,
                     "innerCutoff": 0.33872848749160767,
@@ -13017,7 +13017,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 2a117cc5",
+                        "name": "Sphere 8ed21bf0",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -13148,9 +13148,9 @@
                         1.0
                     ],
                     "direction": [
-                        0.08471076190471649,
-                        -0.5601734519004822,
-                        0.8240326642990112
+                        0.0,
+                        1.0,
+                        0.0
                     ],
                     "iconSize": 0.0,
                     "innerCutoff": 0.33872848749160767,
@@ -13296,7 +13296,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 1990f415",
+                        "name": "Sphere a1442539",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -13427,9 +13427,9 @@
                         1.0
                     ],
                     "direction": [
-                        0.2367643564939499,
-                        -0.8941963911056519,
-                        -0.3799414336681366
+                        0.0,
+                        1.0,
+                        0.0
                     ],
                     "iconSize": 0.0,
                     "innerCutoff": 0.33872848749160767,
@@ -13575,7 +13575,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere e0f49d4c",
+                        "name": "Sphere 2270aba4",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -13706,9 +13706,9 @@
                         1.0
                     ],
                     "direction": [
-                        -0.7684068083763123,
-                        -0.615297794342041,
-                        -0.17595328390598297
+                        0.0,
+                        1.0,
+                        0.0
                     ],
                     "iconSize": 0.0,
                     "innerCutoff": 0.33872848749160767,
@@ -13854,7 +13854,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 07e58b77",
+                        "name": "Sphere 67bbb88b",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -13985,9 +13985,9 @@
                         1.0
                     ],
                     "direction": [
-                        0.33951374888420105,
-                        0.13440832495689392,
-                        -0.9309483170509338
+                        0.0,
+                        1.0,
+                        0.0
                     ],
                     "iconSize": 0.0,
                     "innerCutoff": 0.33872848749160767,
@@ -14133,7 +14133,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 7aec5f43",
+                        "name": "Sphere b428feeb",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -14264,9 +14264,9 @@
                         1.0
                     ],
                     "direction": [
-                        -0.3891952335834503,
-                        0.4417363405227661,
-                        -0.808329164981842
+                        0.0,
+                        1.0,
+                        0.0
                     ],
                     "iconSize": 0.0,
                     "innerCutoff": 0.33872848749160767,
@@ -14412,7 +14412,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 339924cf",
+                        "name": "Sphere 5b1cda63",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -15570,7 +15570,7 @@
     "format": "ORBITUS_SCENE_JSON",
     "metadata": {
         "author": "Orbitus Engine",
-        "created": 1798412519179,
+        "created": 1798417267256,
         "description": "Orbitus Engine Scene",
         "entityCount": 185,
         "name": "moon (2)"
@@ -15660,12 +15660,12 @@
         },
         "wireframe": false
     },
-    "serializedAt": 1798412519179,
+    "serializedAt": 1798417267256,
     "spriteSettings": {
         "pixelsPerUnit": 100.0,
         "sortingLayers": [
             "Default"
         ]
     },
-    "version": "16.0"
+    "version": "17.0"
 }

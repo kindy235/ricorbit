@@ -17,7 +17,7 @@
             ],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "ca148725-f33d-4d70-a77e-ca1c33985f3b"
+                    "id": "06a4ec57-114b-44b0-b9de-164de89de53a"
                 },
                 "TagComponent": {
                     "tag": "Machine"
@@ -78,7 +78,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "17eab937-593a-48a2-9acb-50200d754c17"
+                    "id": "25af891e-4dd0-46cf-bddf-8d49188a0883"
                 },
                 "TagComponent": {
                     "tag": "Machine Hull"
@@ -145,7 +145,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "494e3aa2-64af-40ce-98a5-1071c1792bab"
+                    "id": "e605ae9e-4a3f-4e4f-9a1c-12167c7c022a"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -212,7 +212,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "cb3aa5c3-c457-48d8-a6ab-df6d043f6b28"
+                    "id": "fd80deae-c663-4afc-a2a0-6043b2ca5b95"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -268,7 +268,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 9ef22edc",
+                        "name": "Sphere 865803f3",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -279,7 +279,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "d4efe1a7-6e59-40ea-b788-ba5c59932ce6"
+                    "id": "fe999390-8b40-4250-85b6-3eb20acbb1c9"
                 },
                 "TagComponent": {
                     "tag": "Machine Lens"
@@ -315,7 +315,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "d7924e34-7ae8-46f1-a5d5-d60364b2d06d"
+                    "id": "22396e0b-865f-4a23-a4b1-2220f380304e"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -424,7 +424,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere b60b880d",
+                        "name": "Sphere 2b1595a2",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -435,7 +435,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "7ccb3ec2-f976-4c69-b216-d56816ec5696"
+                    "id": "2c062128-c8f4-44a5-809d-bb35ab46119e"
                 },
                 "TagComponent": {
                     "tag": "Magpie Round"
@@ -491,7 +491,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere e021c0bf",
+                        "name": "Sphere 7124778b",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -502,7 +502,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "2169c768-b967-4c16-a1c5-61e47b03dd63"
+                    "id": "3d8bad32-75c4-4ff0-8659-8b049e3f63a6"
                 },
                 "TagComponent": {
                     "tag": "Magpie Round"
@@ -558,7 +558,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere dbc79bc9",
+                        "name": "Sphere f48e1f22",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -569,7 +569,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "66107153-7ea4-4868-bfc1-bba1a955eeb6"
+                    "id": "0c14da58-574b-4a4a-b136-7d3c1ae44165"
                 },
                 "TagComponent": {
                     "tag": "Magpie Round"
@@ -625,7 +625,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 96e14194",
+                        "name": "Sphere 9ed467dc",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -636,7 +636,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "5410682f-f71d-4ac1-9531-9dc47d9208c4"
+                    "id": "cd07dc7c-ef22-4dc9-b313-88a1b8c38514"
                 },
                 "TagComponent": {
                     "tag": "Magpie Round"
@@ -692,7 +692,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 1bcb8f81",
+                        "name": "Sphere 89a98904",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -703,7 +703,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "cc8e3a06-7511-4deb-a289-79623c7b82de"
+                    "id": "db090fdd-060c-409b-a7c9-276de23c2cf0"
                 },
                 "TagComponent": {
                     "tag": "Magpie Round"
@@ -759,7 +759,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 3f81dd56",
+                        "name": "Sphere 980172ef",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -770,7 +770,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "67bc894e-ef22-4b85-94aa-785c6beb4245"
+                    "id": "a514117f-492e-4fd1-a4ab-5f521d1ea352"
                 },
                 "TagComponent": {
                     "tag": "Magpie Round"
@@ -826,7 +826,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 560ebd40",
+                        "name": "Sphere a57679d4",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -837,7 +837,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "a7edffb9-67cf-496d-8802-7f027e8cb79d"
+                    "id": "8002f7de-9e2e-4211-8304-60bdde0ee51c"
                 },
                 "TagComponent": {
                     "tag": "Magpie Beam"
@@ -872,5 +872,5 @@
     ],
     "format": "ORBITUS_SUBTREE_JSON",
     "rootIndex": 0,
-    "version": "15.0"
+    "version": "16.0"
 }
