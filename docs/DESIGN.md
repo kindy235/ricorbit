@@ -231,6 +231,8 @@ as it is their colour everywhere else.
 - **A pause holds the moon still**, what flies and what is heard with it, and begins
   again where it was.
 - **A setting is heard or seen as it is moved**, so there is nothing to accept.
+- **The credits are short because the list is.** Nothing here was recorded, scanned or
+  bought. They come up over the match, in place of the title, as the settings do.
 - **An end says how far you came**, whether that is further than ever, and offers to go
   again first.
 
@@ -240,6 +242,18 @@ round it and the mark of a hit are older than the interface and still hang a met
 before the eye. They are brought nearer as the view widens, so they stay the size they
 are.
 
-## What comes next
+## The icon
 
-An icon, credits and Linux.
+The moon, and a round that has gone nearly all the way round it: gold, as yours are, and
+brighter and wider toward where it is now. Each of the six sizes is drawn for itself, so
+at 16 pixels there are no craters and the trail is still a line.
+
+## On Linux
+
+It is the same content and the same scripts, exported by the Linux build of the engine.
+Its window is the system's SDL's, where Windows has the game bring its own.
+
+`play.py --software` is for a machine that draws on its processor, where a frame lasts a
+tenth of a second. The match and the script that plays it both go by a clock eight times
+as slow, so a frame is as long to the rules as one on a GPU that is a little busy, and
+every check is the same check.

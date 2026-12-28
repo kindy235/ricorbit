@@ -16,6 +16,15 @@ DULL = [0.16, 0.14, 0.12, 0.9]      # what is set, and nobody is at it
 WARM = [0.42, 0.25, 0.08, 1.0]      # and when somebody is
 LEFT = 96.0             # where the words of a menu begin
 
+# Nothing in the game was recorded, scanned or bought: its letters are the one thing in
+# assets/ from elsewhere. The rest is what the engine is built on that a player meets.
+CREDITS = (('A GAME BY', 'ABOUBACAR BAH'),
+           ('MADE WITH', 'ORBITUS'),
+           ('THE MOON, AND ALL ON IT', 'SHAPED BY PROGRAMS WRITTEN FOR THIS GAME'),
+           ('EVERY SOUND', 'COMPUTED BY ANOTHER, WITH NOTHING RECORDED'),
+           ('THE LETTERS', 'INTER, BY THE INTER PROJECT AUTHORS'),
+           ('AND INSIDE', 'ANGELSCRIPT, JOLT PHYSICS, SDL, MINIAUDIO, FREETYPE'))
+
 
 class Screens:
     def __init__(self, ed):
@@ -64,7 +73,7 @@ class Screens:
         c = self.canvas('Title', 10, cancel='')
         self.rect(self.words('Name', c, 'WHAT GOES\nAROUND', 72.0, PALE), LEFT, 128.0, 460.0, 190.0)
         self.choices(c, 372.0, ('Waves', 'AGAINST THE MACHINES', 'waves'), ('Deathmatch', 'DEATHMATCH', 'deathmatch'),
-                     ('To Settings', 'SETTINGS', 'settings'), ('Leave', 'LEAVE', 'leave'))
+                     ('To Settings', 'SETTINGS', 'settings'), ('To Credits', 'CREDITS', 'credits'), ('Leave', 'LEAVE', 'leave'))
         self.rect(self.words('Best', c, '', 17.0, FAINT), LEFT, -74.0, 620.0, 28.0, anchor=(0.0, 1.0))
 
     def make_pause(self):
@@ -135,6 +144,21 @@ class Screens:
         toggle('Rumbles', 'THE GAMEPAD SHAKES')
         self.choices(c, 556.0, ('Done', 'DONE', 'done'))
 
+    def make_credits(self):
+        c = self.canvas('Credits', 20, cancel='done')
+        self.ground(c, [0.004, 0.005, 0.010, 0.80])
+        self.rect(self.words('Name', c, 'CREDITS', 60.0, PALE), LEFT, 84.0, 620.0, 80.0)
+        rows = self.ed.entity('Rows', 'ui.stack', c)
+        self.rect(rows, LEFT, 196.0, 1080.0, len(CREDITS) * 44.0)
+        self.ed.set(rows, 'UIStackComponent', spacing=4.0, padding=[0.0, 0.0, 0.0, 0.0])
+        for what, whose in CREDITS:
+            row = self.ed.entity('Credit', 'ui.element', rows)
+            self.rect(row, 0.0, 0.0, 1080.0, 40.0)
+            self.rect(self.words('Credited With', row, what, 20.0, FAINT), 0.0, 0.0, 330.0, 40.0)
+            self.rect(self.words('Credited', row, whose, 20.0, PALE), 350.0, 0.0, 730.0, 40.0)
+        self.rect(self.words('Licences', c, 'THE LICENCES ARE BESIDE THE GAME, IN THIRD_PARTY_NOTICES.', 15.0, FAINT), LEFT, 476.0, 1080.0, 28.0)
+        self.choices(c, 556.0, ('Done', 'BACK', 'done'))
+
     def make_hud(self):
         ed = self.ed
         c = self.canvas('Screen', 0)
@@ -174,3 +198,4 @@ def make_screens(ed):
     s.make_pause()
     s.make_ending()
     s.make_settings()
+    s.make_credits()

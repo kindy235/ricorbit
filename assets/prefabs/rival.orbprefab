@@ -17,7 +17,7 @@
             ],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "0cd44f7e-6c92-492e-a407-96da9ad8a65e"
+                    "id": "4a1519d1-8e3d-4ae6-8e21-281cdd95e6d4"
                 },
                 "TagComponent": {
                     "tag": "Rival"
@@ -78,7 +78,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "9cd0d5cf-58ef-4a7d-9da4-556c586ee3d0"
+                    "id": "04b41ded-4227-4843-a58f-b4740f1e26a2"
                 },
                 "TagComponent": {
                     "tag": "Machine Hull"
@@ -145,7 +145,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "4fcd7116-d05f-467d-86d0-d0d98e5ecb1e"
+                    "id": "cc442253-72c8-4b05-916b-f5211aefb974"
                 },
                 "TagComponent": {
                     "tag": "Figure Head"
@@ -201,7 +201,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 98f75642",
+                        "name": "Sphere 869bdb8f",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -212,7 +212,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "a6b1aec6-2866-4b6e-8aca-5215421bdbbd"
+                    "id": "744d5a3a-1c96-4453-8f3f-a88e11898835"
                 },
                 "TagComponent": {
                     "tag": "Machine Lens"
@@ -248,7 +248,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "5417bfc3-776e-43a9-8cb8-fc619b1d5c8b"
+                    "id": "1fb93328-390d-4fd0-bfc3-bf23bd66e24d"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -344,7 +344,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "ec908ae2-f8c2-40df-b8ee-dd1f1ee52c03"
+                    "id": "b3d7eeb4-8f30-4deb-95f0-404106011f55"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -473,7 +473,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "63808086-36a1-4966-9b63-5a889e358b43"
+                    "id": "aae16c6d-22a5-4406-824b-571a98521c7d"
                 },
                 "TagComponent": {
                     "tag": "Figure Aim"
@@ -540,7 +540,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "f2be6593-46da-413d-a01b-d533eea30a65"
+                    "id": "f857ec60-75ed-4251-b3ad-12179698d548"
                 },
                 "TagComponent": {
                     "tag": "Figure Gun"
@@ -607,7 +607,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "5f8ea1bf-167e-434b-8d59-25bb38e064d4"
+                    "id": "d95236f4-a253-401e-af58-82b70cd4d043"
                 },
                 "TagComponent": {
                     "tag": "Figure Hand"
@@ -674,7 +674,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "4c9ef6c3-f031-4ecb-96dc-e37cb4459348"
+                    "id": "b5dd2d61-0ef2-453e-b37c-e0f77a43e363"
                 },
                 "TagComponent": {
                     "tag": "Figure Thigh"
@@ -741,7 +741,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "c3b9b615-aed5-401c-8f70-fdb625294fe6"
+                    "id": "f5d4fcbc-eb0f-4728-a343-9bc65f612499"
                 },
                 "TagComponent": {
                     "tag": "Figure Shin"
@@ -808,7 +808,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "d1406c35-ce7a-4e75-8e08-9a95c735edf3"
+                    "id": "988155a3-e3ae-4cd0-b8e4-ecb7f9b62030"
                 },
                 "TagComponent": {
                     "tag": "Figure Thigh"
@@ -875,7 +875,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "8481dbf6-cc1a-4d7b-b8f0-639fee941567"
+                    "id": "3b66a892-9971-4421-b4bc-c76d8e3e4b4b"
                 },
                 "TagComponent": {
                     "tag": "Figure Shin"
@@ -911,7 +911,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "e8e8e5ec-af4b-464d-b386-c47503709c9b"
+                    "id": "653d4dd8-7b46-44ca-9306-4ddb37c1bf2b"
                 },
                 "TagComponent": {
                     "tag": "Figure Name"

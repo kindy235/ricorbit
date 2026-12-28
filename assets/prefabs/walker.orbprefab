@@ -14,7 +14,7 @@
             ],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "0b035153-6275-42da-a305-fa39db36e9fb"
+                    "id": "9557f080-2d3f-49ec-a7cb-2e0f9860f864"
                 },
                 "TagComponent": {
                     "tag": "Machine"
@@ -75,7 +75,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "07a9f19c-64a5-4459-8173-3d0c12651a1a"
+                    "id": "dbef0642-91ff-4083-92eb-55b4c7e84ad6"
                 },
                 "TagComponent": {
                     "tag": "Machine Hull"
@@ -142,7 +142,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "9d4ff1ad-6585-412f-838b-c0de3a336291"
+                    "id": "fd4d73b1-a702-44b5-974d-50ad06b3882a"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -209,7 +209,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "ab4af35b-7f52-47b1-9d16-8e06d92c4145"
+                    "id": "0f4a84aa-98e4-45aa-a7cd-b11b2afd27b5"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -276,7 +276,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "ca4c3b19-843e-4f7e-8fb5-bc44c3f313b9"
+                    "id": "7be4c278-beb2-42a9-a147-8fb8335862f8"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -332,7 +332,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 9bd8c8cb",
+                        "name": "Sphere 3cb2b5d9",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -343,7 +343,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "7526d35e-515f-4b95-a001-c1155643db51"
+                    "id": "da7cb00b-8ede-4ffa-849b-04118ccec00e"
                 },
                 "TagComponent": {
                     "tag": "Machine Lens"
@@ -379,7 +379,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "f234b469-56e0-494e-b8c9-a3b034bb5c25"
+                    "id": "5d604196-8ff0-4e95-abba-6e7a3274cc4c"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -506,7 +506,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "c165dfea-b579-4d63-a25b-1f671c62ea30"
+                    "id": "c180de4e-9cb9-4adc-94e8-f84a3cc3c12e"
                 },
                 "TagComponent": {
                     "tag": "Walker Shield"
@@ -562,7 +562,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere a95fd45b",
+                        "name": "Sphere cb1a16bd",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -573,7 +573,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "16db8d29-5efd-4629-8f37-01adba793fc4"
+                    "id": "fa78f366-78e9-4376-bf88-955b85d99988"
                 },
                 "TagComponent": {
                     "tag": "Walker Core"
@@ -609,7 +609,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "19bbf32a-ea5b-4db9-80da-a26230445c1c"
+                    "id": "c7b59b8e-02ba-4f3d-8606-ce72384916ce"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",

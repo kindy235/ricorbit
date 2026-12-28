@@ -7,9 +7,10 @@ class Screens
     private Entity title;
     private Entity stopped;         // the pause
     private Entity options;         // from the title or the pause
+    private Entity credits;         // from the title
     private Entity ending;
     private Entity hud;
-    private Entity up;              // whichever of them it is, with the settings over it or not
+    private Entity up;              // whichever of them it is, with the settings or the credits in its place or not
     private Settings@ settings;
     private InputAction stop = input::action("pause");
 
@@ -19,9 +20,11 @@ class Screens
         title = scene::find("Title");
         stopped = scene::find("Pause");
         options = scene::find("Settings");
+        credits = scene::find("Credits");
         ending = scene::find("Ending");
         hud = scene::find("Screen");
         options.visible = false;
+        credits.visible = false;
         play();
     }
 
@@ -70,15 +73,24 @@ class Screens
     // Asked once a frame.
     Wish asked()
     {
-        if (options.visible)
+        if (options.visible || credits.visible)
         {
-            settings.read(options.child("Rows"));
+            if (options.visible)
+                settings.read(options.child("Rows"));
             if (ui::wasChosen("done"))
             {
+                string from = options.visible ? "Choices/To Settings" : "Choices/To Credits";
                 options.visible = false;
+                credits.visible = false;
                 up.visible = true;
-                ui::focused = up.child("Choices/To Settings");  // where they came from
+                ui::focused = up.child(from);   // where they came from
             }
+            return NOTHING;
+        }
+        if (ui::wasChosen("credits"))
+        {
+            credits.visible = true;
+            up.visible = false;
             return NOTHING;
         }
         if (ui::wasChosen("settings"))

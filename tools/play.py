@@ -4,6 +4,7 @@
     python tools/play.py                  # export, then smoke-test and play it
     python tools/play.py --no-export      # play the last export again
     python tools/play.py --only orbit     # one part of it
+    python tools/play.py --software       # where the processor draws: a Linux with no GPU
 
 Each part plays a copy of the package of its own. Those that play as a person does
 have the focus, one after another, and those that only watch run behind them:
@@ -44,7 +45,7 @@ have the focus, one after another, and those that only watch run behind them:
   held but three lies there, and they are back, whole, far from anybody, with none
   taken from where the player stands.
 - **keys**, **mouse**, **gamepad**: every screen, by each of the three. The title, with
-  a match behind it; the waves; the pause, which holds everything still; the
+  a match behind it; the credits; the waves; the pause, which holds everything still; the
   settings, which change what they say they do; back to the title; a deathmatch.
 - **kept**: what was set is there the next time the game is started, and so is the
   best run.
@@ -62,7 +63,14 @@ have the focus, one after another, and those that only watch run behind them:
 What is seen is the game's own state, through the automation API, and what its
 scripts log. What is expected is worked out here from tuning.as. It needs a
 display, a Vulkan device, and an Orbitus source tree built in Release: `--build`
-names the tree, `$ORBITUS_HOME/build-windows` by default.
+names the tree, `$ORBITUS_HOME/build-windows` by default, or `build-linux`.
+
+**With `--software` the game is played in slow motion.** Where Mesa's lavapipe draws, a
+frame takes a tenth of a second, and no rule here was written for that, nor is it a
+frame rate anybody plays at. So its time passes at an eighth of its pace, this script's
+clock with it, and a frame is again as long as on a GPU. The window is small and the sun
+throws no shadow, which is half of what a frame costs there. `smoke` alone has the game
+as it is. `fast` and `ears` are not judged. It takes about 11 min.
 """
 import argparse
 import glob
@@ -73,7 +81,7 @@ import re
 import shutil
 import subprocess
 import tempfile
-import time
+import time as clock
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from orbitus import HOME, PROJECT, client
@@ -87,6 +95,22 @@ NAME = 'WhatGoesAround'
 SCENE = 'assets/scenes/moon.orbscene'
 EXE = '.exe' if os.name == 'nt' else ''
 CENTRE = (640, 360)
+SLOWER = 8.0        # with --software
+
+
+class Time(object):
+    """The clock every part goes by: seconds of the game's time, which with --software
+    pass more slowly than the world's."""
+    slower = 1.0
+
+    def time(self):
+        return clock.time() / self.slower
+
+    def sleep(self, seconds):
+        clock.sleep(seconds * self.slower)
+
+
+time = Time()
 
 
 tuning = moon_map.tuning
@@ -115,8 +139,16 @@ def copy_of(package, tuned=None, **game):
     game = dict({'straight': 'true'}, **game)
     script['properties'] = [p for p in script['properties'] if p['name'] not in game] + [
         {'name': k, 'value': str(v)} for k, v in game.items()]
+    if time.slower > 1.0:
+        next(e for e in scene['entities'] if e['name'] == 'Sun')['components']['DirectionalLightComponent']['castShadows'] = False
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(scene, f)
+    if time.slower > 1.0:
+        # Where the screens are gone through, a mouse has to find a choice in it.
+        wide = 320 if game['straight'] == 'false' else 160
+        change_window(copy, width=wide, height=wide * 9 // 16)
+        # Not where the game plays itself: that counts its own steps, and never comes here.
+        patch(copy, 'game.as', 'time::scale = screens.paused ? 0.0f : 1.0f;', 'time::scale = screens.paused ? 0.0f : %.4ff;' % (1.0 / time.slower))
     path = os.path.join(copy, 'assets', 'scripts', 'tuning.as')
     with open(path, encoding='utf-8') as f:
         text = f.read()
@@ -125,6 +157,16 @@ def copy_of(package, tuned=None, **game):
         assert made == 1, name
     with open(path, 'w', encoding='utf-8') as f:
         f.write(text)
+    return copy
+
+
+def change_window(copy, **to):
+    path = os.path.join(copy, 'game.json')
+    with open(path, encoding='utf-8') as f:
+        settings = json.load(f)
+    settings['window'].update(to)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(settings, f)
     return copy
 
 
@@ -234,7 +276,7 @@ class Game(object):
 
     def __init__(self, package, **environment):
         self.package = package
-        self.launched = time.time()
+        self.launched = clock.time()        # the log's own clock
         env = dict(dict(os.environ, ORBITUS_AUTOMATION='1', ORBITUS_VALIDATION='1',
                         ORBITUS_USER_DATA=os.path.join(package, 'user')), **environment)
         env.pop('ORBITUS_EXIT_AFTER_FRAMES', None)
@@ -243,7 +285,7 @@ class Game(object):
         self.eyes = self._connect(60)
         self.log_path = os.path.join(os.path.dirname(self.eyes.endpoint_path), 'engine.log')
         self.names = {}
-        self.ticks, self.frame, self.frames_seen = [], 0.007, []
+        self.ticks, self.frame, self.frames_seen = [], 0.007 * time.slower, []
         self.look()
 
     def _connect(self, seconds):
@@ -704,12 +746,17 @@ class Hand(object):
     WAYS = {'keys': ('Up', 'Down', 'Left', 'Right', 'Enter', 'Escape', 'Escape'),
             'gamepad': ('GamepadDpadUp', 'GamepadDpadDown', 'GamepadDpadLeft', 'GamepadDpadRight', 'GamepadSouth', 'GamepadEast', 'GamepadStart')}
 
+    SCREENS = ('Title', 'Pause', 'Settings', 'Credits', 'Ending', 'Screen')
+
     def __init__(self, game, by):
         self.game, self.by = game, by
         self.up, self.down, self.left, self.right, self.yes, self.back, self.stop = self.WAYS['keys' if by == 'mouse' else by]
 
     def press(self, key):
-        self.game.send({'down': key}, {'wait': 2}, {'up': key}, {'wait': 3})
+        # A key held for 0.4 s goes on by itself, and the interface has no slow motion:
+        # where the processor draws, two frames are longer than that.
+        held = [{'wait': 2}] if time.slower == 1.0 else []
+        self.game.send({'down': key}, *held, {'up': key}, {'wait': 3})
 
     def entities(self):
         listed = self.game.eyes.call('scene.entities', {})['entities']
@@ -718,20 +765,23 @@ class Hand(object):
         def path(i):
             name, parent = names[i]
             return name if parent not in names else path(parent) + '/' + name
-        return {path(i): i for i in names if path(i).split('/')[0] in ('Title', 'Pause', 'Settings', 'Ending', 'Screen')}
+        return {path(i): i for i in names if path(i).split('/')[0] in self.SCREENS}
 
     def get(self, path):
         return self.game.eyes.call('entity.get', {'entity': self.entities()[path]})['components']
 
     def screens(self):
         there = self.entities()
-        return {name for name in ('Title', 'Pause', 'Settings', 'Ending', 'Screen')
+        return {name for name in self.SCREENS
                 if not (self.game.eyes.call('entity.get', {'entity': there[name]})['components'].get('VisibilityComponent') or {}).get('hidden')}
 
     def box(self, path):
-        """Where an element is in a window 720 high, left, top, wide and high: from the
-        corners and the stacks it is under, which is all these screens are made of."""
+        """Where an element is in the window, left, top, wide and high: from the corners and
+        the stacks it is under, which is all these screens are made of. They are laid out
+        for one 720 high, and grow and shrink with it."""
         names, there, left, top = path.split('/'), list(self.entities()), 0.0, 0.0
+        with open(os.path.join(self.game.package, 'game.json'), encoding='utf-8') as f:
+            by = json.load(f)['window']['height'] / 720.0
         for n in range(2, len(names) + 1):
             here, above = '/'.join(names[:n]), '/'.join(names[:n - 1])
             rect, stack = self.get(here)['UIRectComponent'], self.get(above).get('UIStackComponent')
@@ -740,7 +790,7 @@ class Hand(object):
                 top += [p for p in there if p.rpartition('/')[0] == above].index(here) * (high + stack['spacing'])
             else:
                 left, top = left + rect['offsetMin'][0], top + rect['offsetMin'][1]
-        return left, top, wide, high
+        return left * by, top * by, wide * by, high * by
 
     def choose(self, path, number):
         """@path, which is @number down from the first choice of its screen."""
@@ -765,6 +815,18 @@ def through(by):
         one = game.look()
         time.sleep(0.6)
         told('a match behind it', len(game.look().rounds) + len(one.machines) > 4 and one.eye != game.look().eye)
+        hand.choose('Title/Choices/To Credits', 3)
+        time.sleep(0.2)
+        names = [said for _, said in game.texts('Credited')]
+        game.show('credits')
+        told('the credits', hand.screens() == {'Credits'} and len(names) > 4 and all(names), names)
+        if by == 'mouse':
+            hand.choose('Credits/Choices/Done', 0)
+        else:
+            hand.press(hand.back)
+            for _ in range(3):      # they are where they came from
+                hand.press(hand.up)
+        told('and back', hand.screens() == {'Title'})
         hand.choose('Title/Choices/Waves', 0)
         time.sleep(0.4)
         look = game.look()
@@ -773,9 +835,14 @@ def through(by):
         game.press('MouseLeft')
         time.sleep(0.3)
         hand.press(hand.stop)
+        # A round is another entity when it was last shown in another colour, which the
+        # match behind the title decides, and a look sees only what the one before it listed.
+        game.look()
         still = [game.look(), time.sleep(0.8), game.look()]
         game.show('pause')
-        told('held still', hand.screens() == {'Pause'} and still[0].rounds and still[0].rounds == still[2].rounds and still[0].gun == 11)
+        told('held still', hand.screens() == {'Pause'} and still[0].rounds and still[0].rounds == still[2].rounds and still[0].gun == 11,
+             '%s, %d rounds and then %d, %d in the gun, looking up by %.2f' % (
+                 '/'.join(sorted(hand.screens())), len(still[0].rounds), len(still[2].rounds), still[0].gun, still[0].pitch))
         hand.choose('Pause/Choices/To Settings', 2)
         told('the settings', hand.screens() == {'Settings'})
         rows = 'Settings/Rows/'
@@ -822,7 +889,7 @@ def through(by):
         hand.choose('Pause/Choices/To Title', 3)
         time.sleep(0.3)
         try:
-            hand.choose('Title/Choices/Leave', 3)
+            hand.choose('Title/Choices/Leave', 4)
         except client.TransportError:
             pass            # it left before it could answer
         try:
@@ -1156,12 +1223,7 @@ def timed(args, part, least, whom, tuned, patches, **fields):
     copy = copy_of(args.package, tuned, **fields)
     for each in patches:
         patch(copy, *each)
-    path = os.path.join(copy, 'game.json')
-    with open(path, encoding='utf-8') as f:
-        settings = json.load(f)
-    settings['window'].update(width=1920, height=1080, vsync=False)
-    with open(path, 'w', encoding='utf-8') as f:
-        json.dump(settings, f)
+    change_window(copy, width=1920, height=1080, vsync=False)
     game, rows, counts, size = Game(copy, ORBITUS_VALIDATION='0', ORBITUS_VSYNC='0'), [], [], None
     try:
         game.eyes.call('profiler.set', {'enabled': True})
@@ -1431,7 +1493,8 @@ def export(build, out):
 
 
 def smoke(args):
-    return [('smoke',) + told_of(subprocess.run([orbcook(args.build), '--smoke-test', args.package, '--frames', '300'],
+    limits = ['--frames', '60', '--timeout', '600'] if args.software else ['--frames', '300']
+    return [('smoke',) + told_of(subprocess.run([orbcook(args.build), '--smoke-test', args.package, *limits],
                                                 env=dict(os.environ, **UNSEEN), capture_output=True, text=True), 'smoke-test')]
 
 
@@ -1486,9 +1549,11 @@ def main(argv=None):
     parser.add_argument('--no-export', action='store_true')
     parser.add_argument('--only', choices=list(PARTS), action='append')
     parser.add_argument('--pictures', metavar='DIR', help='a picture of the end of each part, there')
+    parser.add_argument('--software', action='store_true', help='the processor draws, as Mesa\'s lavapipe does: in slow motion, and small')
     parser.add_argument('--jobs', type=int, default=3, help='how many parts to run behind the one with the focus')
     args = parser.parse_args(argv)
-    started, results = time.time(), []
+    time.slower = SLOWER if args.software else 1.0
+    started, results = clock.time(), []
 
     def tell(name, ok, evidence):
         results.append((name, ok))
@@ -1501,8 +1566,13 @@ def main(argv=None):
     if 'ears' in parts and not listen.can():
         parts.remove('ears')
         print('SKIP ears: it needs Windows and g++', flush=True)
+    if 'fast' in parts and args.software:
+        parts.remove('fast')
+        print('SKIP fast: it needs a GPU', flush=True)
+    if args.software:
+        parts.sort(key=lambda p: p != 'waves')      # the longest, by far
     with ThreadPoolExecutor(args.jobs) as behind, ThreadPoolExecutor(1) as front:
-        for run in as_completed([(behind if p in BEHIND else front).submit(PARTS[p], args) for p in parts if p not in ALONE]):
+        for run in as_completed([(behind if p in BEHIND or args.software else front).submit(PARTS[p], args) for p in parts if p not in ALONE]):
             for told in run.result():
                 tell(*told)
     for part in ALONE:
@@ -1510,7 +1580,7 @@ def main(argv=None):
             for told in PARTS[part](args):
                 tell(*told)
     failed = [r[0] for r in results if not r[1]]
-    print('%d of %d passed in %.0f s%s' % (len(results) - len(failed), len(results), time.time() - started,
+    print('%d of %d passed in %.0f s%s' % (len(results) - len(failed), len(results), clock.time() - started,
                                            '; failed: ' + ', '.join(failed) if failed else ''))
     return 1 if failed else 0
 

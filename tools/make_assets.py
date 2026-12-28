@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate everything the moon is made of, apart from the scene and the prefabs.
 
-    python tools/make_assets.py [models moon textures dust sky audio]
+    python tools/make_assets.py [models moon textures dust sky audio icon]
 
 Generated, and the generator committed beside its output, so there is no licence
 to track and every number here was chosen. Run twice, it writes the same bytes.
@@ -565,18 +565,91 @@ def make_models():
 
 
 def write_png(name, size, channels, pixels):
+    path = out_path('textures', name + '.png')
+    with open(path, 'wb') as f:
+        f.write(png(*size, channels, pixels))
+    report(path)
+
+
+# The six sizes an icon is shown at, which are the ones Orbitus writes into a game.
+ICON_SIZES = (16, 24, 32, 48, 64, 256)
+
+
+def icon_at(size, x, y):
+    """The icon's colour at a place from -1 to 1, +Y up: red, green, blue, in linear
+    light, and how much of the tile is there. A round has gone nearly all the way round
+    the moon, and is about to be back. @size thickens what a small one would lose."""
+    corner, edge = 0.44, 0.98
+    px, py = max(0.0, abs(x) - (edge - corner)), max(0.0, abs(y) - (edge - corner))
+    if math.hypot(px, py) > corner:
+        return 0.0, 0.0, 0.0, 0.0
+    r, a = math.hypot(x, y), math.atan2(x, y) % (2.0 * math.pi)     # clockwise from the top
+    low = clamp(0.5 - 0.5 * y)
+    colour = [mix(0.010, 0.003, low), mix(0.012, 0.004, low), mix(0.030, 0.011, low)]
+    moon, orbit = 0.45, 0.755
+    if r < moon:
+        # Lit from the upper left, with a crater or two where there is room for them.
+        z = math.sqrt(moon * moon - r * r) / moon
+        nx, ny = x / moon, y / moon
+        for cx, cy, wide in ((-0.30, 0.22, 0.30), (0.28, 0.42, 0.17), (0.12, -0.34, 0.23)) if size >= 32 else ():
+            dx, dy = nx - cx, ny - cy
+            d = math.hypot(dx, dy) / wide
+            if d < 1.0:
+                nx, ny = nx - 0.55 * dx / wide * (1.0 - d * d), ny - 0.55 * dy / wide * (1.0 - d * d)
+        light = 0.035 + 0.95 * max(0.0, (-0.56 * nx + 0.60 * ny + 0.57 * z)) ** 1.15
+        colour = [0.80 * light, 0.70 * light, 0.58 * light]
+    # Where it has been: from just past the top right, all the way round, wider and
+    # brighter toward the round itself.
+    start, end = math.radians(62.0), math.radians(386.0)
+    gone = (a - start) % (2.0 * math.pi) / (end - start)
+    thin = max(0.012, 0.9 / size)
+    if gone < 1.0 and abs(r - orbit) < mix(thin, max(0.085, 1.7 / size), gone ** 1.6):
+        glow = mix(0.10, 1.0, gone ** 1.3)
+        colour = [1.0 * glow, 0.36 * glow, 0.035 * glow]
+    hx, hy = orbit * math.sin(end), orbit * math.cos(end)
+    ball = math.hypot(x - hx, y - hy)
+    if ball < max(0.165, 2.6 / size):
+        colour = [1.0, 0.72, 0.30]
+    return colour[0], colour[1], colour[2], 1.0
+
+
+def png(width, height, channels, pixels):
     def chunk(kind, data):
         body = kind + data
         return struct.pack('>I', len(data)) + body + struct.pack('>I', zlib.crc32(body))
 
-    width, height = size
     stride = width * channels
     raw = b''.join(b'\0' + bytes(pixels[y * stride:(y + 1) * stride]) for y in range(height))
-    path = out_path('textures', name + '.png')
+    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, {3: 2, 4: 6}[channels], 0, 0, 0)) +
+            chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b''))
+
+
+def make_icon():
+    """The game's icon, which the export puts on its window and into its executable. Each
+    size is drawn for itself, and none reduced from another."""
+    pictures = []
+    for size in ICON_SIZES:
+        over = 4 if size > 64 else 8
+        pixels = bytearray()
+        for row in range(size):
+            for column in range(size):
+                total = [0.0] * 4
+                for i in range(over * over):
+                    at = icon_at(size, ((column + (i % over + 0.5) / over) / size) * 2.0 - 1.0, 1.0 - ((row + (i // over + 0.5) / over) / size) * 2.0)
+                    for k in range(4):
+                        total[k] += at[k]
+                there = total[3] or 1.0
+                linear = [clamp(c / there) for c in total[:3]]
+                pixels += bytes(int(255.0 * (12.92 * c if c < 0.0031308 else 1.055 * c ** (1.0 / 2.4) - 0.055) + 0.5) for c in linear)
+                pixels.append(int(255.0 * total[3] / (over * over) + 0.5))
+        pictures.append(png(size, size, 4, pixels))
+    path, at = out_path('icon.ico'), 6 + 16 * len(pictures)
     with open(path, 'wb') as f:
-        f.write(b'\x89PNG\r\n\x1a\n')
-        f.write(chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, {3: 2, 4: 6}[channels], 0, 0, 0)))
-        f.write(chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b''))
+        f.write(struct.pack('<HHH', 0, 1, len(pictures)))
+        for size, picture in zip(ICON_SIZES, pictures):
+            f.write(struct.pack('<BBBBHHII', size % 256, size % 256, 0, 0, 1, 32, len(picture), at))
+            at += len(picture)
+        f.write(b''.join(pictures))
     report(path)
 
 
@@ -842,7 +915,8 @@ def make_audio():
     write_wav('lost', chord(3.2, (220.0, 207.7, 174.6, 130.8), 0.30), peak=0.6, fade=0.4)
 
 
-STAGES = {'models': make_models, 'moon': make_moon, 'textures': make_textures, 'dust': make_dust, 'sky': make_sky, 'audio': make_audio}
+STAGES = {'models': make_models, 'moon': make_moon, 'textures': make_textures, 'dust': make_dust, 'sky': make_sky, 'audio': make_audio,
+          'icon': make_icon}
 
 
 def run(name):

@@ -15,6 +15,11 @@ monoliths, a day and a night.
 
 ## Playing
 
+It runs on 64-bit Windows 10 and 11, and on Linux with glibc 2.39 or newer, which is
+Ubuntu 24.04's. Either needs a graphics driver with Vulkan, and Linux needs SDL 2 from
+its own packages (`libsdl2-2.0-0` on Ubuntu). Nothing is installed: unpack it and start
+`WhatGoesAround`.
+
 | Input | What it does |
 |---|---|
 | W A S D | Walk, at any time all the way round |
@@ -71,9 +76,13 @@ It needs an Orbitus source tree built in Release, next to this folder or named
 by `ORBITUS_HOME`, and Python 3 with nothing installed.
 
 ```bash
-python tools/play.py                                # export the game, then test and play it by itself, about 4 and a half min
+python tools/play.py                                # export the game, then test and play it by itself, about 5 min
 packages/WhatGoesAround/WhatGoesAround.exe          # what that left: a folder that runs on its own
+python tools/pack.py                                # and that folder as one file, to give to somebody
 ```
+
+A package is for the system it was made on, so on Linux the same is done again there. With
+no GPU, as in a virtual machine, `play.py --software` plays it on the processor, in about 11 min.
 
 To change it, open `what-goes-around.orbproj` in the editor. A script saved
 while the game is playing there starts its module again with empty globals, so
@@ -82,9 +91,10 @@ stop and press Play after an edit.
 | Tool | What it does |
 |---|---|
 | [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, what a crater, a monolith and the night do, a deathmatch's rules and three of them played to their end by nobody, losing, every screen by the keyboard, the mouse and a gamepad, a bot that has to see the third wave gone, four games that play themselves for ten minutes each to show that no machine gets stuck and that waves get harder, how long a frame takes at 1920 x 1080 in a full wave and in a deathmatch, and, on Windows with `g++`, a recording from which a round has to be placed by ear alone |
+| [tools/pack.py](tools/pack.py) | Puts the package in one file, a `.zip` or on Linux a `.tar.gz`, unpacks that again and verifies what came out |
 | [tools/check_layers.py](tools/check_layers.py) | Fails when the rules name something of the screen, the speakers or the keys |
 | [tools/moon_map.py](tools/moon_map.py) | Where everything on the moon is, which the next two and `play.py` read. Run by itself, it says how often a shot comes back |
-| [tools/make_assets.py](tools/make_assets.py) | Writes the models, textures, sky and sounds again, byte for byte, and `assets/scripts/map.as`, which tells the rules where the craters are |
+| [tools/make_assets.py](tools/make_assets.py) | Writes the models, textures, sky, sounds and icon again, byte for byte, and `assets/scripts/map.as`, which tells the rules where the craters are |
 | [tools/make_scene.py](tools/make_scene.py) | Builds the materials, prefabs, the moon and the screens again, through a running editor's automation API. The screens are [tools/make_screens.py](tools/make_screens.py)'s |
 
 `make_scene.py` replaces the scene, so an edit made to it by hand in the editor
@@ -95,6 +105,7 @@ editor, and the rules follow. A crater is part of the ground's model: change
 ## Licences
 
 The interface's font is Inter, under the SIL Open Font License
-([assets/fonts/OFL.txt](assets/fonts/OFL.txt)). The models, textures, sky and
-sounds are made by `tools/make_assets.py`. No licence has been chosen for the
+([assets/fonts/OFL.txt](assets/fonts/OFL.txt)), which goes with the game. The models,
+textures, sky, sounds and icon are made by `tools/make_assets.py`. What the engine is
+built on is in `THIRD_PARTY_NOTICES.md` beside the game. No licence has been chosen for the
 game itself yet.
