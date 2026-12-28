@@ -3,11 +3,18 @@
 A first-person shooter on a moon so small that your bullets orbit it. Fire
 straight ahead, and six seconds later the shot arrives behind you.
 
+**[Download it for Windows or Linux](https://github.com/kindy235/ricorbit/releases/latest)**. It is free.
+
+![A rival up close in a deathmatch, with rounds lying under beams of light](docs/pictures/deathmatch.jpg)
+
+| | | |
+|---|---|---|
+| ![A walker breaks apart behind its shield](docs/pictures/walker.jpg) | ![A scythe's violet round goes by at the knee](docs/pictures/scythe.jpg) | ![A monolith that turns rounds, and one on its way](docs/pictures/monolith.jpg) |
+
 You have twelve rounds and there are no others. A miss is still out there, going
 round, or lies where it fell under a beam of light. Play it against waves of machines,
 or in a deathmatch against five rivals. Made in the
-[Orbitus](https://github.com/kindy235/orbitus) editor, with its rules in
-AngelScript and no C++ of its own.
+editor of Orbitus, a game engine, with its rules in AngelScript and no C++ of its own.
 
 **It is free, and it was made by AI**, using Orbitus's automation API: programs an AI wrote
 drive the running editor to build the moon and the screens, and play the game to test it.
@@ -23,6 +30,10 @@ It runs on 64-bit Windows 10 and 11, and on Linux with glibc 2.39 or newer, whic
 Ubuntu 24.04's. Either needs a graphics driver with Vulkan, and Linux needs SDL 2 from
 its own packages (`libsdl2-2.0-0` on Ubuntu). Nothing is installed: unpack it and start
 `Ricorbit`.
+
+Windows may say that it protected your PC, since the game is not signed: choose *More info*,
+then *Run anyway*. On Linux it has only been tried without a graphics card, so please
+[say](https://github.com/kindy235/ricorbit/issues) how it runs on yours.
 
 | Input | What it does |
 |---|---|
@@ -79,6 +90,9 @@ Six of you have eight rounds each, and there are no more: whoever picks one up h
 - The first to 25 wins, or whoever has most after five minutes.
 
 ## Building
+
+**Orbitus is not public, so for now only its author can build the game.** The scripts and the
+tools are here to be read.
 
 It needs an Orbitus source tree built in Release, next to this folder or named
 by `ORBITUS_HOME`, and Python 3 with nothing installed.
