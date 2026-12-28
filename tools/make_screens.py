@@ -17,7 +17,8 @@ WARM = [0.42, 0.25, 0.08, 1.0]      # and when somebody is
 LEFT = 96.0             # where the words of a menu begin
 
 CREDITS = (('A GAME BY', 'ABOUBACAR BAH'), ('MADE WITH', 'ORBITUS'))
-RIGHTS = ('\u00a9 2026 ABOUBACAR BAH. ALL RIGHTS RESERVED.\n'
+HOW = 'MADE BY AI, USING THE ORBITUS AUTOMATION API'
+RIGHTS = ('\u00a9 2026 ABOUBACAR BAH. FREE TO PLAY AND TO SHARE, NOT TO SELL.\n'
           'WHAT ORBITUS IS BUILT ON HAS LICENCES OF ITS OWN: THIRD_PARTY_NOTICES, BESIDE THE GAME.')
 
 # What each action of assets/input.json is for. What is pressed for it, controls.as asks the engine.
@@ -174,7 +175,8 @@ class Screens:
             self.rect(row, 0.0, 0.0, 1080.0, 80.0)
             self.rect(self.words('Credited With', row, what, 18.0, FAINT), 0.0, 0.0, 1080.0, 28.0)
             self.rect(self.words('Credited', row, whose, 36.0, PALE), 0.0, 30.0, 1080.0, 50.0)
-        self.rect(self.words('Rights', c, RIGHTS, 15.0, FAINT), LEFT, 452.0, 1080.0, 52.0)
+        self.rect(self.words('Made How', c, HOW, 20.0, PALE), LEFT, 418.0, 1080.0, 32.0)
+        self.rect(self.words('Rights', c, RIGHTS, 15.0, FAINT), LEFT, 466.0, 1080.0, 52.0)
         self.choices(c, 556.0, ('Done', 'BACK', 'done'))
 
     def make_hud(self):

@@ -238,7 +238,8 @@ as it is their colour everywhere else.
   was put out.
 - **No key is named in the game.** The engine says what is printed on the player's own, and
   what their gamepad calls its buttons, and the corner names those of what is in hand.
-- **The credits are two lines**: whose the game is, and what it was made with. They come up
+- **The credits are two names**: whose the game is, and what it was made with. Under them is how:
+  by AI, using Orbitus's automation API, and that the game is free. They come up
   over the match, in place of the title, as the settings do.
 - **An end says how far you came**, whether that is further than ever, and offers to go
   again first.

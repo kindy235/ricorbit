@@ -9,6 +9,10 @@ or in a deathmatch against five rivals. Made in the
 [Orbitus](https://github.com/kindy235/orbitus) editor, with its rules in
 AngelScript and no C++ of its own.
 
+**It is free, and it was made by AI**, using Orbitus's automation API: programs an AI wrote
+drive the running editor to build the moon and the screens, and play the game to test it.
+The scripts, models, textures, sounds and words are an AI's too. It is a game by Aboubacar BAH.
+
 [docs/DESIGN.md](docs/DESIGN.md) is the design, and what exists so far: waves of
 five kinds of machine and a deathmatch against bots, on one moon with craters,
 monoliths, a day and a night.
@@ -108,11 +112,12 @@ editor, and the rules follow. A crater is part of the ground's model: change
 
 ## Licences
 
-© 2026 Aboubacar BAH, all rights reserved: [assets/LICENSE.txt](assets/LICENSE.txt), which an
-export puts beside the game. It is meant to be sold, so nobody else may copy it, or use its parts.
+© 2026 Aboubacar BAH. The game is free: anybody may play it and give whole, unchanged copies
+away, and nobody may sell it or use its parts in something else. That is
+[assets/LICENSE.txt](assets/LICENSE.txt), which an export puts beside the game.
 
 The interface's font is Inter, under the SIL Open Font License
 ([assets/fonts/OFL.txt](assets/fonts/OFL.txt)). The models, textures, sky, sounds and icon are
 made by `tools/make_assets.py`. Orbitus is under the MIT licence, and what it is built on is in
-`THIRD_PARTY_NOTICES.md` beside the game. All of them let the game be sold, and ask that their
-texts go with it, as they do.
+`THIRD_PARTY_NOTICES.md` beside the game. All of them let the game be given away, and ask that
+their texts go with it, as they do.

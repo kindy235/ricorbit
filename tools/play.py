@@ -834,9 +834,9 @@ def through(by):
         told('a match behind it', len(game.look().rounds) + len(one.machines) > 4 and one.eye != game.look().eye)
         hand.choose('Title/Choices/To Credits', 4)
         time.sleep(0.2)
-        names = [said for _, said in game.texts('Credited')]
+        names, how = [said for _, said in game.texts('Credited')], game.words('Made How')['Made How']
         game.show('credits')
-        told('the credits', hand.screens() == {'Credits'} and len(names) == 2 and all(names), names)
+        told('the credits', hand.screens() == {'Credits'} and len(names) == 2 and all(names) and 'MADE BY AI' in how, names + [how])
         if by == 'mouse':
             hand.choose('Credits/Choices/Done', 0)
         else:

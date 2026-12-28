@@ -1,12 +1,14 @@
 Ricorbit
-Copyright (c) 2026 Aboubacar BAH. All rights reserved.
+Copyright (c) 2026 Aboubacar BAH.
 
-Whoever was given or sold a copy of this game by the copyright holder, or by a shop
-that sells it for them, may install it and play it.
+This game is free. Anybody may download it, play it, and give copies of it to others,
+as long as a copy is whole, unchanged and free of charge.
 
-Without written permission from the copyright holder, nobody may copy it for others,
-sell it, change it and pass that on, or use its scripts, models, textures, sounds or
-other parts in something else.
+Without written permission from the copyright holder, nobody may sell it or charge for
+it, change it and pass that on, or use its scripts, models, textures, sounds or other
+parts in something else.
+
+It was made by AI, using the automation API of the Orbitus engine.
 
 What it holds from others stays theirs, under their own licences, which this one takes
 nothing from: the Inter typeface under the SIL Open Font License (OFL.txt, in
