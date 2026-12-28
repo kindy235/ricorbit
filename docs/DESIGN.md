@@ -217,9 +217,6 @@ machine would have to be told.
 
 Worked round here, and listed for the engine in its roadmap's T4.25:
 
-- Turn an element of the interface. The crosshair and the arrowheads round it are
-  sprites a metre in front of the camera, and are brought nearer as the view widens, so
-  they stay the size they are.
 - Change a material. A broken machine's eye goes out by being hidden.
 - Put text in the world behind what stands before it, or line up a column of it on one side.
 
@@ -239,8 +236,9 @@ as it is their colour everywhere else.
 
 `screens.as` knows which is up and what was asked there, `settings.as` keeps what was
 chosen, and `game.as` does it. The HUD is a screen as well. The crosshair, the arrowheads
-round it and the mark of a hit still hang before the eye, since they turn about the
-middle of the view.
+round it and the mark of a hit are older than the interface and still hang a metre
+before the eye. They are brought nearer as the view widens, so they stay the size they
+are.
 
 ## What comes next
 
