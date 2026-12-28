@@ -3,7 +3,8 @@
 A first-person shooter on a moon so small that your bullets orbit it. Fire
 straight ahead, and six seconds later the shot arrives behind you.
 
-**[Download it for Windows or Linux](https://github.com/kindy235/ricorbit/releases/latest)**. It is free.
+**Download it for Windows or Linux [on itch.io](https://kindy235.itch.io/ricorbit) or [here on
+GitHub](https://github.com/kindy235/ricorbit/releases/latest)**. It is free.
 
 ![A rival up close in a deathmatch, with rounds lying under beams of light](docs/pictures/deathmatch.jpg)
 
