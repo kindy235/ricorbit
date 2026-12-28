@@ -6,31 +6,38 @@ class Screens
 {
     private Entity title;
     private Entity stopped;         // the pause
-    private Entity options;         // from the title or the pause
-    private Entity credits;         // from the title
     private Entity ending;
     private Entity hud;
-    private Entity up;              // whichever of them it is, with the settings or the credits in its place or not
+    private Entity up;              // whichever of them it is
+    private Entity keys;
+    private Entity options;
+    private Entity[] asides;        // the controls, the settings and the credits, from the title or the pause
+    private Entity aside;           // and which of those is in its place, if one is
     private Settings@ settings;
+    private Controls@ controls;
     private InputAction stop = input::action("pause");
 
-    void prepare(Settings@ with)
+    void prepare(Settings@ with, Controls@ pressed)
     {
         @settings = with;
+        @controls = pressed;
         title = scene::find("Title");
         stopped = scene::find("Pause");
-        options = scene::find("Settings");
-        credits = scene::find("Credits");
         ending = scene::find("Ending");
         hud = scene::find("Screen");
-        options.visible = false;
-        credits.visible = false;
+        keys = scene::find("Controls");
+        options = scene::find("Settings");
+        asides.insertLast(keys);
+        asides.insertLast(options);
+        asides.insertLast(scene::find("Credits"));
+        for (uint i = 0; i < asides.length(); ++i)
+            asides[i].visible = false;
         play();
     }
 
     bool atTitle { get const { return up == title; } }
     bool paused { get const { return up == stopped; } }
-    bool setting { get const { return options.visible; } }
+    bool setting { get const { return aside.valid && aside == options; } }
 
     // The game, with nothing over it.
     void play()
@@ -73,31 +80,30 @@ class Screens
     // Asked once a frame.
     Wish asked()
     {
-        if (options.visible || credits.visible)
+        if (aside.valid)
         {
-            if (options.visible)
+            if (aside == options)
                 settings.read(options.child("Rows"));
+            else if (aside == keys)
+                controls.write();
             if (ui::wasChosen("done"))
             {
-                string from = options.visible ? "Choices/To Settings" : "Choices/To Credits";
-                options.visible = false;
-                credits.visible = false;
+                aside.visible = false;
                 up.visible = true;
-                ui::focused = up.child(from);   // where they came from
+                ui::focused = up.child("Choices/To " + aside.name);     // where they came from
+                aside = Entity();
             }
             return NOTHING;
         }
-        if (ui::wasChosen("credits"))
+        for (uint i = 0; i < asides.length(); ++i)
         {
-            credits.visible = true;
-            up.visible = false;
-            return NOTHING;
-        }
-        if (ui::wasChosen("settings"))
-        {
+            if (!ui::wasChosen(asides[i].name))
+                continue;
             // In place of it and not over it: what is set is seen in the picture behind.
+            aside = asides[i];
             settings.write(options.child("Rows"));
-            options.visible = true;
+            controls.write();
+            aside.visible = true;
             up.visible = false;
             return NOTHING;
         }

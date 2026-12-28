@@ -1,4 +1,4 @@
-# What Goes Around
+# Ricorbit
 
 A first-person shooter on a moon so small that your bullets orbit it. Fire
 straight ahead, and six seconds later the shot arrives behind you.
@@ -18,7 +18,7 @@ monoliths, a day and a night.
 It runs on 64-bit Windows 10 and 11, and on Linux with glibc 2.39 or newer, which is
 Ubuntu 24.04's. Either needs a graphics driver with Vulkan, and Linux needs SDL 2 from
 its own packages (`libsdl2-2.0-0` on Ubuntu). Nothing is installed: unpack it and start
-`WhatGoesAround`.
+`Ricorbit`.
 
 | Input | What it does |
 |---|---|
@@ -33,6 +33,10 @@ its own packages (`libsdl2-2.0-0` on Ubuntu). Nothing is installed: unpack it an
 A gamepad works too: sticks, right trigger to fire, left trigger to catch, A to
 jump, B to crouch, Start to stop. In a menu it is the D-pad or the left stick, A to
 choose and B to go back, and on the keyboard the arrows, Enter and Escape.
+
+The game says all this itself, under *Controls* on its title and its pause, and calls a key
+what is printed on yours: W A S D is Z Q S D on a French keyboard. A corner of the screen
+names what you have not done yet, until you have.
 
 The settings are how loud it is, how fast you look, how much you see at once,
 whether up is down, and whether the view and the gamepad shake. They are kept, and
@@ -77,20 +81,20 @@ by `ORBITUS_HOME`, and Python 3 with nothing installed.
 
 ```bash
 python tools/play.py                                # export the game, then test and play it by itself, about 5 min
-packages/WhatGoesAround/WhatGoesAround.exe          # what that left: a folder that runs on its own
+packages/Ricorbit/Ricorbit.exe                      # what that left: a folder that runs on its own
 python tools/pack.py                                # and that folder as one file, to give to somebody
 ```
 
 A package is for the system it was made on, so on Linux the same is done again there. With
 no GPU, as in a virtual machine, `play.py --software` plays it on the processor, in about 11 min.
 
-To change it, open `what-goes-around.orbproj` in the editor. A script saved
+To change it, open `ricorbit.orbproj` in the editor. A script saved
 while the game is playing there starts its module again with empty globals, so
 stop and press Play after an edit.
 
 | Tool | What it does |
 |---|---|
-| [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, what a crater, a monolith and the night do, a deathmatch's rules and three of them played to their end by nobody, losing, every screen by the keyboard, the mouse and a gamepad, a bot that has to see the third wave gone, four games that play themselves for ten minutes each to show that no machine gets stuck and that waves get harder, how long a frame takes at 1920 x 1080 in a full wave and in a deathmatch, and, on Windows with `g++`, a recording from which a round has to be placed by ear alone |
+| [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, what a crater, a monolith and the night do, a deathmatch's rules and three of them played to their end by nobody, losing, every screen by the keyboard, the mouse and a gamepad, what a new player is told to press, a bot that has to see the third wave gone, four games that play themselves for ten minutes each to show that no machine gets stuck and that waves get harder, how long a frame takes at 1920 x 1080 in a full wave and in a deathmatch, and, on Windows with `g++`, a recording from which a round has to be placed by ear alone |
 | [tools/pack.py](tools/pack.py) | Puts the package in one file, a `.zip` or on Linux a `.tar.gz`, unpacks that again and verifies what came out |
 | [tools/check_layers.py](tools/check_layers.py) | Fails when the rules name something of the screen, the speakers or the keys |
 | [tools/moon_map.py](tools/moon_map.py) | Where everything on the moon is, which the next two and `play.py` read. Run by itself, it says how often a shot comes back |
@@ -104,8 +108,11 @@ editor, and the rules follow. A crater is part of the ground's model: change
 
 ## Licences
 
+© 2026 Aboubacar BAH, all rights reserved: [assets/LICENSE.txt](assets/LICENSE.txt), which an
+export puts beside the game. It is meant to be sold, so nobody else may copy it, or use its parts.
+
 The interface's font is Inter, under the SIL Open Font License
-([assets/fonts/OFL.txt](assets/fonts/OFL.txt)), which goes with the game. The models,
-textures, sky, sounds and icon are made by `tools/make_assets.py`. What the engine is
-built on is in `THIRD_PARTY_NOTICES.md` beside the game. No licence has been chosen for the
-game itself yet.
+([assets/fonts/OFL.txt](assets/fonts/OFL.txt)). The models, textures, sky, sounds and icon are
+made by `tools/make_assets.py`. Orbitus is under the MIT licence, and what it is built on is in
+`THIRD_PARTY_NOTICES.md` beside the game. All of them let the game be sold, and ask that their
+texts go with it, as they do.

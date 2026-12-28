@@ -1,5 +1,5 @@
-"""The screens: the title, the pause, the settings, the end of a run and of a match, and
-the HUD. make_scene.py calls `make_screens` with its editor. What is chosen in them
+"""The screens: the title, the pause, the controls, the settings, the end of a run and of a
+match, and the HUD. make_scene.py calls `make_screens` with its editor. What is chosen in them
 and what is written on them is assets/scripts/screens.as's.
 
 Sizes are for a picture 720 high, and grow with it. Words are what a choice is made
@@ -16,14 +16,13 @@ DULL = [0.16, 0.14, 0.12, 0.9]      # what is set, and nobody is at it
 WARM = [0.42, 0.25, 0.08, 1.0]      # and when somebody is
 LEFT = 96.0             # where the words of a menu begin
 
-# Nothing in the game was recorded, scanned or bought: its letters are the one thing in
-# assets/ from elsewhere. The rest is what the engine is built on that a player meets.
-CREDITS = (('A GAME BY', 'ABOUBACAR BAH'),
-           ('MADE WITH', 'ORBITUS'),
-           ('THE MOON, AND ALL ON IT', 'SHAPED BY PROGRAMS WRITTEN FOR THIS GAME'),
-           ('EVERY SOUND', 'COMPUTED BY ANOTHER, WITH NOTHING RECORDED'),
-           ('THE LETTERS', 'INTER, BY THE INTER PROJECT AUTHORS'),
-           ('AND INSIDE', 'ANGELSCRIPT, JOLT PHYSICS, SDL, MINIAUDIO, FREETYPE'))
+CREDITS = (('A GAME BY', 'ABOUBACAR BAH'), ('MADE WITH', 'ORBITUS'))
+RIGHTS = ('\u00a9 2026 ABOUBACAR BAH. ALL RIGHTS RESERVED.\n'
+          'WHAT ORBITUS IS BUILT ON HAS LICENCES OF ITS OWN: THIRD_PARTY_NOTICES, BESIDE THE GAME.')
+
+# What each action of assets/input.json is for. What is pressed for it, controls.as asks the engine.
+CONTROLS = (('move', 'WALK'), ('look', 'LOOK'), ('fire', 'FIRE'), ('catch', 'CATCH A ROUND, FACING IT'),
+            ('jump', 'JUMP OVER ONE'), ('crouch', 'CROUCH UNDER ONE'), ('pause', 'STOP'))
 
 
 class Screens:
@@ -71,17 +70,18 @@ class Screens:
 
     def make_title(self):
         c = self.canvas('Title', 10, cancel='')
-        self.rect(self.words('Name', c, 'WHAT GOES\nAROUND', 72.0, PALE), LEFT, 128.0, 460.0, 190.0)
-        self.choices(c, 372.0, ('Waves', 'AGAINST THE MACHINES', 'waves'), ('Deathmatch', 'DEATHMATCH', 'deathmatch'),
-                     ('To Settings', 'SETTINGS', 'settings'), ('To Credits', 'CREDITS', 'credits'), ('Leave', 'LEAVE', 'leave'))
+        self.rect(self.words('Name', c, 'RICORBIT', 92.0, PALE), LEFT - 6.0, 128.0, 460.0, 120.0)
+        self.choices(c, 296.0, ('Waves', 'AGAINST THE MACHINES', 'waves'), ('Deathmatch', 'DEATHMATCH', 'deathmatch'),
+                     ('To Controls', 'CONTROLS', 'Controls'), ('To Settings', 'SETTINGS', 'Settings'), ('To Credits', 'CREDITS', 'Credits'),
+                     ('Leave', 'LEAVE', 'leave'))
         self.rect(self.words('Best', c, '', 17.0, FAINT), LEFT, -74.0, 620.0, 28.0, anchor=(0.0, 1.0))
 
     def make_pause(self):
         c = self.canvas('Pause', 10, cancel='go on')
         self.ground(c, [0.004, 0.005, 0.010, 0.72])
         self.rect(self.words('Name', c, 'HELD', 60.0, PALE), LEFT, 178.0, 620.0, 90.0)
-        self.choices(c, 300.0, ('Go On', 'GO ON', 'go on'), ('Again', 'BEGIN AGAIN', 'again'), ('To Settings', 'SETTINGS', 'settings'),
-                     ('To Title', 'LEAVE THIS RUN', 'title'))
+        self.choices(c, 300.0, ('Go On', 'GO ON', 'go on'), ('Again', 'BEGIN AGAIN', 'again'), ('To Controls', 'CONTROLS', 'Controls'),
+                     ('To Settings', 'SETTINGS', 'Settings'), ('To Title', 'LEAVE THIS RUN', 'title'))
 
     def make_ending(self):
         c = self.canvas('Ending', 10, cancel='title')
@@ -144,19 +144,37 @@ class Screens:
         toggle('Rumbles', 'THE GAMEPAD SHAKES')
         self.choices(c, 556.0, ('Done', 'DONE', 'done'))
 
+    def make_controls(self):
+        ed = self.ed
+        c = self.canvas('Controls', 20, cancel='done')
+        self.ground(c, [0.004, 0.005, 0.010, 0.80])
+        self.rect(self.words('Name', c, 'CONTROLS', 60.0, PALE), LEFT, 84.0, 620.0, 80.0)
+        self.rect(self.words('Of The Keys', c, 'KEYBOARD AND MOUSE', 15.0, FAINT), LEFT + 400.0, 182.0, 330.0, 28.0)
+        self.rect(self.words('Of The Buttons', c, 'GAMEPAD', 15.0, FAINT), LEFT + 760.0, 182.0, 330.0, 28.0)
+        rows = ed.entity('Rows', 'ui.stack', c)
+        self.rect(rows, LEFT, 216.0, 1090.0, len(CONTROLS) * 44.0)
+        ed.set(rows, 'UIStackComponent', spacing=4.0, padding=[0.0, 0.0, 0.0, 0.0])
+        for action, says in CONTROLS:
+            row = ed.entity(action, 'ui.element', rows)
+            self.rect(row, 0.0, 0.0, 1090.0, 40.0)
+            self.rect(self.words('Name', row, says, 20.0, FAINT), 0.0, 0.0, 380.0, 40.0)
+            self.rect(self.words('Keys', row, '', 20.0, PALE), 400.0, 0.0, 340.0, 40.0)
+            self.rect(self.words('Buttons', row, '', 20.0, PALE), 760.0, 0.0, 330.0, 40.0)
+        self.choices(c, 556.0, ('Done', 'BACK', 'done'))
+
     def make_credits(self):
         c = self.canvas('Credits', 20, cancel='done')
         self.ground(c, [0.004, 0.005, 0.010, 0.80])
         self.rect(self.words('Name', c, 'CREDITS', 60.0, PALE), LEFT, 84.0, 620.0, 80.0)
         rows = self.ed.entity('Rows', 'ui.stack', c)
-        self.rect(rows, LEFT, 196.0, 1080.0, len(CREDITS) * 44.0)
-        self.ed.set(rows, 'UIStackComponent', spacing=4.0, padding=[0.0, 0.0, 0.0, 0.0])
+        self.rect(rows, LEFT, 208.0, 1080.0, len(CREDITS) * 104.0)
+        self.ed.set(rows, 'UIStackComponent', spacing=24.0, padding=[0.0, 0.0, 0.0, 0.0])
         for what, whose in CREDITS:
             row = self.ed.entity('Credit', 'ui.element', rows)
-            self.rect(row, 0.0, 0.0, 1080.0, 40.0)
-            self.rect(self.words('Credited With', row, what, 20.0, FAINT), 0.0, 0.0, 330.0, 40.0)
-            self.rect(self.words('Credited', row, whose, 20.0, PALE), 350.0, 0.0, 730.0, 40.0)
-        self.rect(self.words('Licences', c, 'THE LICENCES ARE BESIDE THE GAME, IN THIRD_PARTY_NOTICES.', 15.0, FAINT), LEFT, 476.0, 1080.0, 28.0)
+            self.rect(row, 0.0, 0.0, 1080.0, 80.0)
+            self.rect(self.words('Credited With', row, what, 18.0, FAINT), 0.0, 0.0, 1080.0, 28.0)
+            self.rect(self.words('Credited', row, whose, 36.0, PALE), 0.0, 30.0, 1080.0, 50.0)
+        self.rect(self.words('Rights', c, RIGHTS, 15.0, FAINT), LEFT, 452.0, 1080.0, 52.0)
         self.choices(c, 556.0, ('Done', 'BACK', 'done'))
 
     def make_hud(self):
@@ -187,6 +205,11 @@ class Screens:
             line('Name %d' % (i + 1), 74.0, 124.0 + 22.0 * i, 200.0, 17.0)
         for i in range(4):
             line('Told %d' % (i + 1), 32.0, 268.0 + 20.0 * i, 460.0, 14.0)
+        # What a new player has not done yet: what to press, and what for.
+        for name, left, wide, colour in (('Press', 32.0, 200.0, [1.0, 0.86, 0.50, 1.0]), ('To Do', 220.0, 400.0, PALE)):
+            e = self.words(name, c, '', 16.0, colour)
+            ed.set(e, 'TextComponent', verticalAlignment='bottom')
+            self.rect(e, left, -152.0, wide, 120.0, anchor=(0.0, 1.0))
         self.rect(self.words('Message', c, '', 30.0, [1.0, 0.90, 0.74, 0.0], 'CENTER'), -500.0, 132.0, 1000.0, 90.0, anchor=(0.5, 0.0))
         self.rect(self.words('Tally', c, '', 20.0, [1.0, 0.86, 0.50, 0.0], 'CENTER'), -300.0, 46.0, 600.0, 30.0, anchor=(0.5, 0.5))
 
@@ -197,5 +220,6 @@ def make_screens(ed):
     s.make_title()
     s.make_pause()
     s.make_ending()
+    s.make_controls()
     s.make_settings()
     s.make_credits()

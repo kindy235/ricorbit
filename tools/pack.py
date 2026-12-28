@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One file to give to somebody, of the package tools/play.py left.
 
-    python tools/pack.py            # packages/WhatGoesAround-windows-x64.zip, or -linux-x64.tar.gz
+    python tools/pack.py            # packages/Ricorbit-windows-x64.zip, or -linux-x64.tar.gz
 
 A package is for the system it was made on, so this is run on each. On Linux it is a
 tar, which keeps that the game may be run: a copy of the folder by way of Windows does
@@ -58,7 +58,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     path = os.path.join(PROJECT, 'packages', play.NAME + ('-windows-x64.zip' if WINDOWS else '-linux-x64.tar.gz'))
     (write_zip if WINDOWS else write_tar)(path, args.package)
-    with tempfile.TemporaryDirectory(prefix='goes-around-') as there:
+    with tempfile.TemporaryDirectory(prefix='ricorbit-') as there:
         if WINDOWS:
             zipfile.ZipFile(path).extractall(there)
         else:

@@ -125,7 +125,7 @@ hurt more than 6 to 10, and those more than 1 to 5.
 ## Deathmatch
 
 Six on the same moon: you and five others, with the same body, the same gun and the same
-hands. `M` goes from the waves to it and back.
+hands.
 
 - **There are 48 rounds, and nobody can add to them.** Each begins with eight, and a gun
   holds twelve. Whoever fetches or catches a round has it, so what you miss with is what
@@ -203,7 +203,7 @@ is ahead or behind and how far, and holds that against where it was.
 |---|---|---|
 | Who decides | `brains.as`, `duellist.as` in a deathmatch, and `rival.as` for the trials | Fills in a `Command`: a person's from the keys, a machine's from what it sees |
 | The rules | `survival.as` and `deathmatch.as`, each a `match.as`, over `moon.as`, `body.as`, `kinds.as`, `rounds.as`, `globe.as`, `tuning.as` and `map.as` | Take commands and a time step, and write down what happened in `events.as` |
-| What is asked | `screens.as` and `settings.as` | Which screen is up, and what was chosen on it |
+| What is asked | `screens.as`, `settings.as` and `controls.as` | Which screen is up, what was chosen on it, and what to press for what |
 | What is shown | `view.as`, over `gun.as`, `machines.as`, `figures.as`, `standings.as`, `lights.as`, `voices.as` and `pool.as` | Reads the match and its events. Never changes it, but asks for a slower moment as a hit lands |
 | What joins them | `game.as` | The one script that runs: ask, decide, step, show |
 
@@ -222,8 +222,8 @@ Worked round here, and listed for the engine in its roadmap's T4.25:
 
 ## The screens
 
-**A title, a pause, the settings and an end, and nothing between the title and the
-first shot but one press.** They are words and no boxes. Gold is where the player is,
+**A title, a pause, the controls, the settings and an end, and nothing between the title and
+the first shot but one press.** They are words and no boxes. Gold is where the player is,
 as it is their colour everywhere else.
 
 - **Behind the title the game plays itself**: six bots in a deathmatch, seen from above
@@ -231,8 +231,15 @@ as it is their colour everywhere else.
 - **A pause holds the moon still**, what flies and what is heard with it, and begins
   again where it was.
 - **A setting is heard or seen as it is moved**, so there is nothing to accept.
-- **The credits are short because the list is.** Nothing here was recorded, scanned or
-  bought. They come up over the match, in place of the title, as the settings do.
+- **What to press is said twice**, since nobody guesses that a round can be caught. The
+  controls are a screen, from the title and from the pause. And a corner of the game names
+  what a player has not done yet, each until it is done once, in any run: walking, firing,
+  jumping, crouching, and catching, which goes when something was caught and not when a hand
+  was put out.
+- **No key is named in the game.** The engine says what is printed on the player's own, and
+  what their gamepad calls its buttons, and the corner names those of what is in hand.
+- **The credits are two lines**: whose the game is, and what it was made with. They come up
+  over the match, in place of the title, as the settings do.
 - **An end says how far you came**, whether that is further than ever, and offers to go
   again first.
 
@@ -241,6 +248,12 @@ chosen, and `game.as` does it. The HUD is a screen as well. The crosshair, the a
 round it and the mark of a hit are older than the interface and still hang a metre
 before the eye. They are brought nearer as the view widens, so they stay the size they
 are.
+
+## The name
+
+Ricochet, and orbit: what a round does here, off a monolith and round the moon. It was *What
+Goes Around* until 2026-12-28, which other games are called too, and which nobody could have
+found by searching. The game's saves are in a folder of its name.
 
 ## The icon
 

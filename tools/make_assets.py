@@ -179,7 +179,7 @@ class Mesh:
             attributes['COLOR_0'] = 4
             data += blob
         document = {
-            'asset': {'version': '2.0', 'generator': 'what-goes-around tools/make_assets.py'},
+            'asset': {'version': '2.0', 'generator': 'tools/make_assets.py'},
             'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': name, 'mesh': 0}],
             'meshes': [{'name': name, 'primitives': [
                 {'attributes': attributes, 'indices': 3, 'material': 0}]}],

@@ -2,7 +2,7 @@
     "assetRoot": "assets",
     "format": "ORBITUS_PROJECT",
     "game": {
-        "title": "What Goes Around",
+        "title": "Ricorbit",
         "window": {
             "fullscreen": false,
             "height": 720,
@@ -10,7 +10,7 @@
             "width": 1280
         }
     },
-    "name": "what-goes-around",
+    "name": "ricorbit",
     "startScene": "scenes/moon.orbscene",
     "version": 1
 }

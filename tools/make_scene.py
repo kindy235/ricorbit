@@ -23,7 +23,7 @@ from make_screens import make_screens
 from moon_map import RADIUS, cross, tuning, unit
 from orbitus import PROJECT, client
 
-SCRIPT = 'assets/scripts/goes_around.as'
+SCRIPT = 'assets/scripts/ricorbit.as'
 SCENE = 'assets/scenes/moon.orbscene'
 
 
@@ -538,7 +538,7 @@ def main(argv=None):
     session = client.connect(args.endpoint)
     ed = Editor(session)
     started = time.monotonic()
-    project = os.path.join(PROJECT, 'what-goes-around.orbproj').replace(os.sep, '/')
+    project = os.path.join(PROJECT, 'ricorbit.orbproj').replace(os.sep, '/')
     if os.path.normcase(os.path.normpath(ed.call('project.get').get('file') or '')) != os.path.normcase(
             os.path.normpath(project)):
         ed.call('project.open', path=project)

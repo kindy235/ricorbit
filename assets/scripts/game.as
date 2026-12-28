@@ -32,12 +32,14 @@ class Game : Behaviour
     private float owed = 0.0f;
     private View view;
     private Settings settings;
+    private Controls controls;
     private Screens screens;
 
     void onCreate()
     {
         settings.load();
-        screens.prepare(settings);
+        controls.prepare();
+        screens.prepare(settings, controls);
         Prefab[] machines = {rival, lantern, walker, tick, scythe, magpie};
         view.prepare(mine, theirs, low, machines, settings);
         Entity[] beacons = scene::findAll("Beacon");
@@ -77,6 +79,8 @@ class Game : Behaviour
         float slow = view.slowed(math::min(dt, 0.1f));
         match.step(c, slow);
         view.show(match, dt, slow, screens.atTitle);
+        if (!screens.atTitle)
+            controls.remind(match);
         match.events.clear();
         if (!screens.atTitle)
             finish();

@@ -46,7 +46,10 @@ have the focus, one after another, and those that only watch run behind them:
   taken from where the player stands.
 - **keys**, **mouse**, **gamepad**: every screen, by each of the three. The title, with
   a match behind it; the credits; the waves; the pause, which holds everything still; the
-  settings, which change what they say they do; back to the title; a deathmatch.
+  controls; the settings, which change what they say they do; back to the title; a deathmatch.
+- **told**: a corner of the screen says what to press for what has not been done yet, and
+  each goes as it is done: a catch when something was caught, and not when a hand was put
+  out. It says nothing the next time the game is started.
 - **kept**: what was set is there the next time the game is started, and so is the
   best run.
 - **sight**: a rival fires at somebody in the light, not at one in the dark or behind
@@ -71,6 +74,9 @@ frame rate anybody plays at. So its time passes at an eighth of its pace, this s
 clock with it, and a frame is again as long as on a GPU. The window is small and the sun
 throws no shadow, which is half of what a frame costs there. `smoke` alone has the game
 as it is. `fast` and `ears` are not judged. It takes about 11 min.
+
+**Leave the mouse alone on Windows** for the four minutes the parts with the focus take:
+their windows hear it too. One that failed while it was used says so.
 """
 import argparse
 import glob
@@ -90,8 +96,7 @@ import moon_map
 import orbitus_experiment
 import session_log
 
-TITLE = 'What Goes Around'
-NAME = 'WhatGoesAround'
+NAME = 'Ricorbit'
 SCENE = 'assets/scenes/moon.orbscene'
 EXE = '.exe' if os.name == 'nt' else ''
 CENTRE = (640, 360)
@@ -121,7 +126,7 @@ LAP = tuning('LAP')
 def copy_of(package, tuned=None, **game):
     """A copy of the package. @tuned are numbers of tuning.as to change, and
     @game the fields of the scene's Game to set."""
-    copy = os.path.join(tempfile.mkdtemp(prefix='goes-around-'), NAME)
+    copy = os.path.join(tempfile.mkdtemp(prefix='ricorbit-'), NAME)
 
     def bring(source, target):
         # What is edited here is copied; the rest is the same file.
@@ -438,7 +443,7 @@ def alone(name, play, tuned=None, patches=(), **game_fields):
         copy = copy_of(args.package, tuned, **game_fields)
         for each in patches:
             patch(copy, *each)
-        results, game = [], None
+        results, game, began = [], None, clock.time()
         try:
             game = Game(copy, **(UNSEEN if name.split()[0] in BEHIND else {}))
             if args.pictures:
@@ -448,6 +453,8 @@ def alone(name, play, tuned=None, patches=(), **game_fields):
                 results.append((name,) + play(game))
             except Exception as e:      # told as this part's failure, and the others still play
                 results.append((name, False, '%s: %s' % (type(e).__name__, e)))
+            if not results[0][1] and touched(began):
+                results[0] = (name, False, 'SOMEBODY USED THE MOUSE OR THE KEYS MEANWHILE, so play it again. ' + results[0][2])
             if args.pictures and not game.shown:
                 game.picture(game.pictures + '.png')
         finally:
@@ -746,7 +753,7 @@ class Hand(object):
     WAYS = {'keys': ('Up', 'Down', 'Left', 'Right', 'Enter', 'Escape', 'Escape'),
             'gamepad': ('GamepadDpadUp', 'GamepadDpadDown', 'GamepadDpadLeft', 'GamepadDpadRight', 'GamepadSouth', 'GamepadEast', 'GamepadStart')}
 
-    SCREENS = ('Title', 'Pause', 'Settings', 'Credits', 'Ending', 'Screen')
+    SCREENS = ('Title', 'Pause', 'Controls', 'Settings', 'Credits', 'Ending', 'Screen')
 
     def __init__(self, game, by):
         self.game, self.by = game, by
@@ -803,6 +810,16 @@ class Hand(object):
         self.press(self.yes)
 
 
+# What a catch is on each: the keyboard's own letters differ from one to the next, but not E.
+CATCH = {'Keys': 'RIGHT CLICK OR E', 'Buttons': 'LT'}
+
+
+def reminders(game):
+    """What the corner of the screen says to press, by what it is for."""
+    said = game.words('Press|To Do')
+    return dict(zip(said['To Do'].split('\n'), said['Press'].split('\n'))) if said['To Do'] else {}
+
+
 def through(by):
     def play(game):
         hand, found = Hand(game, by), []
@@ -815,16 +832,16 @@ def through(by):
         one = game.look()
         time.sleep(0.6)
         told('a match behind it', len(game.look().rounds) + len(one.machines) > 4 and one.eye != game.look().eye)
-        hand.choose('Title/Choices/To Credits', 3)
+        hand.choose('Title/Choices/To Credits', 4)
         time.sleep(0.2)
         names = [said for _, said in game.texts('Credited')]
         game.show('credits')
-        told('the credits', hand.screens() == {'Credits'} and len(names) > 4 and all(names), names)
+        told('the credits', hand.screens() == {'Credits'} and len(names) == 2 and all(names), names)
         if by == 'mouse':
             hand.choose('Credits/Choices/Done', 0)
         else:
             hand.press(hand.back)
-            for _ in range(3):      # they are where they came from
+            for _ in range(4):      # they are where they came from
                 hand.press(hand.up)
         told('and back', hand.screens() == {'Title'})
         hand.choose('Title/Choices/Waves', 0)
@@ -832,6 +849,8 @@ def through(by):
         look = game.look()
         game.show('waves')
         told('the waves', hand.screens() == {'Screen'} and look.gun == 12 and look.health == 3 and not look.machines)
+        left = reminders(game)      # none is gone for having been chosen with, nor for what was caught behind the title
+        told('what to press', len(left) == 5 and left.get('CATCH A ROUND, FACING IT') == CATCH['Buttons' if by == 'gamepad' else 'Keys'], left)
         game.press('MouseLeft')
         time.sleep(0.3)
         hand.press(hand.stop)
@@ -843,7 +862,18 @@ def through(by):
         told('held still', hand.screens() == {'Pause'} and still[0].rounds and still[0].rounds == still[2].rounds and still[0].gun == 11,
              '%s, %d rounds and then %d, %d in the gun, looking up by %.2f' % (
                  '/'.join(sorted(hand.screens())), len(still[0].rounds), len(still[2].rounds), still[0].gun, still[0].pitch))
-        hand.choose('Pause/Choices/To Settings', 2)
+        hand.choose('Pause/Choices/To Controls', 2)
+        time.sleep(0.2)
+        rows = {key: [said for _, said in game.texts(key)] for key in CATCH}
+        game.show('controls')
+        told('the controls', hand.screens() == {'Controls'} and all(len(r) == 7 and all(r) and r[3] == CATCH[key] for key, r in rows.items()), rows)
+        if by == 'mouse':
+            hand.choose('Controls/Choices/Done', 0)
+        else:
+            hand.press(hand.back)
+        told('and back to the pause', hand.screens() == {'Pause'})
+        # The keys are on what they came from.
+        hand.choose('Pause/Choices/To Settings', 1)
         told('the settings', hand.screens() == {'Settings'})
         rows = 'Settings/Rows/'
         if by == 'mouse':
@@ -877,7 +907,7 @@ def through(by):
         told('and the game', hand.screens() == {'Screen'} and after.gun == 11 and after.rounds != still[2].rounds)
         told('upside down', after.pitch - before.pitch > 0.3, '%.2f' % (after.pitch - before.pitch))
         hand.press(hand.stop)
-        hand.choose('Pause/Choices/To Title', 3)
+        hand.choose('Pause/Choices/To Title', 4)
         time.sleep(0.4)
         told('the title again', hand.screens() == {'Title'})
         hand.choose('Title/Choices/Deathmatch', 1)
@@ -886,10 +916,10 @@ def through(by):
         game.show('deathmatch')
         told('a deathmatch', hand.screens() == {'Screen'} and len(set(there.values())) == 6 and all(there.values()), ', '.join(v or '-' for v in there.values()))
         hand.press(hand.stop)
-        hand.choose('Pause/Choices/To Title', 3)
+        hand.choose('Pause/Choices/To Title', 4)
         time.sleep(0.3)
         try:
-            hand.choose('Title/Choices/Leave', 4)
+            hand.choose('Title/Choices/Leave', 5)
         except client.TransportError:
             pass            # it left before it could answer
         try:
@@ -912,14 +942,14 @@ def kept(args):
                 game = Game(copy, **UNSEEN)
                 time.sleep(0.8)
                 hand, best = Hand(game, 'keys'), game.words('Best')['Best']
-                hand.choose('Title/Choices/To Settings', 2)
+                hand.choose('Title/Choices/To Settings', 3)
                 if not again:
                     for key in [hand.left] * 5 + [hand.down] * 4 + [hand.yes]:
                         hand.press(key)
                 found += [best, round(hand.get('Settings/Rows/Volume/Set')['UIRangeComponent']['value'], 2),
                           hand.get('Settings/Rows/Shakes/Set')['UIToggleComponent']['on']]
                 if not again:
-                    for key in [hand.back] + [hand.up] * 2 + [hand.yes]:
+                    for key in [hand.back] + [hand.up] * 3 + [hand.yes]:
                         hand.press(key)
                     lost = game.heard(0, 'run: lost', 75.0)
                     time.sleep(2.4)
@@ -934,6 +964,43 @@ def kept(args):
         results.insert(0, ('kept', False, '%s: %s; %s' % (type(e).__name__, e, found)))
     finally:
         shutil.rmtree(os.path.dirname(copy), ignore_errors=True)
+    return results
+
+
+def told(args):
+    """Each reminder until what it is for has been done, in a game started twice."""
+    copy, results, seen, began = copy_of(args.package, quiet='true'), [], [], clock.time()
+    want = ['WALK', 'FIRE', 'CATCH A ROUND, FACING IT', 'JUMP OVER ONE', 'CROUCH UNDER ONE']
+    try:
+        for again in (False, True):
+            game = None
+            try:
+                game = Game(copy)
+                time.sleep(0.5)
+                seen.append(list(reminders(game)))
+                if again:
+                    break
+                if args.pictures:
+                    os.makedirs(args.pictures, exist_ok=True)
+                    game.picture(os.path.join(args.pictures, 'told.png'))
+                for key in ('Space', 'E', 'W', 'C'):        # E, with nothing there to be caught
+                    game.press(key)
+                    time.sleep(0.9)
+                    seen.append(list(reminders(game)))
+                caught = play_caught(game)
+                time.sleep(2.0)     # it is written to the disk a second after
+                seen.append(list(reminders(game)))
+            finally:
+                if game:
+                    results.append(('told log' + (', again' if again else ''),) + log_verdict(game, *game.close()))
+        good = seen == [want, want[:3] + want[4:], want[:3] + want[4:], want[1:3] + want[4:], want[1:3], [], []]
+        results.insert(0, ('told', caught[0] and good, '%s; then, one by one: %s' % (caught[1], [len(s) for s in seen]) if good else '%s; %s' % (caught[1], seen)))
+    except Exception as e:
+        results.insert(0, ('told', False, '%s: %s; %s' % (type(e).__name__, e, seen)))
+    finally:
+        shutil.rmtree(os.path.dirname(copy), ignore_errors=True)
+    if not results[0][1] and touched(began):
+        results[0] = ('told', False, 'SOMEBODY USED THE MOUSE OR THE KEYS MEANWHILE, so play it again. ' + results[0][2])
     return results
 
 
@@ -1479,6 +1546,22 @@ def orbcook(build):
     return os.path.join(build, 'bin', 'orbcook' + EXE)
 
 
+def touched(since):
+    """Whether somebody used this computer's mouse or keys after @since, which the parts
+    with the focus hear too: a click on their window is a shot. What this script sends is
+    not counted, since it goes to the game and not through Windows."""
+    if os.name != 'nt':
+        return False
+    import ctypes
+
+    class Last(ctypes.Structure):
+        _fields_ = [('size', ctypes.c_uint), ('tick', ctypes.c_uint)]
+    last = Last(ctypes.sizeof(Last), 0)
+    ctypes.windll.user32.GetLastInputInfo(ctypes.byref(last))
+    ago = ((ctypes.windll.kernel32.GetTickCount() - last.tick) & 0xffffffff) / 1000.0
+    return clock.time() - ago > since
+
+
 def told_of(done, what):
     lines = (done.stdout + done.stderr).splitlines()
     told = [l for l in lines if '[failed]' in l] or [l for l in lines if l.startswith('orbcook: %s ' % what)]
@@ -1488,7 +1571,7 @@ def told_of(done, what):
 def export(build, out):
     return told_of(subprocess.run(
         [orbcook(build), '--export', '--build', build, '--content', os.path.join(PROJECT, 'assets'), '--scene', SCENE,
-         '--title', TITLE, '--width', '1280', '--height', '720', '--out', out], cwd=PROJECT, capture_output=True, text=True),
+         '--title', NAME, '--width', '1280', '--height', '720', '--out', out], cwd=PROJECT, capture_output=True, text=True),
         'export')
 
 
@@ -1525,6 +1608,7 @@ PARTS = {
     'mouse': alone('mouse', through('mouse'), straight='false', quiet='true'),
     'gamepad': alone('gamepad', through('gamepad'), straight='false', quiet='true'),
     'kept': kept,
+    'told': told,
     'stone': alone('stone', play_stone, quiet='true'),
     'night': alone('night', play_night, {'MACHINE_RUN': 0.0, 'SAFE_SECONDS': 1000.0}, quiet='true', target=18.0, wakes='true', hour=200.0),
     # What it fires as you walk there comes back to it, and it has to outlive that.

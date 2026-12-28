@@ -1,0 +1,16 @@
+Ricorbit
+Copyright (c) 2026 Aboubacar BAH. All rights reserved.
+
+Whoever was given or sold a copy of this game by the copyright holder, or by a shop
+that sells it for them, may install it and play it.
+
+Without written permission from the copyright holder, nobody may copy it for others,
+sell it, change it and pass that on, or use its scripts, models, textures, sounds or
+other parts in something else.
+
+What it holds from others stays theirs, under their own licences, which this one takes
+nothing from: the Inter typeface under the SIL Open Font License (OFL.txt, in
+assets/fonts), the Orbitus engine under the MIT licence (licenses/orbitus/LICENSE),
+and what that is built on, listed in THIRD_PARTY_NOTICES.md.
+
+The game comes as it is, with no warranty, as far as the law allows.

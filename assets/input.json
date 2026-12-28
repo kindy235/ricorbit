@@ -10,8 +10,8 @@
                     "kind": "vector",
                     "bindings": [
                         { "input": "W", "to": "up" },
-                        { "input": "S", "to": "down" },
                         { "input": "A", "to": "left" },
+                        { "input": "S", "to": "down" },
                         { "input": "D", "to": "right" },
                         { "input": "GamepadLeftStick" }
                     ]

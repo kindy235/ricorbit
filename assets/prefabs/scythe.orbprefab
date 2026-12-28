@@ -12,7 +12,7 @@
             ],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "ece3e7fc-f0eb-4b64-a5e8-08fdaa9cbed8"
+                    "id": "7658b2a4-bfa1-4756-abd7-bb65ae723daf"
                 },
                 "TagComponent": {
                     "tag": "Machine"
@@ -73,7 +73,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "2753b05a-2990-4084-a699-82004722a48a"
+                    "id": "1e1a2e7a-3337-4f78-a0de-80fbe63b06c4"
                 },
                 "TagComponent": {
                     "tag": "Machine Hull"
@@ -140,7 +140,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "36f3d8b5-f4ba-46ad-ab14-a629764c8165"
+                    "id": "ede7b3b5-0ed6-4377-9ca1-dbaf5dd5a185"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -207,7 +207,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "a874493a-ea45-4a88-a4a2-7bb82b19b896"
+                    "id": "5958276c-82a8-453d-8bad-880848931d14"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -274,7 +274,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "946cd321-5941-40ef-8be0-16268399ee7b"
+                    "id": "9a2b8085-41aa-42fe-aa05-cd59a29eef6f"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -341,7 +341,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "d140ac9f-b12f-4e04-9397-199a3c3c260b"
+                    "id": "1cbf6c91-38b2-49fe-b18e-e0d32f8e35ee"
                 },
                 "TagComponent": {
                     "tag": "Scythe Blade"
@@ -397,7 +397,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere f5bd5ada",
+                        "name": "Sphere 2f6e4f06",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -408,7 +408,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "004c91d8-00d2-4097-8c0f-d1835efe9208"
+                    "id": "03e256a4-51ee-4b01-b831-aa4aa31045ba"
                 },
                 "TagComponent": {
                     "tag": "Machine Lens"
@@ -444,7 +444,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "28e7e629-c4cb-42d0-873d-0e7f60c3f90f"
+                    "id": "c31f619d-1534-4e37-b4eb-47b9be17ff28"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
