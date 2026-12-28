@@ -29,8 +29,7 @@
                 { "name": "crouch", "bindings": [{ "input": "Ctrl" }, { "input": "C" }, { "input": "GamepadEast" }] },
                 { "name": "fire", "bindings": [{ "input": "MouseLeft" }, { "input": "GamepadRightTrigger" }] },
                 { "name": "catch", "bindings": [{ "input": "MouseRight" }, { "input": "E" }, { "input": "GamepadLeftTrigger" }] },
-                { "name": "again", "bindings": [{ "input": "R", "byLabel": true }, { "input": "GamepadBack" }] },
-                { "name": "other", "bindings": [{ "input": "M", "byLabel": true }, { "input": "GamepadStart" }] }
+                { "name": "pause", "bindings": [{ "input": "Escape" }, { "input": "GamepadStart" }] }
             ]
         }
     ]

@@ -14,7 +14,7 @@
             ],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "66eb473f-f2ae-4472-871a-a1f282c8cd21"
+                    "id": "164f3c8d-aa85-474c-adb4-bc835fa87ba5"
                 },
                 "TagComponent": {
                     "tag": "Machine"
@@ -75,7 +75,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "22ebd4e6-fa15-465b-b61f-c35b2b064cac"
+                    "id": "c220f82c-2f26-4b5f-bb3b-faa7590c4a69"
                 },
                 "TagComponent": {
                     "tag": "Machine Hull"
@@ -142,7 +142,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "af564c76-b594-4d90-95a0-f4e3348068d4"
+                    "id": "39d2dcb1-a14d-4566-b368-0fb3dd83e929"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -209,7 +209,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "be5dfdea-5a44-4228-b2d2-a8785fe2e4b4"
+                    "id": "10936e65-b8a2-4909-b233-5d593a29e364"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -276,7 +276,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "f8959441-b9a0-421b-812c-84414d208c29"
+                    "id": "77fbd67b-6276-4162-a509-220251086ab3"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -343,7 +343,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "dc209d91-708c-47f9-ad86-45c386ad2034"
+                    "id": "62c510db-e4ad-4dd0-9888-2e534cc7601c"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -410,7 +410,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "b5516f68-0ca8-4e30-bb96-c92b7274e758"
+                    "id": "1d636bc1-782b-4c77-a88f-7001d78e5764"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -477,7 +477,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "094f9bd2-2b24-4591-a8d1-71cc6d3db175"
+                    "id": "e308e9c0-a5a5-4bf6-92b6-21ba9a6f8a23"
                 },
                 "TagComponent": {
                     "tag": "Machine Leg"
@@ -533,7 +533,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere e2846c89",
+                        "name": "Sphere 8a0e7e56",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -544,7 +544,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "7f09ff6c-f811-4180-815d-3aa7d9a6c329"
+                    "id": "a15fc15c-97ea-4e99-b4c7-f777f13e21e4"
                 },
                 "TagComponent": {
                     "tag": "Machine Lens"
@@ -580,7 +580,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "a06f4199-d93a-4ab3-9b7b-e68f628c75d8"
+                    "id": "282dd521-39aa-4712-bdbf-c2a9d98062d2"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -589,6 +589,7 @@
                         0.5,
                         0.5
                     ],
+                    "preserveAspect": false,
                     "screenOrder": 0,
                     "screenPosition": [
                         80.0,
@@ -603,6 +604,12 @@
                         0.75
                     ],
                     "sizing": "custom",
+                    "slice": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
                     "sortingLayer": "Default",
                     "space": "world",
                     "texture": {
@@ -668,5 +675,5 @@
     ],
     "format": "ORBITUS_SUBTREE_JSON",
     "rootIndex": 0,
-    "version": "16.0"
+    "version": "22.0"
 }

@@ -23,12 +23,15 @@ monoliths, a day and a night.
 | Right button, or E | Catch a round that is about to hit you, facing it: it is yours |
 | Space | Jump. A round in orbit passes under |
 | Ctrl, or C | Crouch. A round in orbit passes over |
-| R | Begin again |
-| M | From the machines to a deathmatch, and back. It begins at once |
-| Escape | Leave |
+| Escape | Stop, for the settings, to begin again or to leave |
 
 A gamepad works too: sticks, right trigger to fire, left trigger to catch, A to
-jump, B to crouch, Back to begin again, Start for M.
+jump, B to crouch, Start to stop. In a menu it is the D-pad or the left stick, A to
+choose and B to go back, and on the keyboard the arrows, Enter and Escape.
+
+The settings are how loud it is, how fast you look, how much you see at once,
+whether up is down, and whether the view and the gamepad shake. They are kept, and
+so is your best run.
 
 - An arrowhead round the crosshair is a round about to arrive: at the top it
   comes from ahead, at the bottom from behind. Gold is yours, red is theirs.
@@ -78,11 +81,11 @@ stop and press Play after an edit.
 
 | Tool | What it does |
 |---|---|
-| [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, what a crater, a monolith and the night do, a deathmatch's rules and three of them played to their end by nobody, losing, a bot that has to see the third wave gone, four games that play themselves for ten minutes each to show that no machine gets stuck and that waves get harder, how long a frame takes at 1920 x 1080 in a full wave and in a deathmatch, and, on Windows with `g++`, a recording from which a round has to be placed by ear alone |
+| [tools/play.py](tools/play.py) | Exports the game, smoke-tests it, and plays it: the shot that comes back, each way to live through it, each machine, what a crater, a monolith and the night do, a deathmatch's rules and three of them played to their end by nobody, losing, every screen by the keyboard, the mouse and a gamepad, a bot that has to see the third wave gone, four games that play themselves for ten minutes each to show that no machine gets stuck and that waves get harder, how long a frame takes at 1920 x 1080 in a full wave and in a deathmatch, and, on Windows with `g++`, a recording from which a round has to be placed by ear alone |
 | [tools/check_layers.py](tools/check_layers.py) | Fails when the rules name something of the screen, the speakers or the keys |
 | [tools/moon_map.py](tools/moon_map.py) | Where everything on the moon is, which the next two and `play.py` read. Run by itself, it says how often a shot comes back |
 | [tools/make_assets.py](tools/make_assets.py) | Writes the models, textures, sky and sounds again, byte for byte, and `assets/scripts/map.as`, which tells the rules where the craters are |
-| [tools/make_scene.py](tools/make_scene.py) | Builds the materials, prefabs and the moon again, through a running editor's automation API |
+| [tools/make_scene.py](tools/make_scene.py) | Builds the materials, prefabs, the moon and the screens again, through a running editor's automation API. The screens are [tools/make_screens.py](tools/make_screens.py)'s |
 
 `make_scene.py` replaces the scene, so an edit made to it by hand in the editor
 is lost if the script is run again. A monolith or a beacon may be moved in the

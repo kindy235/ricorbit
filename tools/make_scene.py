@@ -19,6 +19,7 @@ import random
 import time
 
 import moon_map
+from make_screens import make_screens
 from moon_map import RADIUS, cross, tuning, unit
 from orbitus import PROJECT, client
 
@@ -118,11 +119,13 @@ class Editor:
         self.add(entity, 'RigidBodyComponent', mass=mass, useGravity=False, **dict(locks, **fields))
 
     def sprite(self, name, image, size, tint, parent=None, billboard='camera'):
-        e = self.entity(name, 'sprite.world', parent)
+        # Not from the sprite template, which brings a picture of its own into the project.
+        e = self.entity(name, parent=parent)
+        self.add(e, 'SpriteComponent')
         if image:
             self.drop(e, 'assets/textures/%s.png' % image, component='SpriteComponent')
         self.set(e, 'SpriteComponent', size=size, tint=tint, billboard=billboard)
-        self.set(e, 'VisibilityComponent', castShadows=False)
+        self.add(e, 'VisibilityComponent', castShadows=False)
         return e
 
     def words(self, name, content, height, colour, parent, position):
@@ -453,7 +456,7 @@ def make_effects(ed, m):
             e = ed.entity(name, parent=effects)
             ed.drop(e, 'assets/audio/%s.wav' % clip)
             ed.set(e, 'AudioSourceComponent', **dict(dict(
-                spatial=spatial, volume=volume, pitch=pitch, looping=False, playOnStart=False, minDistance=3.0,
+                group='moon', spatial=spatial, volume=volume, pitch=pitch, looping=False, playOnStart=False, minDistance=3.0,
                 maxDistance=60.0, dopplerFactor=0.0), **more))
     # The mixer has 32 voices and every source holds one from the start: all are taken. How loud
     # and how high each plays is view.as's to say, as it plays it.
@@ -521,46 +524,10 @@ def make_camera(ed, camera, m):
     ed.place(dot, [0.0, 0.0, -1.0])
     hit = ed.sprite('Hit', 'hit', [0.06, 0.06], [0.0, 0.0, 0.0, 0.0], glass, billboard='none')
     ed.place(hit, [0.0, 0.0, -1.0])
-    # Red over everything, for the moment after a hit.
-    hurt = ed.sprite('Hurt', None, [6.0, 4.0], [0.0, 0.0, 0.0, 0.0], glass, billboard='none')
-    ed.place(hurt, [0.0, 0.0, -1.1])
-    for name, image, count, size in (('Mark', 'mark', 6, 0.05), ('Low Mark', 'mark_low', 3, 0.066)):
+    for name, image, count, size in (('Arrowhead', 'mark', 6, 0.05), ('Low Mark', 'mark_low', 3, 0.066)):
         for _ in range(count):
             mark = ed.sprite(name, image, [size, size], [0.0, 0.0, 0.0, 0.0], glass, billboard='none')
             ed.place(mark, [0.0, 0.0, -1.0])
-    ed.words('Message', '', 0.055, [1.0, 0.90, 0.74, 0.0], glass, [0.0, 0.32, -1.0])
-    ed.words('Tally', '', 0.036, [1.0, 0.86, 0.50, 0.0], glass, [0.0, -0.13, -1.0])
-    # How everybody stood, at the end of a deathmatch: a column of text for each thing
-    # that is counted, on a dark ground.
-    board = ed.sprite('Board', None, [2.06, 0.37], [0.01, 0.01, 0.02, 0.86], glass, billboard='none')
-    ed.place(board, [0.0, 0.120, -1.04])
-    for i, x in enumerate((-0.82, -0.46, -0.24, -0.06, 0.12, 0.35, 0.57, 0.83)):
-        ed.words('Column %d' % (i + 1), '', 0.036, [0.95, 0.93, 0.88, 1.0], glass, [x, 0.10, -1.0])
-
-
-def make_screen(ed):
-    screen = ed.entity('Screen')
-
-    def pip(name, x, y, size, tint):
-        e = ed.entity(name, 'sprite.screen', screen)
-        ed.drop(e, 'assets/textures/dot.png', component='SpriteComponent')
-        ed.set(e, 'SpriteComponent', pivot=[0.0, 0.0], screenPosition=[x, y], screenSize=[size, size], tint=tint)
-    for i in range(int(tuning('PLAYER_HEALTH'))):
-        pip('Heart %d' % (i + 1), 32.0 + i * 30.0, 30.0, 24.0, [0.5, 1.7, 2.0, 1.0])
-    for i in range(int(tuning('MAGAZINE'))):
-        pip('Chamber %d' % (i + 1), 32.0 + i * 20.0, 64.0, 16.0, [2.4, 1.5, 0.5, 1.0])
-    wave = ed.entity('Wave Text', 'text.screen', screen)
-    ed.set(wave, 'TextComponent', content='', scale=0.9, screenPosition=[32.0, 97.0], color=[0.86, 0.80, 0.70, 1.0])
-
-    # A deathmatch's: a row for each who plays it, and under them the last hits.
-    def line(name, x, y, scale, alignment='LEFT'):
-        e = ed.entity(name, 'text.screen', screen)
-        ed.set(e, 'TextComponent', content='', scale=scale, screenPosition=[x, y], alignment=alignment, color=[1.0, 1.0, 1.0, 1.0])
-    for i in range(int(tuning('FIGHTERS'))):
-        line('Points %d' % (i + 1), 62.0, 126.0 + 22.0 * i, 0.9, 'RIGHT')
-        line('Name %d' % (i + 1), 74.0, 126.0 + 22.0 * i, 0.9)
-    for i in range(4):
-        line('Told %d' % (i + 1), 32.0, 272.0 + 20.0 * i, 0.75)
 
 
 def main(argv=None):
@@ -585,7 +552,7 @@ def main(argv=None):
     make_moon(ed, m)
     make_effects(ed, m)
     make_camera(ed, camera, m)
-    make_screen(ed)
+    make_screens(ed)
     game = ed.entity('Game')
     ed.script(game, 'Game')
     for field, path in sorted(prefabs.items()):

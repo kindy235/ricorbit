@@ -74,6 +74,12 @@ const float RECALL_APART = 15.0f;         // a round nearer than this to somebod
 const float LEAD_TALL = 14.0f;            // the light over whoever leads
 const float LEAD_SEEN = 50.0f;            // which is how far off it is seen
 
+// -- Behind the title ---------------------------------------------------------
+const float TITLE_FROM = 2.3f;            // times the moon's size, from its middle
+const float TITLE_ASIDE = 0.75f;          // so far left of it the camera looks, for the words
+const float TITLE_WIDE = 50.0f;
+const float TITLE_TURNS = 0.05f;          // radians a second
+
 // -- Those who play it --------------------------------------------------------
 const float LOOKS_EVERY = 0.15f;
 const float FOE_SEES = 26.0f;

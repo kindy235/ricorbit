@@ -8,7 +8,7 @@
             ],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "ee12c05b-b322-464d-b235-b1f7719e56ee"
+                    "id": "c1edc0a6-1b3d-4b5c-a816-3fe01c3a4d19"
                 },
                 "TagComponent": {
                     "tag": "Round"
@@ -58,7 +58,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 926acf9c",
+                        "name": "Sphere 47cd8be7",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -69,7 +69,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "b1f9635f-1515-4034-b874-182388300d78"
+                    "id": "cf5483fc-bf9a-410b-9d8c-8b85e8b0ebab"
                 },
                 "TagComponent": {
                     "tag": "Round Core"
@@ -105,7 +105,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "df8c2080-eee7-443d-aa23-e787eb38ef34"
+                    "id": "fe923045-ebfb-4e74-838e-6759eb616598"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -114,6 +114,7 @@
                         0.5,
                         0.5
                     ],
+                    "preserveAspect": false,
                     "screenOrder": 0,
                     "screenPosition": [
                         80.0,
@@ -128,6 +129,12 @@
                         1.5
                     ],
                     "sizing": "custom",
+                    "slice": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
                     "sortingLayer": "Default",
                     "space": "world",
                     "texture": {
@@ -214,7 +221,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 774199f3",
+                        "name": "Sphere 62cd3ddd",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -225,7 +232,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "9fcc9fb7-bbce-483d-bdba-f872bc03ba98"
+                    "id": "edba6d77-cdb5-496e-9782-347fea308cb6"
                 },
                 "TagComponent": {
                     "tag": "Round Beam"
@@ -260,5 +267,5 @@
     ],
     "format": "ORBITUS_SUBTREE_JSON",
     "rootIndex": 0,
-    "version": "16.0"
+    "version": "22.0"
 }

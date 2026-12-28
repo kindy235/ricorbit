@@ -4,7 +4,7 @@
 // brains.as and duellist.as decide, moon.as, body.as, kinds.as, rounds.as and match.as rule,
 // with survival.as or deathmatch.as over them, and view.as shows, with the gun, the
 // machines, the figures, the standings, the lights and the voices each in a file of its
-// own. rival.as plays the waves by itself, for the trials.
+// own. screens.as is what is chosen in the menus, and settings.as what is kept of it. rival.as plays the waves by itself, for the trials.
 // The rules name no input, sound, sprite or particle, which tools/check_layers.py
 // holds them to.
 #include "tuning.as"
@@ -29,4 +29,6 @@
 #include "figures.as"
 #include "standings.as"
 #include "view.as"
+#include "settings.as"
+#include "screens.as"
 #include "game.as"

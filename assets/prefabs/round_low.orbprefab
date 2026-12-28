@@ -7,7 +7,7 @@
             ],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "7f6bc0f3-5465-4c12-a437-44c1c5e3fea3"
+                    "id": "cf72c634-0661-483b-88b6-782eb5dd97d2"
                 },
                 "TagComponent": {
                     "tag": "Round"
@@ -57,7 +57,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 85f00c83",
+                        "name": "Sphere 78aa3031",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -68,7 +68,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "aa7488cb-c973-45d1-969f-1c6449f52349"
+                    "id": "93431fad-7223-4f80-985e-dc733852fc8b"
                 },
                 "TagComponent": {
                     "tag": "Round Core"
@@ -104,7 +104,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "ae424041-66fd-44a8-b672-d8dbb22f4c56"
+                    "id": "af5ed412-f16d-45ee-8c2a-1976df27b0af"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -113,6 +113,7 @@
                         0.5,
                         0.5
                     ],
+                    "preserveAspect": false,
                     "screenOrder": 0,
                     "screenPosition": [
                         80.0,
@@ -127,6 +128,12 @@
                         1.5
                     ],
                     "sizing": "custom",
+                    "slice": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
                     "sortingLayer": "Default",
                     "space": "world",
                     "texture": {
@@ -192,5 +199,5 @@
     ],
     "format": "ORBITUS_SUBTREE_JSON",
     "rootIndex": 0,
-    "version": "16.0"
+    "version": "22.0"
 }

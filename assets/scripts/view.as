@@ -117,10 +117,13 @@ class View
     private float fallen = 0.0f;
     private Entity[] stoneGlows;        // over the faces of the monoliths, lit as they turn a round
     private float[] ringing;
+    private Settings@ settings;
+    private float circled = 0.0f;       // round the moon, behind the title
 
     // `kinds_` has the prefab of each kind of machine at its number, and a rival's first.
-    void prepare(const Prefab &in mine, const Prefab &in theirs, const Prefab &in low, Prefab[]@ kinds_)
+    void prepare(const Prefab &in mine, const Prefab &in theirs, const Prefab &in low, Prefab[]@ kinds_, Settings@ with)
     {
+        @settings = with;
         kinds = kinds_;
         told.resize(KINDS);
         camera = scene::find("Camera");
@@ -132,13 +135,12 @@ class View
         stoneGlows = scene::findAll("Stone Glow");
         ringing.resize(stoneGlows.length());
         waveText = scene::find("Wave Text");
-        normal = camera::fieldOfView;
         dresses.insertLast(mine);
         dresses.insertLast(theirs);
         dresses.insertLast(low);
         for (int i = 0; i < ROUND_SLOTS; ++i)
             rounds.insertLast(RoundLook(dresses, i < PLAYER_SLOTS ? GOLD : RED));
-        marks = scene::findAll("Mark");
+        marks = scene::findAll("Arrowhead");
         lowMarks = scene::findAll("Low Mark");
         for (int i = 1; i <= MAGAZINE; ++i)
             chambers.insertLast(scene::find("Chamber " + i));
@@ -164,9 +166,16 @@ class View
         return held > 0.0f ? dt * HELD_PACE : dt;
     }
 
-    // `dt` is the player's time, and `slow` the match's.
-    void show(Match@ match, float dt, float slow)
+    // `dt` is the player's time, and `slow` the match's. `outside` is behind the title: the
+    // moon from above it, and those on it at play by themselves.
+    void show(Match@ match, float dt, float slow, bool outside = false)
     {
+        normal = math::radians(settings.wide);
+        if (outside)
+        {
+            showOutside(match, dt, slow);
+            return;
+        }
         for (uint i = 0; i < match.events.list.length(); ++i)
             tell(match, match.events.list[i]);
         look(match, dt);
@@ -194,6 +203,65 @@ class View
         message.text.color = tint;
     }
 
+    // As wide as the settings have it, while everything else is held still.
+    void widen()
+    {
+        normal = math::radians(settings.wide);
+        camera::fieldOfView = normal;
+        glass.transform.position = vec3(0);
+    }
+
+    // Only what is seen from there: nobody's gun, nor anything that hangs before an eye.
+    private void showOutside(Match@ match, float dt, float slow)
+    {
+        for (uint i = 0; i < match.events.list.length(); ++i)
+        {
+            Event@ e = match.events.list[i];
+            if (e.what == RUN_BEGAN)
+                clean();
+            else if (e.what == FIRED || e.what == STRUCK || e.what == DIED)
+                lights.flash(e.at, vec3(1.0f, 0.55f, 0.25f), e.what == FIRED ? 30.0f : 90.0f, 0.35f);
+            if (e.what == DIED)
+                red.burst(e.at, 60);
+        }
+        circled += dt * TITLE_TURNS;
+        // About an axis that leans, so the ground's night side comes round too.
+        vec3 axis = vec3(0.25f, -1.0f, 0.10f).normalized();
+        vec3 from = quat(circled, axis) * vec3(0.0f, -0.35f, 1.0f).normalized();
+        vec3 eye = from * (RADIUS * TITLE_FROM);
+        vec3 right = cross(-from, axis).normalized();
+        // Looking past its left side leaves that half of the picture to the words.
+        camera.transform.position = eye;
+        camera.transform.rotation = math::lookRotation((right * (-RADIUS * TITLE_ASIDE) - eye).normalized(), axis);
+        camera::fieldOfView = math::radians(TITLE_WIDE);
+        gun.away();
+        hideMarks();
+        for (uint i = 0; i < rounds.length(); ++i)
+            rounds[i].show(match.rounds.all[i], match.player);
+        showMachines(match, slow, true);
+        showWrecks(match.player, slow);
+        lights.showDay(match.rounds.moon, match.player.up);
+        lights.show(match.rounds, match.player, dt);
+        voices.hush();
+    }
+
+    private void clean()
+    {
+        for (uint i = 0; i < wrecks.length(); ++i)
+            wrecks[i].whole.destroy();
+        wrecks.resize(0);
+    }
+
+    private void hideMarks()
+    {
+        crosshair.sprite.tint = vec4(0);
+        hit.visible = false;
+        for (uint i = 0; i < marks.length(); ++i)
+            marks[i].sprite.tint = vec4(0);
+        for (uint i = 0; i < lowMarks.length(); ++i)
+            lowMarks[i].sprite.tint = vec4(0);
+    }
+
     private void play(const string &in name, const vec3 &in at, float loud = 1.0f, float pitch = 1.0f)
     {
         uint i = uint(soundNames.find(name));
@@ -208,7 +276,7 @@ class View
 
     private void rumble(float low, float high, float seconds)
     {
-        if (input::usingGamepad)
+        if (settings.rumbles && input::usingGamepad)
             input::gamepad.rumble(low, high, seconds);
     }
 
@@ -384,15 +452,13 @@ class View
         case RUN_BEGAN:
             waveText.text.content = "";
             standings.begin();
-            for (uint i = 0; i < wrecks.length(); ++i)
-                wrecks[i].whole.destroy();
-            wrecks.resize(0);
+            clean();
             say(duel is null ? "TWELVE ROUNDS.\nTHEY COME BACK." : "SIX OF YOU, EIGHT ROUNDS EACH.\nFROM BEYOND THE HORIZON, A HIT IS TWO.",
                 duel is null ? 3.5f : 5.0f);
             break;
         case RUN_LOST:
             play("Lost", e.at * RADIUS);
-            say("WAVE " + waves.wave + ", " + waves.broken + " BROKEN\nFIRE TO GO AGAIN,  M FOR A DEATHMATCH", 600.0f);
+            say("", 0.0f);
             break;
         case SCORED:
             standings.scored(e, p);
@@ -413,7 +479,7 @@ class View
             break;
         case MATCH_OVER:
             play(e.who is p ? "Still" : "Lost", e.at * RADIUS);
-            say((e.who is p ? "YOU WIN" : NAMES[e.who.seat] + " WINS") + "\nFIRE TO GO AGAIN,  M FOR THE MACHINES", 600.0f);
+            say("", 0.0f);
             break;
         }
     }
@@ -465,7 +531,7 @@ class View
         hit.sprite.size = vec2(0.060f + 0.035f * shown * shown);
         fallen = down ? math::min(1.0f, fallen + dt * 1.6f) : 0.0f;
         vec3 jolt = vec3(random::range(-1.0f, 1.0f), random::range(-1.0f, 1.0f), random::range(-1.0f, 1.0f)) *
-                    (shake * shake * 0.08f);
+                    (settings.shakes ? shake * shake * 0.08f : 0.0f);
         vec3 eye = p.eye() - p.up * (fallen * fallen * (p.tall - 0.45f) + 0.09f * math::sin(dip * math::PI));
         camera.transform.position = eye + jolt;
         camera.transform.rotation = math::lookRotation(p.look(), (p.up + p.right() * (fallen * 0.6f)).normalized());
@@ -487,7 +553,8 @@ class View
         blue.wait(ahead);
     }
 
-    private void showMachines(Match@ match, float dt)
+    // `all` when it is seen through nobody's eyes.
+    private void showMachines(Match@ match, float dt, bool all = false)
     {
         for (int i = int(machines.length()) - 1; i >= 0; --i)
         {
@@ -510,14 +577,14 @@ class View
         }
         for (uint i = 0; i < match.bodies.length(); ++i)
         {
-            if (match.bodies[i] is match.player)
+            if (match.bodies[i] is match.player && !all)
                 continue;
             MachineLook@ m = lookOf(match.bodies[i]);
             m.walk(dt);
             Figure@ figure = cast<Figure>(m);
             // The table names everybody once it is over, and a name shows through it.
             if (figure !is null)
-                figure.nameTo(match.over ? null : match.player, match.rounds.moon);
+                figure.nameTo(match.over || all ? null : match.player, match.rounds.moon);
         }
     }
 

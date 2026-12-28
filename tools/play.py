@@ -19,7 +19,7 @@ have the focus, one after another, and those that only watch run behind them:
 - **leap**: a tick left to itself runs up, leaps and hurts.
 - **scythe**: its rounds hit somebody who crouches, and pass under a jump.
 - **magpie**: it runs off with a round that lies about; caught, it gives it back.
-- **lost**: a player who does nothing loses, and fires to begin again.
+- **lost**: a player who does nothing loses, is shown how far they came, and begins again.
 - **hole**: down in a crater a round passes over without ducking, and one fired
   into its wall comes to lie at its bottom.
 - **wall**: nor does a slow frame carry a round through that wall: the rules by
@@ -43,7 +43,11 @@ have the focus, one after another, and those that only watch run behind them:
   rounds are theirs by then, since what hits somebody falls at their feet. All they
   held but three lies there, and they are back, whole, far from anybody, with none
   taken from where the player stands.
-- **other**: a key goes from the waves to a deathmatch and back.
+- **keys**, **mouse**, **gamepad**: every screen, by each of the three. The title, with
+  a match behind it; the waves; the pause, which holds everything still; the
+  settings, which change what they say they do; back to the title; a deathmatch.
+- **kept**: what was set is there the next time the game is started, and so is the
+  best run.
 - **sight**: a rival fires at somebody in the light, not at one in the dark or behind
   a monolith, and at one in the dark who has fired. The rules by themselves.
 - **match**: a deathmatch plays to its summary with no player, three at once: what the
@@ -108,6 +112,7 @@ def copy_of(package, tuned=None, **game):
     with open(path, encoding='utf-8') as f:
         scene = json.load(f)
     script = next(e for e in scene['entities'] if e['name'] == 'Game')['components']['ScriptComponent']
+    game = dict({'straight': 'true'}, **game)
     script['properties'] = [p for p in script['properties'] if p['name'] not in game] + [
         {'name': k, 'value': str(v)} for k, v in game.items()]
     with open(path, 'w', encoding='utf-8') as f:
@@ -230,7 +235,8 @@ class Game(object):
     def __init__(self, package, **environment):
         self.package = package
         self.launched = time.time()
-        env = dict(dict(os.environ, ORBITUS_AUTOMATION='1', ORBITUS_VALIDATION='1'), **environment)
+        env = dict(dict(os.environ, ORBITUS_AUTOMATION='1', ORBITUS_VALIDATION='1',
+                        ORBITUS_USER_DATA=os.path.join(package, 'user')), **environment)
         env.pop('ORBITUS_EXIT_AFTER_FRAMES', None)
         self.process = subprocess.Popen([os.path.join(package, NAME + EXE)], cwd=package, env=env,
                                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -341,6 +347,15 @@ class Game(object):
                 return found
             time.sleep(0.1)
 
+    pictures = None     # where to keep them, when they are wanted
+    shown = False       # one was, so the end needs none, and may be the game's own
+
+    def show(self, what):
+        """A picture in the middle of a part, when pictures are wanted."""
+        if self.pictures:
+            self.shown = True
+            self.picture('%s %s.png' % (self.pictures, what))
+
     def picture(self, path):
         w, h, rgba = client.read_rgba(self.eyes.call('frame.capture', {'source': 'scene'})['image'])
         write_png(path, w, h, rgba)
@@ -371,7 +386,7 @@ def write_png(path, w, h, rgba):
 # windows that open without the focus: here one that has lost it gets 20 frames a
 # second instead of 144, and a check that ducks, chases or aims fails there now and
 # then.
-BEHIND = ('soak', 'match', 'wall', 'level', 'feet', 'sight', 'smoke', 'lost', 'own', 'stood', 'leap', 'stone', 'beyond', 'down', 'other')
+BEHIND = ('soak', 'match', 'wall', 'level', 'feet', 'sight', 'smoke', 'lost', 'own', 'stood', 'leap', 'stone', 'beyond', 'down', 'kept')
 UNSEEN = {'SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN': '1'}
 
 
@@ -384,13 +399,15 @@ def alone(name, play, tuned=None, patches=(), **game_fields):
         results, game = [], None
         try:
             game = Game(copy, **(UNSEEN if name.split()[0] in BEHIND else {}))
+            if args.pictures:
+                os.makedirs(args.pictures, exist_ok=True)
+                game.pictures = os.path.join(args.pictures, name)
             try:
                 results.append((name,) + play(game))
             except Exception as e:      # told as this part's failure, and the others still play
                 results.append((name, False, '%s: %s' % (type(e).__name__, e)))
-            if args.pictures:
-                os.makedirs(args.pictures, exist_ok=True)
-                game.picture(os.path.join(args.pictures, name + '.png'))
+            if args.pictures and not game.shown:
+                game.picture(game.pictures + '.png')
         finally:
             if game:
                 results.append((name + ' log',) + log_verdict(game, *game.close()))
@@ -680,16 +697,177 @@ def play_down(game):
             '%d hits, a point each; %s, %d lie there; %s' % (len(hits), told or game.said(), len(near), back or 'not back'))
 
 
-def play_other(game):
-    before = game.words(r'Name 1|Wave Text')
-    game.press('M')
-    time.sleep(0.6)
-    there, message = game.words(r'Name \d'), game.look().message
-    game.press('M')
-    time.sleep(0.6)
-    after, again = game.words(r'Name 1|Wave Text'), game.look()
-    return (before['Name 1'] == after['Name 1'] == '' and len(set(there.values())) == 6 and all(there.values()) and 'HORIZON' in message
-            and 'COME BACK' in again.message and again.gun == 12, 'M: %s; M again: %r, %d rounds' % (', '.join(there.values()), again.message, again.gun))
+# -- The screens --------------------------------------------------------------
+class Hand(object):
+    """Whoever goes through the screens, with one of the three. `go` is to the choice of
+    that name on the screen that is up, and `choose` it."""
+    WAYS = {'keys': ('Up', 'Down', 'Left', 'Right', 'Enter', 'Escape', 'Escape'),
+            'gamepad': ('GamepadDpadUp', 'GamepadDpadDown', 'GamepadDpadLeft', 'GamepadDpadRight', 'GamepadSouth', 'GamepadEast', 'GamepadStart')}
+
+    def __init__(self, game, by):
+        self.game, self.by = game, by
+        self.up, self.down, self.left, self.right, self.yes, self.back, self.stop = self.WAYS['keys' if by == 'mouse' else by]
+
+    def press(self, key):
+        self.game.send({'down': key}, {'wait': 2}, {'up': key}, {'wait': 3})
+
+    def entities(self):
+        listed = self.game.eyes.call('scene.entities', {})['entities']
+        names = {e['id']: (e['name'], e['parent']) for e in listed}
+
+        def path(i):
+            name, parent = names[i]
+            return name if parent not in names else path(parent) + '/' + name
+        return {path(i): i for i in names if path(i).split('/')[0] in ('Title', 'Pause', 'Settings', 'Ending', 'Screen')}
+
+    def get(self, path):
+        return self.game.eyes.call('entity.get', {'entity': self.entities()[path]})['components']
+
+    def screens(self):
+        there = self.entities()
+        return {name for name in ('Title', 'Pause', 'Settings', 'Ending', 'Screen')
+                if not (self.game.eyes.call('entity.get', {'entity': there[name]})['components'].get('VisibilityComponent') or {}).get('hidden')}
+
+    def box(self, path):
+        """Where an element is in a window 720 high, left, top, wide and high: from the
+        corners and the stacks it is under, which is all these screens are made of."""
+        names, there, left, top = path.split('/'), list(self.entities()), 0.0, 0.0
+        for n in range(2, len(names) + 1):
+            here, above = '/'.join(names[:n]), '/'.join(names[:n - 1])
+            rect, stack = self.get(here)['UIRectComponent'], self.get(above).get('UIStackComponent')
+            wide, high = (b - a for a, b in zip(rect['offsetMin'], rect['offsetMax']))
+            if stack:
+                top += [p for p in there if p.rpartition('/')[0] == above].index(here) * (high + stack['spacing'])
+            else:
+                left, top = left + rect['offsetMin'][0], top + rect['offsetMin'][1]
+        return left, top, wide, high
+
+    def choose(self, path, number):
+        """@path, which is @number down from the first choice of its screen."""
+        if self.by == 'mouse':
+            left, top, wide, high = self.box(path)
+            self.game.send({'move': [int(left + wide / 2), int(top + high / 2)]}, {'wait': 2}, {'down': 'MouseLeft'}, {'wait': 2}, {'up': 'MouseLeft'}, {'wait': 3})
+            return
+        for _ in range(number):
+            self.press(self.down)
+        self.press(self.yes)
+
+
+def through(by):
+    def play(game):
+        hand, found = Hand(game, by), []
+
+        def told(what, yes, more=''):
+            found.append((what, bool(yes), more))
+        time.sleep(0.5)
+        told('the title', hand.screens() == {'Title'})
+        game.show('title')
+        one = game.look()
+        time.sleep(0.6)
+        told('a match behind it', len(game.look().rounds) + len(one.machines) > 4 and one.eye != game.look().eye)
+        hand.choose('Title/Choices/Waves', 0)
+        time.sleep(0.4)
+        look = game.look()
+        game.show('waves')
+        told('the waves', hand.screens() == {'Screen'} and look.gun == 12 and look.health == 3 and not look.machines)
+        game.press('MouseLeft')
+        time.sleep(0.3)
+        hand.press(hand.stop)
+        still = [game.look(), time.sleep(0.8), game.look()]
+        game.show('pause')
+        told('held still', hand.screens() == {'Pause'} and still[0].rounds and still[0].rounds == still[2].rounds and still[0].gun == 11)
+        hand.choose('Pause/Choices/To Settings', 2)
+        told('the settings', hand.screens() == {'Settings'})
+        rows = 'Settings/Rows/'
+        if by == 'mouse':
+            left, top, wide, high = hand.box(rows + 'Volume/Set')
+            at = lambda part: [int(left + wide * part), int(top + high / 2)]
+            game.send({'move': at(0.8)}, {'wait': 2}, {'down': 'MouseLeft'}, {'wait': 2}, {'move': at(0.4)}, {'wait': 3}, {'up': 'MouseLeft'}, {'wait': 3})
+            hand.choose(rows + 'Upside Down/Set', 0)
+        else:
+            for _ in range(8):
+                hand.press(hand.left)
+            for _ in range(3):
+                hand.press(hand.down)
+            hand.press(hand.yes)
+        volume, over = hand.get(rows + 'Volume/Set')['UIRangeComponent']['value'], hand.get(rows + 'Upside Down/Set')['UIToggleComponent']['on']
+        game.show('settings')
+        told('set', abs(volume - 0.4) < 0.026 and over, '%.2f, %s' % (volume, over))
+        if by == 'mouse':
+            hand.choose('Settings/Choices/Done', 0)
+        else:
+            hand.press(hand.back)
+        told('back to the pause', hand.screens() == {'Pause'})
+        if by == 'mouse':
+            hand.choose('Pause/Choices/Go On', 0)
+        else:
+            hand.press(hand.back)
+        time.sleep(0.3)
+        before = game.look()
+        game.turn(0.0, 200.0)
+        time.sleep(0.2)
+        after = game.look()
+        told('and the game', hand.screens() == {'Screen'} and after.gun == 11 and after.rounds != still[2].rounds)
+        told('upside down', after.pitch - before.pitch > 0.3, '%.2f' % (after.pitch - before.pitch))
+        hand.press(hand.stop)
+        hand.choose('Pause/Choices/To Title', 3)
+        time.sleep(0.4)
+        told('the title again', hand.screens() == {'Title'})
+        hand.choose('Title/Choices/Deathmatch', 1)
+        time.sleep(0.5)
+        there = game.words(r'Name \d')
+        game.show('deathmatch')
+        told('a deathmatch', hand.screens() == {'Screen'} and len(set(there.values())) == 6 and all(there.values()), ', '.join(v or '-' for v in there.values()))
+        hand.press(hand.stop)
+        hand.choose('Pause/Choices/To Title', 3)
+        time.sleep(0.3)
+        try:
+            hand.choose('Title/Choices/Leave', 3)
+        except client.TransportError:
+            pass            # it left before it could answer
+        try:
+            code = game.process.wait(15)
+        except subprocess.TimeoutExpired:
+            code = None
+        told('and out', code == 0, code)
+        wrong = [(w, m) for w, ok, m in found if not ok]
+        return not wrong, 'not right: %s' % wrong if wrong else ', '.join(w for w, _o, _m in found)
+    return play
+
+
+def kept(args):
+    """The game started twice: what was set the first time, and how far the run went."""
+    copy, results, found = copy_of(args.package, straight='false', seed=7, firstPause=0.5), [], []
+    try:
+        for again in (False, True):
+            game = None
+            try:
+                game = Game(copy, **UNSEEN)
+                time.sleep(0.8)
+                hand, best = Hand(game, 'keys'), game.words('Best')['Best']
+                hand.choose('Title/Choices/To Settings', 2)
+                if not again:
+                    for key in [hand.left] * 5 + [hand.down] * 4 + [hand.yes]:
+                        hand.press(key)
+                found += [best, round(hand.get('Settings/Rows/Volume/Set')['UIRangeComponent']['value'], 2),
+                          hand.get('Settings/Rows/Shakes/Set')['UIToggleComponent']['on']]
+                if not again:
+                    for key in [hand.back] + [hand.up] * 2 + [hand.yes]:
+                        hand.press(key)
+                    lost = game.heard(0, 'run: lost', 75.0)
+                    time.sleep(2.4)
+                    found.append(game.words('What')['What'] if lost else 'not lost in 75 s')
+            finally:
+                if game:
+                    results.append(('kept log' + (', again' if again else ''),) + log_verdict(game, *game.close()))
+        good = (found[:3] == ['', 0.55, False] and re.fullmatch(r'WAVE \d+', found[3]) and found[4].startswith('BEST RUN   ' + found[3] + ',')
+                and found[5:] == [0.55, False])
+        results.insert(0, ('kept', bool(good), 'first %s, then %s' % (found[:4], found[4:])))
+    except Exception as e:
+        results.insert(0, ('kept', False, '%s: %s; %s' % (type(e).__name__, e, found)))
+    finally:
+        shutil.rmtree(os.path.dirname(copy), ignore_errors=True)
+    return results
 
 
 # Whether a rival 22 m from the player, who does nothing, has fired at them within 1.2 s:
@@ -1014,15 +1192,16 @@ def play_lost(game):
     told = game.heard(0, 'run: lost', 75.0)
     if not told:
         return False, 'not lost in 75 s: %s' % game.said()
-    look = game.look()
-    message = look.message
-    time.sleep(1.2)
-    game.press('MouseLeft')
+    health = game.look().health
+    time.sleep(2.4)
+    shown = game.words('What|More')
+    game.show('end')
+    game.press('Enter')
     time.sleep(0.5)
     again = game.look()
-    return ('BROKEN' in message and look.health == 0 and again.health == 3 and again.gun == 12 and not again.machines,
-            '%s; message %r; fired: %d health, %d rounds, %d machines' % (
-                told, message, again.health, again.gun, len(again.machines)))
+    return (health == 0 and re.fullmatch(r'WAVE \d+', shown['What'] or '') and 'BROKEN' in shown['More'] and again.health == 3 and again.gun == 12
+            and not again.machines, '%s; %s, %s; again: %d health, %d rounds, %d machines' % (
+                told, shown['What'], shown['More'], again.health, again.gun, len(again.machines)))
 
 
 class Bot(object):
@@ -1177,9 +1356,9 @@ def match(args):
         until = time.time() + 60.0
         while time.time() < until and len([l for l in game.said() if l.startswith('stood')]) < 6:
             time.sleep(0.5)
-        time.sleep(0.3)
+        time.sleep(0.6)
         said, columns = game.said(), game.words(r'Column \d')
-        message = game.look().message
+        message = game.words('What')['What'] or ''
         stood = [STOOD.match(l).groups() for l in said if l.startswith('stood')]
         ended = re.search(r'match: over after (\S+) s, won by (\w+) with (\d+)', '\n'.join(said))
         if not ended or len(stood) != 6:
@@ -1199,7 +1378,7 @@ def match(args):
                     ' WIN' if ended.group(2) == 'YOU' else ' WINS') in message and int(ended.group(3)) == high and not wrong
                 and order == sorted(order, reverse=True) and (abs(after - games[3]['MATCH_LASTS']) < 0.1 if timed_out else high >= wins or abs(after - lasts) < 0.1),
                 '%s after %s s, %s; the table is what the hits add up to%s' % (
-                    message.split('\n')[0], ended.group(1), ', '.join('%s %s' % s[:2] for s in stood), '; ' + '; '.join(wrong[:3]) if wrong else ''))
+                    message, ended.group(1), ', '.join('%s %s' % s[:2] for s in stood), '; ' + '; '.join(wrong[:3]) if wrong else ''))
     results = []
     with ThreadPoolExecutor(3) as pool:
         for told in pool.map(lambda n: alone('match %d' % n, lambda game: play_match(game, bool(games[n])), games[n], seed=n, trial=TRIAL_PACE,
@@ -1279,7 +1458,10 @@ PARTS = {
     'sight': rules_only('sight', SIGHT, judge_sight),
     'beyond': alone('beyond', play_beyond, seed=5, deathmatch='true', quiet='true', target=33.0),
     'down': alone('down', play_down, seed=5, deathmatch='true', quiet='true', target=10.0),
-    'other': alone('other', play_other, quiet='true'),
+    'keys': alone('keys', through('keys'), straight='false', quiet='true'),
+    'mouse': alone('mouse', through('mouse'), straight='false', quiet='true'),
+    'gamepad': alone('gamepad', through('gamepad'), straight='false', quiet='true'),
+    'kept': kept,
     'stone': alone('stone', play_stone, quiet='true'),
     'night': alone('night', play_night, {'MACHINE_RUN': 0.0, 'SAFE_SECONDS': 1000.0}, quiet='true', target=18.0, wakes='true', hour=200.0),
     # What it fires as you walk there comes back to it, and it has to outlive that.

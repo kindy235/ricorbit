@@ -8,11 +8,12 @@ class Person
     private InputAction fire = input::action("fire");
     private InputAction grasp = input::action("catch");
 
-    void decide(Command@ c)
+    void decide(Command@ c, Settings@ settings)
     {
+        float by = RADIANS_PER_PIXEL * settings.look;
         c.move = vec2(move.vector.x, -move.vector.y);
-        c.turn = look.vector.x * RADIANS_PER_PIXEL;
-        c.tilt = -look.vector.y * RADIANS_PER_PIXEL;
+        c.turn = look.vector.x * by;
+        c.tilt = look.vector.y * (settings.upsideDown ? by : -by);
         c.jump = jump.wasPressed();
         c.crouch = crouch.isDown();
         c.fire = fire.wasPressed();

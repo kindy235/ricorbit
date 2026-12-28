@@ -17,7 +17,7 @@
             ],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "051624b6-566d-49b8-a1a0-abb9a30d2174"
+                    "id": "0cd44f7e-6c92-492e-a407-96da9ad8a65e"
                 },
                 "TagComponent": {
                     "tag": "Rival"
@@ -78,7 +78,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "fa667301-6a0e-480c-b8be-fa6ca22ddfe1"
+                    "id": "9cd0d5cf-58ef-4a7d-9da4-556c586ee3d0"
                 },
                 "TagComponent": {
                     "tag": "Machine Hull"
@@ -145,7 +145,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "a029754f-f3c2-403f-856b-eb1fc1c77f0d"
+                    "id": "4fcd7116-d05f-467d-86d0-d0d98e5ecb1e"
                 },
                 "TagComponent": {
                     "tag": "Figure Head"
@@ -201,7 +201,7 @@
                 },
                 "ModelComponent": {
                     "options": {
-                        "name": "Sphere 210ff7bd",
+                        "name": "Sphere 98f75642",
                         "params": {
                             "data": {
                                 "radius": 1.0,
@@ -212,7 +212,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "e2da7b2c-3b42-459d-a481-2328ea4135b7"
+                    "id": "a6b1aec6-2866-4b6e-8aca-5215421bdbbd"
                 },
                 "TagComponent": {
                     "tag": "Machine Lens"
@@ -248,7 +248,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "690977ab-6120-4e64-8761-e3c05ebea569"
+                    "id": "5417bfc3-776e-43a9-8cb8-fc619b1d5c8b"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -257,6 +257,7 @@
                         0.5,
                         0.5
                     ],
+                    "preserveAspect": false,
                     "screenOrder": 0,
                     "screenPosition": [
                         80.0,
@@ -271,6 +272,12 @@
                         0.550000011920929
                     ],
                     "sizing": "custom",
+                    "slice": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
                     "sortingLayer": "Default",
                     "space": "world",
                     "texture": {
@@ -337,7 +344,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "e27dc130-4dc2-4a59-b99c-233c074b1da5"
+                    "id": "ec908ae2-f8c2-40df-b8ee-dd1f1ee52c03"
                 },
                 "SpriteComponent": {
                     "billboard": "camera",
@@ -346,6 +353,7 @@
                         0.5,
                         0.5
                     ],
+                    "preserveAspect": false,
                     "screenOrder": 0,
                     "screenPosition": [
                         80.0,
@@ -360,6 +368,12 @@
                         0.44999998807907104
                     ],
                     "sizing": "custom",
+                    "slice": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
                     "sortingLayer": "Default",
                     "space": "world",
                     "texture": {
@@ -459,7 +473,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "17adfa88-c75e-4dff-a9a5-e3fc9688b951"
+                    "id": "63808086-36a1-4966-9b63-5a889e358b43"
                 },
                 "TagComponent": {
                     "tag": "Figure Aim"
@@ -526,7 +540,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "948e8b9e-754b-4f12-8b8f-4299cd8ae980"
+                    "id": "f2be6593-46da-413d-a01b-d533eea30a65"
                 },
                 "TagComponent": {
                     "tag": "Figure Gun"
@@ -593,7 +607,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "872f8c4d-07b0-442b-9619-bb5069eeb5dc"
+                    "id": "5f8ea1bf-167e-434b-8d59-25bb38e064d4"
                 },
                 "TagComponent": {
                     "tag": "Figure Hand"
@@ -660,7 +674,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "3b6a936b-49d3-4956-97f7-407d46c3d6ce"
+                    "id": "4c9ef6c3-f031-4ecb-96dc-e37cb4459348"
                 },
                 "TagComponent": {
                     "tag": "Figure Thigh"
@@ -727,7 +741,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "b14a637d-ad1e-4d81-bc81-3f557220cdff"
+                    "id": "c3b9b615-aed5-401c-8f70-fdb625294fe6"
                 },
                 "TagComponent": {
                     "tag": "Figure Shin"
@@ -794,7 +808,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "540f1bf9-1a5c-416e-9cd3-b4f56074e3aa"
+                    "id": "d1406c35-ce7a-4e75-8e08-9a95c735edf3"
                 },
                 "TagComponent": {
                     "tag": "Figure Thigh"
@@ -861,7 +875,7 @@
                     }
                 },
                 "PrefabLinkComponent": {
-                    "id": "828d649e-19cb-48e8-b506-ee5fb9a56a3b"
+                    "id": "8481dbf6-cc1a-4d7b-b8f0-639fee941567"
                 },
                 "TagComponent": {
                     "tag": "Figure Shin"
@@ -897,7 +911,7 @@
             "childIndices": [],
             "components": {
                 "PrefabLinkComponent": {
-                    "id": "dd520616-5c85-4490-a842-a3690c19a25f"
+                    "id": "e8e8e5ec-af4b-464d-b386-c47503709c9b"
                 },
                 "TagComponent": {
                     "tag": "Figure Name"
@@ -919,6 +933,7 @@
                         "quality": "ULTRA"
                     },
                     "maxWidth": 0.0,
+                    "overflow": "show",
                     "renderConfig": {
                         "enableShadow": false,
                         "outlineColor": [
@@ -946,6 +961,7 @@
                         0.0
                     ],
                     "space": "world",
+                    "verticalAlignment": "top",
                     "visible": true,
                     "world": {
                         "fixedSize": false,
@@ -977,5 +993,5 @@
     ],
     "format": "ORBITUS_SUBTREE_JSON",
     "rootIndex": 0,
-    "version": "16.0"
+    "version": "22.0"
 }

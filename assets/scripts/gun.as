@@ -38,6 +38,14 @@ class Gun
     void landed(float hard) { dip = math::min(1.0f, hard / 7.0f); }
     float kicking() { return kick; }
 
+    // Behind the eye, where it is seen by nobody.
+    void away()
+    {
+        whole.transform.position = vec3(0, 0, 5);
+        flame.visible = false;
+        faced = vec3(0);
+    }
+
     void show(Body@ p, float dt)
     {
         kick = math::max(0.0f, kick - dt * 6.0f);

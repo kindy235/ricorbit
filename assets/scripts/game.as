@@ -1,5 +1,5 @@
-// The one script that runs. It asks what the player wants, moves the match on
-// by a frame, and shows what came of it, always in that order.
+// The one script that runs. It asks what the player wants, of the screens and then of
+// the keys, moves the match on by a frame, and shows what came of it, always in that order.
 class Game : Behaviour
 {
     Prefab mine;                // a round of the player's
@@ -12,6 +12,7 @@ class Game : Behaviour
     Prefab magpie;
     Prefab rival;               // whom a deathmatch is against
     bool deathmatch = false;    // rather than against waves of machines
+    bool straight = false;      // into a run, with no title, for the checks
     int seed = 0;               // 0 for one that differs every run
     float firstPause = 3.0f;
     int firstWave = 1;
@@ -30,22 +31,28 @@ class Game : Behaviour
     private Watch watch;
     private float owed = 0.0f;
     private View view;
-    private InputAction again = input::action("again");
-    private InputAction other = input::action("other");
-    private InputAction fire = input::action("fire");
+    private Settings settings;
+    private Screens screens;
 
     void onCreate()
     {
-        input::cursorMode = CursorMode::Locked;
+        settings.load();
+        screens.prepare(settings);
         Prefab[] machines = {rival, lantern, walker, tick, scythe, magpie};
-        view.prepare(mine, theirs, low, machines);
+        view.prepare(mine, theirs, low, machines, settings);
         Entity[] beacons = scene::findAll("Beacon");
         for (uint i = 0; i < beacons.length(); ++i)
             moon.standPost(beacons[i].transform.worldPosition);
         Entity[] stones = scene::findAll("Monolith");
         for (uint i = 0; i < stones.length(); ++i)
             moon.standStone(stones[i].transform.worldPosition, stones[i].transform.rotation * vec3(0, 0, 1));
-        begin();
+        if (straight || trial > 0.0f)
+            begin();
+        else
+        {
+            rest();
+            screens.showTitle();
+        }
     }
 
     void onUpdate(float dt)
@@ -55,18 +62,64 @@ class Game : Behaviour
             play(dt);
             return;
         }
-        bool begins = again.wasPressed() || other.wasPressed() || (match.over && match.overFor > (deathmatch ? 2.5f : 1.0f) && fire.wasPressed());
-        if (other.wasPressed())
-            deathmatch = !deathmatch;
-        if (begins)
-            begin();
+        answer(screens.asked());
+        // Held still, and scripts go on, or nothing could end it.
+        time::scale = screens.paused ? 0.0f : 1.0f;
+        audio::setGroupVolume("moon", screens.paused ? 0.0f : 1.0f);
+        if (screens.paused)
+        {
+            if (screens.setting)
+                view.widen();
+            return;
+        }
         Command c;
-        person.decide(c);
-        c.fire = c.fire && !begins;     // the press that begins a run is not its first shot
+        person.decide(c, settings);
         float slow = view.slowed(math::min(dt, 0.1f));
         match.step(c, slow);
-        view.show(match, dt, slow);
+        view.show(match, dt, slow, screens.atTitle);
         match.events.clear();
+        if (!screens.atTitle)
+            finish();
+        else if (match.over && match.overFor > 6.0f)
+            rest();
+    }
+
+    // How it ended is seen before it is read.
+    private void finish()
+    {
+        if (match.over && match.overFor > 1.6f)
+            screens.end(match);
+    }
+
+    private void answer(Wish wish)
+    {
+        switch (wish)
+        {
+        case WAVES:
+        case DEATHMATCH:
+            deathmatch = wish == Wish::DEATHMATCH;
+            begin();
+            screens.play();
+            break;
+        case AGAIN:
+            begin();
+            screens.play();
+            break;
+        case TITLE:
+            rest();
+            screens.showTitle();
+            break;
+        case LEAVE: game::quit(); break;
+        }
+    }
+
+    // Behind the title, the six of a deathmatch play one by themselves.
+    private void rest()
+    {
+        Deathmatch run;
+        @run.rounds.moon = moon;
+        run.begin(uint(random::range(1, 1000000000)), true, hour);
+        @match = run;
     }
 
     // Always in steps of the same length, so one seed gives one game however
@@ -86,6 +139,7 @@ class Game : Behaviour
         }
         view.show(match, dt, dt);
         match.events.clear();
+        finish();
     }
 
     private void begin()

@@ -203,8 +203,9 @@ is ahead or behind and how far, and holds that against where it was.
 |---|---|---|
 | Who decides | `brains.as`, `duellist.as` in a deathmatch, and `rival.as` for the trials | Fills in a `Command`: a person's from the keys, a machine's from what it sees |
 | The rules | `survival.as` and `deathmatch.as`, each a `match.as`, over `moon.as`, `body.as`, `kinds.as`, `rounds.as`, `globe.as`, `tuning.as` and `map.as` | Take commands and a time step, and write down what happened in `events.as` |
+| What is asked | `screens.as` and `settings.as` | Which screen is up, and what was chosen on it |
 | What is shown | `view.as`, over `gun.as`, `machines.as`, `figures.as`, `standings.as`, `lights.as`, `voices.as` and `pool.as` | Reads the match and its events. Never changes it, but asks for a slower moment as a hit lands |
-| What joins them | `game.as` | The one script that runs: decide, step, show |
+| What joins them | `game.as` | The one script that runs: ask, decide, step, show |
 
 `tools/check_layers.py` holds the rules to it. Three things come of it. A
 machine is told to do nothing a person cannot be told. A second player is a second
@@ -216,13 +217,31 @@ machine would have to be told.
 
 Worked round here, and listed for the engine in its roadmap's T4.25:
 
-- Ask how large the picture is. The crosshair, the arrowheads and the messages
-  are sprites and text a metre in front of the camera, and are brought nearer as
-  the view widens, so they stay the size they are.
+- Turn an element of the interface. The crosshair and the arrowheads round it are
+  sprites a metre in front of the camera, and are brought nearer as the view widens, so
+  they stay the size they are.
 - Change a material. A broken machine's eye goes out by being hidden.
-- Pause, or leave.
 - Put text in the world behind what stands before it, or line up a column of it on one side.
+
+## The screens
+
+**A title, a pause, the settings and an end, and nothing between the title and the
+first shot but one press.** They are words and no boxes. Gold is where the player is,
+as it is their colour everywhere else.
+
+- **Behind the title the game plays itself**: six bots in a deathmatch, seen from above
+  the moon as it turns, so the first thing anybody sees is rounds going round it.
+- **A pause holds the moon still**, what flies and what is heard with it, and begins
+  again where it was.
+- **A setting is heard or seen as it is moved**, so there is nothing to accept.
+- **An end says how far you came**, whether that is further than ever, and offers to go
+  again first.
+
+`screens.as` knows which is up and what was asked there, `settings.as` keeps what was
+chosen, and `game.as` does it. The HUD is a screen as well. The crosshair, the arrowheads
+round it and the mark of a hit still hang before the eye, since they turn about the
+middle of the view.
 
 ## What comes next
 
-Menus and settings, and then an icon, credits and Linux.
+An icon, credits and Linux.

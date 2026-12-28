@@ -13,8 +13,8 @@ class Standings
     private float[] age;
     private Entity tally;           // what the player just did, or had done to them
     private float tallied = 0.0f;
-    private Entity board;
-    private Entity[] columns;
+    private Entity[] columns;       // how everybody stood, once it is over
+    private bool summed = false;
     private Entity light;
 
     void prepare()
@@ -30,7 +30,6 @@ class Standings
         whose.resize(lines.length());
         age.resize(lines.length());
         tally = scene::find("Tally");
-        board = scene::find("Board");
         for (uint i = 1; i <= HEADS.length(); ++i)
             columns.insertLast(scene::find("Column " + i));
         light = scene::find("Lead Light");
@@ -42,7 +41,7 @@ class Standings
         for (uint i = 0; i < told.length(); ++i)
             told[i] = "";
         tallied = 0.0f;
-        board.visible = false;
+        summed = false;
         for (uint i = 0; i < columns.length(); ++i)
             columns[i].text.content = "";
     }
@@ -102,7 +101,7 @@ class Standings
             light.transform.position = lead.body.at(2.4f + 0.5f * LEAD_TALL);
             light.transform.rotation = math::lookRotation(anyWay(up), up);
         }
-        if (match !is null && match.over && !board.visible)
+        if (match !is null && match.over && !summed)
             sum(match);
     }
 
@@ -115,7 +114,7 @@ class Standings
 
     private void sum(Deathmatch@ match)
     {
-        board.visible = true;
+        summed = true;
         for (uint i = 0; i < columns.length(); ++i)
         {
             string all = HEADS[i];

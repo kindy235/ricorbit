@@ -22,6 +22,19 @@ class Voices
         skitter = scene::find("Skitter");
     }
 
+    // Heard from nowhere on the moon.
+    void hush()
+    {
+        for (uint v = 0; v < clear.length(); ++v)
+        {
+            swell[v] = 0.0f;
+            clear[v].audioSource.volume = 0.0f;
+            dull[v].audioSource.volume = 0.0f;
+        }
+        running = 0.0f;
+        skitter.audioSource.volume = 0.0f;
+    }
+
     void showFeet(Body@[]@ bodies, Body@ ear, float dt)
     {
         Body@ nearest = null;
